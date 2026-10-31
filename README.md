@@ -7,7 +7,7 @@ Versione serverless/schedulata di ATLAS per funzionare anche con il PC spento.
 **Solo paper trading.** Non contiene API private e non può inviare ordini reali.
 
 - Capitale virtuale: €200
-- Mercati: ETH/EUR e SOL/EUR
+- Mercati: universo dinamico delle coppie crypto spot/EUR disponibili su Kraken\n- Scanner: top 25 coppie per volume 24h, minimo €100.000 di volume nozionale\n- Esclusi fiat/stablecoin principali e coppie dark
 - Candele chiuse: 4h
 - Ciclo cloud: ogni ora
 - Trade size: €20
