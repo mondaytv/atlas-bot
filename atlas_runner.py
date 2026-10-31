@@ -10,7 +10,12 @@ STATE_FILE = Path("state.json")
 STATUS_FILE = Path("STATUS.md")
 EVENTS_FILE = Path("events.jsonl")
 
-SYMBOLS = {"ETH": "ETHEUR", "SOL": "SOLEUR"}
+MAX_UNIVERSE = 25
+MIN_QUOTE_VOLUME_EUR = 100000.0
+EXCLUDED_BASES = {
+    "EUR", "USD", "GBP", "CHF", "JPY", "CAD", "AUD",
+    "USDT", "USDC", "DAI", "PYUSD", "EURT", "TUSD"
+}
 INTERVAL = 240
 TRADE_EUR = 20.0
 MAX_POSITIONS = 2
@@ -60,12 +65,112 @@ def log_event(kind, message, data=None):
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def discover_eur_pairs():
+    r = requests.get(
+        "https://api.kraken.com/0/public/AssetPairs",
+        timeout=20,
+        headers={"User-Agent": "ATLAS-Paper-Bot/1.1"},
+    )
+    r.raise_for_status()
+    payload = r.json()
+    if payload.get("error"):
+        raise RuntimeError(f"Kraken AssetPairs error: {payload['error']}")
+
+    pairs = {}
+    for key, meta in payload["result"].items():
+        if meta.get("status") not in (None, "online"):
+            continue
+        wsname = meta.get("wsname") or ""
+        altname = meta.get("altname") or key
+        if not wsname.endswith("/EUR"):
+            continue
+        if ".d" in key.lower() or ".d" in altname.lower():
+            continue
+        base = wsname.split("/")[0].upper()
+        if base in EXCLUDED_BASES:
+            continue
+        pairs[base] = altname
+    return pairs
+
+
+def ticker_quote_volumes(pair_map):
+    items = list(pair_map.items())
+    out = {}
+    for i in range(0, len(items), 20):
+        chunk = items[i:i + 20]
+        query = ",".join(pair for _, pair in chunk)
+        r = requests.get(
+            "https://api.kraken.com/0/public/Ticker",
+            params={"pair": query},
+            timeout=20,
+            headers={"User-Agent": "ATLAS-Paper-Bot/1.1"},
+        )
+        r.raise_for_status()
+        payload = r.json()
+        if payload.get("error"):
+            raise RuntimeError(f"Kraken Ticker error: {payload['error']}")
+        result = payload["result"]
+
+        for sym, pair in chunk:
+            row = None
+            if pair in result:
+                row = result[pair]
+            else:
+                # Kraken may normalize the pair key in the response.
+                for k, v in result.items():
+                    if k.replace("X", "", 1).replace("Z", "", 1).upper().endswith("EUR"):
+                        # fallback by matching last price against requested chunk later is unsafe;
+                        # use exact altname/wsname lookups only when available.
+                        pass
+            if row is None:
+                continue
+            last = float(row["c"][0])
+            base_vol_24h = float(row["v"][1])
+            out[sym] = {
+                "pair": pair,
+                "last": last,
+                "quote_volume_eur": base_vol_24h * last,
+            }
+    return out
+
+
+def build_universe(state):
+    pairs = discover_eur_pairs()
+    ticker = ticker_quote_volumes(pairs)
+
+    ranked = sorted(
+        (
+            (sym, data)
+            for sym, data in ticker.items()
+            if data["quote_volume_eur"] >= MIN_QUOTE_VOLUME_EUR
+        ),
+        key=lambda x: x[1]["quote_volume_eur"],
+        reverse=True,
+    )
+
+    universe = {
+        sym: {
+            "pair": data["pair"],
+            "quote_volume_eur": data["quote_volume_eur"],
+        }
+        for sym, data in ranked[:MAX_UNIVERSE]
+    }
+
+    # Never lose management of an already-open position if it falls out of the top liquid universe.
+    for sym, pos in state.get("positions", {}).items():
+        pair = pos.get("pair") or pairs.get(sym)
+        if pair:
+            universe.setdefault(sym, {"pair": pair, "quote_volume_eur": ticker.get(sym, {}).get("quote_volume_eur", 0.0)})
+
+    return universe
+
+
 def get_ohlc(pair):
     r = requests.get(
         "https://api.kraken.com/0/public/OHLC",
         params={"pair": pair, "interval": INTERVAL},
         timeout=20,
-        headers={"User-Agent": "ATLAS-Paper-Bot/1.0"},
+        headers={"User-Agent": "ATLAS-Paper-Bot/1.1"},
     )
     r.raise_for_status()
     payload = r.json()
@@ -202,7 +307,7 @@ def buy(state, sym, sig):
     qty = notional / entry
     state["cash"] -= notional + fee
     state["positions"][sym] = {
-        "symbol": sym,
+        "symbol": sym,\n        "pair": sig.get("pair"),
         "qty": qty,
         "entry_price": entry,
         "entry_notional": notional,
@@ -265,10 +370,10 @@ def render_status(state, market, equity, dd):
         "| Asset | Prezzo | SMA200 | Slope % | ADX | ATR % | Breakout | Gate |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
-    for sym in SYMBOLS:
-        s = market[sym]
+    for sym, s in sorted(market.items(), key=lambda kv: kv[1].get("quote_volume_eur", 0), reverse=True):
         lines.append(
-            f"| {sym} | €{s['close']:.4f} | €{s['sma200']:.4f} | {s['slope_pct']:.3f}% | "
+            f"| {sym} | €{s['close']:.4f} | €{s.get('quote_volume_eur', 0):,.0f} | "
+            f"€{s['sma200']:.4f} | {s['slope_pct']:.3f}% | "
             f"{s['adx']:.1f} | {s['atr_pct']:.2f}% | €{s['breakout_level']:.4f} | "
             f"{'PASS' if s['entry_ok'] else 'WAIT'} |"
         )
@@ -300,14 +405,24 @@ def render_status(state, market, equity, dd):
 def main():
     state = load_state()
     market = {}
+    universe = build_universe(state)
 
-    for sym, pair in SYMBOLS.items():
-        candles = get_ohlc(pair)
-        market[sym] = indicators(candles)
+    for sym, info in universe.items():
+        try:
+            candles = get_ohlc(info["pair"])
+            sig = indicators(candles)
+            sig["pair"] = info["pair"]
+            sig["quote_volume_eur"] = info.get("quote_volume_eur", 0.0)
+            market[sym] = sig
+        except Exception as exc:
+            log_event("SCAN_ERROR", f"{sym} scan failed", {"error": str(exc)})
 
     # Manage open positions first
     for sym in list(state["positions"].keys()):
-        sig = market[sym]
+        sig = market.get(sym)
+        if sig is None:
+            log_event("POSITION_WARN", f"{sym} missing market data; position left untouched")
+            continue
         pos = state["positions"][sym]
         pos["high_water"] = max(pos.get("high_water", sig["high"]), sig["high"])
         pos["trailing_stop"] = max(
@@ -327,14 +442,13 @@ def main():
 
     # New entries only if risk stop not active
     if not state.get("stopped"):
-        for sym in SYMBOLS:
-            sig = market[sym]
+        for sym, sig in market.items():
             last_sig = state.get("last_signals", {}).get(sym)
             fresh_candle = last_sig != sig["candle_ts"]
             if sig["entry_ok"] and fresh_candle:
                 buy(state, sym, sig)
 
-    state["last_signals"] = {sym: market[sym]["candle_ts"] for sym in SYMBOLS}
+    state["last_signals"] = {sym: sig["candle_ts"] for sym, sig in market.items()}
     state["cycles"] = state.get("cycles", 0) + 1
     state["last_cycle"] = now_iso()
 
