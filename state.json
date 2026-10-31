@@ -1,0 +1,14 @@
+{
+  "version": "cloud-v1",
+  "started_at": null,
+  "initial_capital": 200.0,
+  "cash": 200.0,
+  "positions": {},
+  "trades": [],
+  "cycles": 0,
+  "max_equity": 200.0,
+  "max_drawdown_pct": 0.0,
+  "last_cycle": null,
+  "last_signals": {},
+  "stopped": false
+}
