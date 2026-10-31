@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json STATUS.md events.jsonl
+          git add state.json STATUS.md events.jsonl dashboard/state.json
           if git diff --cached --quiet; then
             echo "No state changes"
           else
