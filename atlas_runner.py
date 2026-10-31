@@ -9,6 +9,7 @@ import requests
 STATE_FILE = Path("state.json")
 STATUS_FILE = Path("STATUS.md")
 EVENTS_FILE = Path("events.jsonl")
+DASHBOARD_STATE_FILE = Path("dashboard/state.json")
 
 MAX_UNIVERSE = 25
 MIN_QUOTE_VOLUME_EUR = 100000.0
@@ -348,6 +349,55 @@ def sell(state, sym, sig, reason):
     log_event("SELL", f"{sym} paper SELL: {reason}", trade)
 
 
+def render_dashboard_state(state, market, equity, dd):
+    DASHBOARD_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    realized = sum(t["pnl"] for t in state["trades"])
+    wins = sum(1 for t in state["trades"] if t["pnl"] > 0)
+    payload = {
+        "generated_at": now_iso(),
+        "bot": {
+            "status": "STOP_RISK" if state.get("stopped") else "ACTIVE",
+            "mode": "PAPER",
+            "cycles": state.get("cycles", 0),
+            "initial_capital": state.get("initial_capital", 200.0),
+            "cash": state.get("cash", 0.0),
+            "equity": equity,
+            "realized_pnl": realized,
+            "max_drawdown_pct": state.get("max_drawdown_pct", 0.0),
+            "closed_trades": len(state.get("trades", [])),
+            "win_rate": (wins / len(state["trades"]) * 100) if state.get("trades") else 0.0,
+            "open_positions": len(state.get("positions", {})),
+            "max_positions": MAX_POSITIONS,
+        },
+        "markets": [
+            {
+                "symbol": sym,
+                "price": sig["close"],
+                "volume_eur_24h": sig.get("quote_volume_eur", 0.0),
+                "sma200": sig.get("sma200"),
+                "slope_pct": sig.get("slope_pct", 0.0),
+                "adx": sig.get("adx", 0.0),
+                "atr_pct": sig.get("atr_pct", 0.0),
+                "breakout_level": sig.get("breakout_level"),
+                "gate": "PASS" if sig.get("entry_ok") else "WAIT",
+            }
+            for sym, sig in sorted(market.items(), key=lambda kv: kv[1].get("quote_volume_eur", 0), reverse=True)
+        ],
+        "positions": [
+            {
+                "symbol": sym,
+                "entry_price": p.get("entry_price"),
+                "qty": p.get("qty"),
+                "trailing_stop": p.get("trailing_stop"),
+                "entry_ts": p.get("entry_ts"),
+            }
+            for sym, p in state.get("positions", {}).items()
+        ],
+        "trades": state.get("trades", [])[-20:][::-1],
+    }
+    DASHBOARD_STATE_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def render_status(state, market, equity, dd):
     realized = sum(t["pnl"] for t in state["trades"])
     wins = sum(1 for t in state["trades"] if t["pnl"] > 0)
@@ -455,6 +505,7 @@ def main():
 
     equity, dd = mark_equity(state, market)
     save_state(state)
+    render_dashboard_state(state, market, equity, dd)
     render_status(state, market, equity, dd)
     log_event("CYCLE", "Cloud cycle completed", {"equity": equity, "drawdown_pct": dd})
 
