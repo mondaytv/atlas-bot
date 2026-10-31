@@ -89,7 +89,7 @@ def discover_eur_pairs():
         base = wsname.split("/")[0].upper()
         if base in EXCLUDED_BASES:
             continue
-        pairs[base] = altname
+        pairs[base] = key
     return pairs
 
 
