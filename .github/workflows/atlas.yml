@@ -1,0 +1,44 @@
+name: ATLAS hourly paper cycle
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-paper-cycle
+  cancel-in-progress: false
+
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run ATLAS paper cycle
+        run: python atlas_runner.py
+
+      - name: Commit updated paper state
+        run: |
+          git config user.name "atlas-bot"
+          git config user.email "atlas-bot@users.noreply.github.com"
+          git add state.json STATUS.md events.jsonl
+          if git diff --cached --quiet; then
+            echo "No state changes"
+          else
+            git commit -m "ATLAS cloud cycle"
+            git push
+          fi
