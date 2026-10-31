@@ -307,7 +307,8 @@ def buy(state, sym, sig):
     qty = notional / entry
     state["cash"] -= notional + fee
     state["positions"][sym] = {
-        "symbol": sym,\n        "pair": sig.get("pair"),
+        "symbol": sym,
+        "pair": sig.get("pair"),
         "qty": qty,
         "entry_price": entry,
         "entry_notional": notional,
@@ -367,8 +368,8 @@ def render_status(state, market, equity, dd):
         "",
         "## Mercati / Gate",
         "",
-        "| Asset | Prezzo | SMA200 | Slope % | ADX | ATR % | Breakout | Gate |",
-        "|---|---:|---:|---:|---:|---:|---:|---|",
+        "| Asset | Prezzo | Vol 24h EUR | SMA200 | Slope % | ADX | ATR % | Breakout | Gate |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for sym, s in sorted(market.items(), key=lambda kv: kv[1].get("quote_volume_eur", 0), reverse=True):
         lines.append(
