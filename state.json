@@ -5,10 +5,10 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 16,
+  "cycles": 17,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-01T11:15:08.001258+00:00",
+  "last_cycle": "2026-11-01T11:16:58.673862+00:00",
   "last_signals": {
     "ETH": 1793505600,
     "BTC": 1793505600,
@@ -38,7 +38,7 @@
   },
   "stopped": false,
   "scheduler": {
-    "last_gap_minutes": 0.4,
+    "last_gap_minutes": 1.5,
     "max_gap_minutes": 137.5,
     "missed_cycles_total": 1,
     "last_recovery_at": "2026-11-01T09:56:56.483410+00:00",
