@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793559600,
       "high_water": 6.4232,
       "trailing_stop": 6.292314285714285,
-      "holding_cycles": 6
+      "holding_cycles": 7
     },
     "ZRO": {
       "symbol": "ZRO",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793563200,
       "high_water": 1.625,
       "trailing_stop": 1.5768571428571427,
-      "holding_cycles": 0
+      "holding_cycles": 1
     }
   },
   "trades": [
@@ -71,10 +71,10 @@
       "fees": 0.5160270707925687
     }
   ],
-  "cycles": 57,
+  "cycles": 58,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.6106244494563384,
-  "last_cycle": "2026-11-01T21:06:51.291227+00:00",
+  "max_drawdown_pct": 0.633085315926678,
+  "last_cycle": "2026-11-01T21:16:51.262092+00:00",
   "last_signals": {
     "BTC": 1793563200,
     "ETH": 1793563200,
@@ -88,8 +88,8 @@
     "AVAX": 1793563200,
     "ADA": 1793563200,
     "INJ": 1793563200,
-    "ZRO": 1793563200,
-    "UNI": 1793563200
+    "UNI": 1793563200,
+    "ZRO": 1793563200
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/rsi_pullback-before-liquidity-30d-2026-11.json"

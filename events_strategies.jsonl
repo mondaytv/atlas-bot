@@ -244,3 +244,6 @@
 {"ts": "2026-11-01T21:06:51.291059+00:00", "strategy": "rsi_pullback", "kind": "BUY", "message": "ZRO PAPER BUY", "data": {"entry": 1.6183236, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T21:06:52.653740+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "NEAR PAPER BUY", "data": {"entry": 3.8371672799999996, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T21:06:52.656257+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T21:16:52.643560+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "NEAR PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "NEAR", "entry_ts": "2026-11-01T21:06:52.653715+00:00", "exit_ts": "2026-11-01T21:16:52.643542+00:00", "entry_price": 3.8371672799999996, "exit_price": 3.82953394, "qty": 26.060891460535963, "pnl": -0.7184144229437806, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5194827777224245}}
+{"ts": "2026-11-01T21:16:52.643775+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "NEAR PAPER BUY", "data": {"entry": 3.8332665, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T21:16:52.646286+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

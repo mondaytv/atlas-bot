@@ -20,10 +20,10 @@
       "fees": 0.5068785148037369
     }
   ],
-  "cycles": 57,
+  "cycles": 58,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.5553603590289526,
-  "last_cycle": "2026-11-01T21:06:48.783257+00:00",
+  "last_cycle": "2026-11-01T21:16:48.713892+00:00",
   "last_signals": {
     "BTC": 1793563200,
     "ETH": 1793563200,
@@ -37,8 +37,8 @@
     "AVAX": 1793563200,
     "ADA": 1793563200,
     "INJ": 1793563200,
-    "ZRO": 1793563200,
-    "UNI": 1793563200
+    "UNI": 1793563200,
+    "ZRO": 1793563200
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/fast_breakout-before-liquidity-30d-2026-11.json"
