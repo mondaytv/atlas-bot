@@ -5,22 +5,8 @@
   "strategy_name": "RSI Pullback",
   "started_at": "2026-11-01T12:04:32.940095+00:00",
   "initial_capital": 1000.0,
-  "cash": 797.7513174614555,
+  "cash": 896.0595596204822,
   "positions": {
-    "HYPE": {
-      "symbol": "HYPE",
-      "pair": "HYPEEUR",
-      "qty": 1.2694337719556141,
-      "entry_price": 78.7752793483239,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T12:04:47.199962+00:00",
-      "entry_candle_ts": 1793530800,
-      "high_water": 79.08,
-      "trailing_stop": 78.13714285714285,
-      "holding_cycles": 47
-    },
     "LINK": {
       "symbol": "LINK",
       "pair": "LINKEUR",
@@ -33,7 +19,7 @@
       "entry_candle_ts": 1793538000,
       "high_water": 10.42911,
       "trailing_stop": 10.27138857142857,
-      "holding_cycles": 35
+      "holding_cycles": 36
     }
   },
   "trades": [
@@ -47,12 +33,23 @@
       "pnl": -1.7286825385445468,
       "reason": "ATR_TRAILING_STOP",
       "fees": 0.5168492334066415
+    },
+    {
+      "symbol": "HYPE",
+      "entry_ts": "2026-11-01T12:04:47.199962+00:00",
+      "exit_ts": "2026-11-01T19:46:25.388093+00:00",
+      "entry_price": 78.7752793483239,
+      "exit_price": 77.644468,
+      "qty": 1.2694337719556141,
+      "pnl": -1.9517578409733005,
+      "reason": "TIME_EXIT",
+      "fees": 0.5162677257002901
     }
   ],
-  "cycles": 48,
+  "cycles": 49,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.4883825241498471,
-  "last_cycle": "2026-11-01T19:36:58.534349+00:00",
+  "max_drawdown_pct": 0.5652183273760216,
+  "last_cycle": "2026-11-01T19:46:25.388350+00:00",
   "last_signals": {
     "BTC": 1793556000,
     "ETH": 1793556000,
