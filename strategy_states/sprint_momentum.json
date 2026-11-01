@@ -1,6 +1,6 @@
 {
-  "version": "multi-paper-v2",
-  "test_plan_id": "liquidity-30d-2026-11",
+  "version": "multi-paper-v3-net-edge",
+  "test_plan_id": "net-edge-30d-2026-11",
   "strategy_id": "sprint_momentum",
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
@@ -731,22 +731,26 @@
       "fees": 0.5209040615074338
     }
   ],
-  "cycles": 73,
+  "cycles": 74,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 4.183791366608466,
-  "last_cycle": "2026-11-01T23:37:28.564105+00:00",
+  "max_drawdown_pct": 4.347117196213754,
+  "last_cycle": "2026-11-01T23:47:24.646650+00:00",
   "last_signals": {
-    "SOL": 1793574900,
-    "BTC": 1793574900,
-    "XRP": 1793574900,
-    "ETH": 1793574900,
-    "HYPE": 1793574900,
-    "TRX": 1793574900,
-    "LINK": 1793574900,
-    "NEAR": 1793574900,
-    "SUI": 1793574900,
-    "LTC": 1793574900
+    "BTC": 1793575800,
+    "ETH": 1793575800,
+    "XRP": 1793575800,
+    "SOL": 1793575800,
+    "HYPE": 1793575800,
+    "ADA": 1793575800,
+    "LINK": 1793575800,
+    "TRX": 1793575800,
+    "NEAR": 1793575800,
+    "SUI": 1793575800
   },
   "stopped": false,
-  "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
+  "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json",
+  "retired_archive_file": "pilot_archive/sprint_momentum-before-net-edge-30d-2026-11.json",
+  "retired_at": "2026-11-01T23:47:04.125598+00:00",
+  "retired_reason": "FEE_DRAG",
+  "active": false
 }

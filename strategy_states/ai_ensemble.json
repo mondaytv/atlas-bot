@@ -1,58 +1,39 @@
 {
-  "version": "multi-paper-v2",
-  "test_plan_id": "liquidity-30d-2026-11",
+  "version": "multi-paper-v3-net-edge",
+  "test_plan_id": "net-edge-30d-2026-11",
   "strategy_id": "ai_ensemble",
   "strategy_name": "ATLAS AI Portfolio Trader",
-  "started_at": "2026-11-01T23:07:21.155403+00:00",
+  "started_at": "2026-11-01T23:47:04.124958+00:00",
   "initial_capital": 1000.0,
-  "cash": 899.74,
-  "positions": {
-    "UNI": {
-      "symbol": "UNI",
-      "pair": "UNIEUR",
-      "qty": 15.544154850621915,
-      "entry_price": 6.4332864,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T23:07:49.447439+00:00",
-      "entry_candle_ts": 1793570400,
-      "high_water": 6.4651,
-      "trailing_stop": 6.344474285714285,
-      "holding_cycles": 4,
-      "agent_entry": {
-        "confidence": 0.3424,
-        "regime": "RANGE",
-        "votes": [
-          "rsi_pullback"
-        ]
-      }
-    }
-  },
+  "cash": 1000.0,
+  "positions": {},
   "trades": [],
-  "cycles": 5,
-  "max_equity": 1000.3464334396803,
-  "max_drawdown_pct": 0.03799229680770409,
-  "last_cycle": "2026-11-01T23:37:28.252999+00:00",
+  "cycles": 1,
+  "max_equity": 1000.0,
+  "max_drawdown_pct": 0.0,
+  "last_cycle": "2026-11-01T23:47:24.460796+00:00",
   "last_signals": {
-    "SOL": 1793570400,
     "BTC": 1793570400,
-    "XRP": 1793570400,
     "ETH": 1793570400,
+    "XRP": 1793570400,
+    "SOL": 1793570400,
     "HYPE": 1793570400,
-    "TRX": 1793570400,
+    "ADA": 1793570400,
     "LINK": 1793570400,
+    "TRX": 1793570400,
     "NEAR": 1793570400,
     "SUI": 1793570400,
-    "LTC": 1793570400,
-    "ZEC": 1793570400,
     "AVAX": 1793570400,
-    "ADA": 1793570400,
-    "AAVE": 1793570400,
+    "ZEC": 1793570400,
+    "LTC": 1793570400,
     "PEPE": 1793570400,
+    "AAVE": 1793570400,
     "UNI": 1793570400,
     "INJ": 1793570400,
     "ZRO": 1793570400
   },
-  "stopped": false
+  "stopped": false,
+  "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-net-edge-30d-2026-11.json",
+  "active": true,
+  "retired_reason": null
 }

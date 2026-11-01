@@ -1,0 +1,49 @@
+{
+  "version": "multi-paper-v2",
+  "test_plan_id": "liquidity-30d-2026-11",
+  "strategy_id": "bollinger_breakout",
+  "strategy_name": "Bollinger Breakout",
+  "started_at": "2026-11-01T12:04:32.940298+00:00",
+  "initial_capital": 1000.0,
+  "cash": 994.4463964097105,
+  "positions": {},
+  "trades": [
+    {
+      "symbol": "ZRO",
+      "entry_ts": "2026-11-01T14:05:07.460148+00:00",
+      "exit_ts": "2026-11-01T19:06:17.841888+00:00",
+      "entry_price": 1.7173434,
+      "exit_price": 1.6306738,
+      "qty": 58.229472335003,
+      "pnl": -5.553603590289526,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5068785148037369
+    }
+  ],
+  "cycles": 73,
+  "max_equity": 1000.0,
+  "max_drawdown_pct": 0.5553603590289526,
+  "last_cycle": "2026-11-01T23:37:27.139425+00:00",
+  "last_signals": {
+    "SOL": 1793570400,
+    "BTC": 1793570400,
+    "XRP": 1793570400,
+    "ETH": 1793570400,
+    "HYPE": 1793570400,
+    "TRX": 1793570400,
+    "LINK": 1793570400,
+    "NEAR": 1793570400,
+    "SUI": 1793570400,
+    "LTC": 1793570400,
+    "ZEC": 1793570400,
+    "AVAX": 1793570400,
+    "ADA": 1793570400,
+    "AAVE": 1793570400,
+    "PEPE": 1793570400,
+    "UNI": 1793570400,
+    "INJ": 1793570400,
+    "ZRO": 1793570400
+  },
+  "stopped": false,
+  "pilot_archive_file": "pilot_archive/bollinger_breakout-before-liquidity-30d-2026-11.json"
+}
