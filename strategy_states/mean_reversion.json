@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793556000,
       "high_water": 3.877,
       "trailing_stop": 3.8272,
-      "holding_cycles": 22
+      "holding_cycles": 23
     },
     "INJ": {
       "symbol": "INJ",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793559600,
       "high_water": 6.414,
       "trailing_stop": 6.335464285714286,
-      "holding_cycles": 15
+      "holding_cycles": 16
     }
   },
   "trades": [
@@ -93,10 +93,10 @@
       "fees": 0.5175902740479325
     }
   ],
-  "cycles": 66,
+  "cycles": 67,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.8235672096860184,
-  "last_cycle": "2026-11-01T22:37:13.778308+00:00",
+  "last_cycle": "2026-11-01T22:47:03.148762+00:00",
   "last_signals": {
     "BTC": 1793566800,
     "ETH": 1793566800,
@@ -105,8 +105,8 @@
     "ZEC": 1793566800,
     "NEAR": 1793566800,
     "LINK": 1793566800,
-    "TRX": 1793566800,
     "HYPE": 1793566800,
+    "TRX": 1793566800,
     "AVAX": 1793566800,
     "ADA": 1793566800,
     "XDG": 1793566800,
