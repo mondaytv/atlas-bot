@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 762.6293173465195,
+  "cash": 862.2137627484416,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -20,20 +20,6 @@
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
-    },
-    "ZEC": {
-      "symbol": "ZEC",
-      "pair": "XZECZEUR",
-      "qty": 0.08977654100753031,
-      "entry_price": 1113.8767308,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T21:47:02.288141+00:00",
-      "entry_candle_ts": 1793568600,
-      "high_water": 1118.84,
-      "trailing_stop": 1112.4391142857141,
-      "holding_cycles": 0
     }
   },
   "trades": [
@@ -663,12 +649,23 @@
       "pnl": -0.9022238659883044,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5190036273796175
+    },
+    {
+      "symbol": "ZEC",
+      "entry_ts": "2026-11-01T21:47:02.288141+00:00",
+      "exit_ts": "2026-11-01T21:57:01.654646+00:00",
+      "entry_price": 1113.8767308,
+      "exit_price": 1112.1395276,
+      "qty": 0.08977654100753031,
+      "pnl": -0.6755545980779658,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5195945037547597
     }
   ],
-  "cycles": 61,
+  "cycles": 62,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 3.744382636655678,
-  "last_cycle": "2026-11-01T21:47:02.288210+00:00",
+  "max_drawdown_pct": 3.778623725155842,
+  "last_cycle": "2026-11-01T21:57:01.654787+00:00",
   "last_signals": {
     "BTC": 1793568600,
     "ETH": 1793568600,
