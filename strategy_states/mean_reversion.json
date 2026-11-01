@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793534400,
       "high_water": 85.38,
       "trailing_stop": 84.79392857142857,
-      "holding_cycles": 22
+      "holding_cycles": 23
     },
     "NEAR": {
       "symbol": "NEAR",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793545200,
       "high_water": 3.9192,
       "trailing_stop": 3.8690571428571428,
-      "holding_cycles": 3
+      "holding_cycles": 4
     }
   },
   "trades": [
@@ -49,10 +49,10 @@
       "fees": 0.5151738582558301
     }
   ],
-  "cycles": 29,
+  "cycles": 30,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.3357695376031984,
-  "last_cycle": "2026-11-01T16:35:44.592157+00:00",
+  "max_drawdown_pct": 0.3729481883475046,
+  "last_cycle": "2026-11-01T16:45:45.855895+00:00",
   "last_signals": {
     "BTC": 1793545200,
     "ETH": 1793545200,

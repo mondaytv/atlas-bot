@@ -156,3 +156,6 @@
 {"ts": "2026-11-01T16:25:46.519786+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
 {"ts": "2026-11-01T16:35:44.896346+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.885774, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T16:35:44.898155+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T16:45:46.040811+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "HYPE PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "HYPE", "entry_ts": "2026-11-01T16:35:44.896322+00:00", "exit_ts": "2026-11-01T16:45:46.040804+00:00", "entry_price": 78.885774, "exit_price": 78.77815543660844, "qty": 1.2676556865627002, "pnl": -0.6560685833249664, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5196452994619561}}
+{"ts": "2026-11-01T16:45:46.040888+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.835764, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T16:45:46.041908+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

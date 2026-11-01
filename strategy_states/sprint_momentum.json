@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 776.1636693409649,
+  "cash": 775.5076007576399,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -24,15 +24,15 @@
     "HYPE": {
       "symbol": "HYPE",
       "pair": "HYPEEUR",
-      "qty": 1.2676556865627002,
-      "entry_price": 78.885774,
+      "qty": 1.2684598325196672,
+      "entry_price": 78.835764,
       "entry_notional": 100.0,
       "entry_fee": 0.26,
       "cost_total": 100.26,
-      "entry_ts": "2026-11-01T16:35:44.896322+00:00",
-      "entry_candle_ts": 1793549700,
-      "high_water": 79.0,
-      "trailing_stop": 78.75914285714286,
+      "entry_ts": "2026-11-01T16:45:46.040884+00:00",
+      "entry_candle_ts": 1793550600,
+      "high_water": 78.98,
+      "trailing_stop": 78.74942857142858,
       "holding_cycles": 0
     }
   },
@@ -432,23 +432,34 @@
       "pnl": -0.559888022395512,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5198960207958409
+    },
+    {
+      "symbol": "HYPE",
+      "entry_ts": "2026-11-01T16:35:44.896322+00:00",
+      "exit_ts": "2026-11-01T16:45:46.040804+00:00",
+      "entry_price": 78.885774,
+      "exit_price": 78.77815543660844,
+      "qty": 1.2676556865627002,
+      "pnl": -0.6560685833249664,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5196452994619561
     }
   ],
-  "cycles": 29,
+  "cycles": 30,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 2.386900321670055,
-  "last_cycle": "2026-11-01T16:35:44.896508+00:00",
+  "max_drawdown_pct": 2.451873754232247,
+  "last_cycle": "2026-11-01T16:45:46.040914+00:00",
   "last_signals": {
-    "BTC": 1793549700,
-    "ETH": 1793549700,
-    "SOL": 1793549700,
-    "XRP": 1793549700,
-    "TRX": 1793549700,
-    "NEAR": 1793549700,
-    "LINK": 1793549700,
-    "ZEC": 1793549700,
-    "HYPE": 1793549700,
-    "AVAX": 1793549700
+    "BTC": 1793550600,
+    "ETH": 1793550600,
+    "SOL": 1793550600,
+    "XRP": 1793550600,
+    "TRX": 1793550600,
+    "NEAR": 1793550600,
+    "LINK": 1793550600,
+    "ZEC": 1793550600,
+    "HYPE": 1793550600,
+    "AVAX": 1793550600
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
