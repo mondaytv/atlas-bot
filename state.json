@@ -8,15 +8,15 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 6,
+  "cycles": 7,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-01T12:54:52.634543+00:00",
+  "last_cycle": "2026-11-01T13:05:03.326531+00:00",
   "last_signals": {
     "BTC": 1793520000,
     "ETH": 1793520000,
-    "SOL": 1793520000,
     "XRP": 1793520000,
+    "SOL": 1793520000,
     "TRX": 1793520000,
     "NEAR": 1793520000,
     "LINK": 1793520000,
@@ -31,7 +31,7 @@
   "stopped": false,
   "pilot_archive_file": "pilot_archive/baseline_breakout-before-liquidity-30d-2026-11.json",
   "scheduler": {
-    "last_gap_minutes": 9.7,
+    "last_gap_minutes": 9.8,
     "max_gap_minutes": 9.8,
     "status": "HEALTHY"
   }
