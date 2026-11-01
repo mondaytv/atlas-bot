@@ -19,14 +19,14 @@
       "entry_candle_ts": 1793538000,
       "high_water": 1.719,
       "trailing_stop": 1.6694285714285715,
-      "holding_cycles": 23
+      "holding_cycles": 24
     }
   },
   "trades": [],
-  "cycles": 36,
+  "cycles": 37,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.17357328091749197,
-  "last_cycle": "2026-11-01T17:45:53.282294+00:00",
+  "max_drawdown_pct": 0.18813064900124346,
+  "last_cycle": "2026-11-01T17:56:03.483552+00:00",
   "last_signals": {
     "BTC": 1793548800,
     "ETH": 1793548800,
