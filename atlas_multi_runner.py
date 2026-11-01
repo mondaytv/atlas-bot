@@ -1,6 +1,6 @@
-"""ATLAS thirty-day multi-strategy forward PAPER test.
+"""ATLAS thirty-day multi-strategy + adaptive agent forward PAPER test.
 
-Ten isolated EUR accounts share the same public Kraken market reads.  No API
+Eleven isolated EUR accounts share the same public Kraken market reads.  No API
 key, authenticated endpoint, or real-order code exists in this module.
 """
 
@@ -57,7 +57,13 @@ STRATEGIES = (
     Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
     Strategy("bollinger_breakout", "Bollinger Breakout", "bollinger_breakout", 60, "1h · close sopra banda alta", atr_mult=2.2, max_hold=48),
     Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
+    Strategy("ai_ensemble", "ATLAS AI Ensemble", "ai_ensemble", 60, "IA · regime, consenso e apprendimento dai risultati paper", atr_mult=1.8, max_hold=48),
     Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "15m · top momentum, uscita dopo almeno 8 minuti", universe_size=10, atr_mult=1.2),
+)
+
+AI_PEER_IDS = tuple(
+    strategy.id for strategy in STRATEGIES
+    if strategy.family not in {"ai_ensemble", "sprint"}
 )
 
 
@@ -382,6 +388,84 @@ def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
     return signal
 
 
+def learn_ai_weights(states: dict[str, dict]) -> dict[str, float]:
+    """Build bounded online weights from closed PAPER trades only.
+
+    A beta prior prevents a strategy with one lucky trade from dominating the
+    agent.  Until enough trades exist every peer stays close to weight 1.0.
+    """
+    weights = {}
+    for strategy_id in AI_PEER_IDS:
+        trades = states.get(strategy_id, {}).get("trades", [])
+        sample_count = len(trades)
+        wins = sum(1 for trade in trades if float(trade.get("pnl", 0.0)) > 0)
+        posterior_win_rate = (wins + 2.0) / (sample_count + 4.0)
+        average_return = (
+            sum(float(trade.get("pnl", 0.0)) / TRADE_EUR for trade in trades) / sample_count
+            if sample_count else 0.0
+        )
+        evidence = min(sample_count / 20.0, 1.0)
+        learned_edge = (posterior_win_rate - 0.5) * 1.2 + max(-0.25, min(0.25, average_return * 4.0))
+        weights[strategy_id] = round(max(0.65, min(1.35, 1.0 + evidence * learned_edge)), 4)
+    return weights
+
+
+def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
+    """Explainable adaptive ensemble; no external model or paid API is used."""
+    signal = common_indicators(candles)
+    close = signal["close"]
+    votes = {
+        "baseline_breakout": close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"],
+        "fast_breakout": close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 15 and signal["atr_pct"] >= 0.7 and close > signal["high20"],
+        "donchian_trend": close > signal["sma100"] and signal["adx"] >= 12 and close > signal["high20"],
+        "ema_trend": signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 10,
+        "macd_trend": close > signal["sma100"] and signal["macd"] > signal["macd_signal"] and 48 <= signal["rsi"] <= 75,
+        "momentum_12": close > signal["sma50"] and signal["roc12"] > 1.0 and signal["rsi"] < 78,
+        "rsi_pullback": close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01,
+        "bollinger_breakout": close > signal["upper20"] and signal["adx"] >= 12 and signal["rsi"] < 80,
+        "mean_reversion": close < signal["lower20"] and signal["rsi"] < 42,
+    }
+
+    if close < signal["sma100"] and signal["ema20"] < signal["ema50"]:
+        regime = "RISK_OFF"
+        active_models = ("ema_trend", "macd_trend", "momentum_12")
+        threshold, minimum_votes = 1.0, 3
+    elif signal["adx"] >= 18 and signal["ema20"] > signal["ema50"]:
+        regime = "TREND"
+        active_models = ("baseline_breakout", "fast_breakout", "donchian_trend", "ema_trend", "macd_trend", "momentum_12", "bollinger_breakout")
+        threshold, minimum_votes = 0.42, 2
+    elif signal["adx"] < 15:
+        regime = "RANGE"
+        active_models = ("rsi_pullback", "mean_reversion", "ema_trend")
+        threshold, minimum_votes = 0.34, 1
+    else:
+        regime = "TRANSITION"
+        active_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback", "donchian_trend")
+        threshold, minimum_votes = 0.48, 2
+
+    total_weight = sum(peer_weights.get(model, 1.0) for model in active_models)
+    positive_models = [model for model in active_models if votes.get(model, False)]
+    positive_weight = sum(peer_weights.get(model, 1.0) for model in positive_models)
+    confidence = positive_weight / total_weight if total_weight else 0.0
+    entry = (
+        regime != "RISK_OFF"
+        and len(positive_models) >= minimum_votes
+        and confidence >= threshold
+        and signal["rsi"] < 82
+    )
+    signal.update({
+        "entry_ok": bool(entry),
+        "score": float(confidence * 100 + max(-5.0, min(5.0, signal["roc12"]))),
+        "ai_confidence": round(confidence, 4),
+        "ai_regime": regime,
+        "ai_votes": positive_models,
+        "ai_models_considered": list(active_models),
+        "ai_model_weights": peer_weights,
+        "ai_threshold": threshold,
+    })
+    return signal
+
+
 def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
     close = signal["close"]
     if close <= position.get("trailing_stop", 0.0):
@@ -406,6 +490,11 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
         return "RSI_TARGET"
     if strategy.family == "mean_reversion" and close >= signal["sma20"]:
         return "MEAN_REACHED"
+    if strategy.family == "ai_ensemble":
+        if signal.get("ai_regime") == "RISK_OFF":
+            return "AI_RISK_OFF"
+        if position.get("holding_cycles", 0) >= 2 and signal.get("ai_confidence", 0.0) < 0.30:
+            return "AI_CONFIDENCE_LOST"
     return None
 
 
@@ -433,6 +522,12 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
         "trailing_stop": signal["high"] - strategy.atr_mult * signal["atr"],
         "holding_cycles": 0,
     }
+    if strategy.family == "ai_ensemble":
+        state["positions"][symbol]["agent_entry"] = {
+            "confidence": signal.get("ai_confidence", 0.0),
+            "regime": signal.get("ai_regime"),
+            "votes": signal.get("ai_votes", []),
+        }
     log_event(strategy, "BUY", f"{symbol} PAPER BUY", {"entry": entry, "notional": notional, "fee": fee})
 
 
@@ -455,6 +550,8 @@ def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str
         "reason": reason,
         "fees": position["entry_fee"] + fee,
     }
+    if position.get("agent_entry"):
+        trade["agent_entry"] = position["agent_entry"]
     state["trades"].append(trade)
     del state["positions"][symbol]
     log_event(strategy, "SELL", f"{symbol} PAPER SELL: {reason}", trade)
@@ -509,7 +606,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
 
     wins = sum(1 for trade in state["trades"] if trade["pnl"] > 0)
     realized = sum(trade["pnl"] for trade in state["trades"])
-    return {
+    summary = {
         "id": strategy.id,
         "name": strategy.name,
         "description": strategy.description,
@@ -532,15 +629,43 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
         ],
         "trades": state["trades"][-10:][::-1],
     }
+    if strategy.family == "ai_ensemble":
+        ranked = sorted(
+            market.items(),
+            key=lambda item: item[1].get("ai_confidence", 0.0),
+            reverse=True,
+        )
+        top_decisions = [
+            {
+                "symbol": symbol,
+                "confidence": signal.get("ai_confidence", 0.0),
+                "regime": signal.get("ai_regime", "UNKNOWN"),
+                "votes": signal.get("ai_votes", []),
+                "decision": "ENTER" if signal.get("entry_ok") else "WAIT",
+            }
+            for symbol, signal in ranked[:5]
+        ]
+        model_weights = next(
+            (signal.get("ai_model_weights", {}) for signal in market.values()),
+            {},
+        )
+        summary["agent"] = {
+            "type": "adaptive_explainable_ensemble_v1",
+            "learning_source": "closed_paper_trades_only",
+            "external_api": False,
+            "model_weights": model_weights,
+            "top_decisions": top_decisions,
+        }
+    return summary
 
 
 def render_status(summaries: list[dict]) -> None:
     lines = [
-        "# ATLAS — 10 strategie PAPER",
+        "# ATLAS — 10 strategie + 1 agente IA PAPER",
         "",
         f"Aggiornato: {now_iso()}",
         "",
-        "Ogni strategia usa un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni.",
+        "Ogni strategia e l'agente IA usano un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni.",
         "",
         "| Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -557,6 +682,7 @@ def render_status(summaries: list[dict]) -> None:
 
 def main() -> None:
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
+    ai_weights = learn_ai_weights(states)
     aggregate_positions = {}
     for state in states.values():
         aggregate_positions.update(state.get("positions", {}))
@@ -594,7 +720,11 @@ def main() -> None:
             candles = candles_by_interval.get(strategy.interval, {}).get(symbol)
             if not candles:
                 continue
-            signal = evaluate(strategy, candles)
+            signal = (
+                evaluate_ai(candles, ai_weights)
+                if strategy.family == "ai_ensemble"
+                else evaluate(strategy, candles)
+            )
             signal["pair"] = universe[symbol]["pair"]
             signal["quote_volume_eur"] = universe[symbol].get("quote_volume_eur", 0.0)
             signal.update(books.get(symbol, {"book_ok": False, "book_reason": "BOOK_UNAVAILABLE"}))
@@ -653,7 +783,12 @@ def main() -> None:
     SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     render_status(summaries)
-    log_event(STRATEGIES[0], "MULTI_CYCLE", "Ten-strategy PAPER cycle completed", {"strategies": len(summaries)})
+    log_event(
+        STRATEGIES[0],
+        "MULTI_CYCLE",
+        "Ten strategies plus adaptive AI agent PAPER cycle completed",
+        {"strategies": len(summaries), "ai_agent": True},
+    )
 
 
 if __name__ == "__main__":
