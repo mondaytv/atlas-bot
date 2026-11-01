@@ -140,7 +140,7 @@ jobs:
         if: steps.due.outputs.run == 'true'
         run: pip install -r requirements.txt
 
-      - name: Run all 10 isolated PAPER strategies with retry
+      - name: Run 10 strategies plus the isolated PAPER AI agent with retry
         if: steps.due.outputs.run == 'true'
         shell: bash
         run: |
