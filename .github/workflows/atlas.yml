@@ -162,6 +162,7 @@ jobs:
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add state.json state_test.json strategy_states
+          git add pilot_archive
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if git diff --cached --quiet; then
             echo "No state changes"
