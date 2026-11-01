@@ -42,10 +42,10 @@
       "fees": 0.5167144321709491
     }
   ],
-  "cycles": 55,
+  "cycles": 56,
   "max_equity": 1000.5709204635477,
   "max_drawdown_pct": 0.7138741418795262,
-  "last_cycle": "2026-11-01T20:46:34.201339+00:00",
+  "last_cycle": "2026-11-01T20:56:47.670219+00:00",
   "last_signals": {
     "BTC": 1793559600,
     "ETH": 1793559600,
@@ -58,9 +58,9 @@
     "HYPE": 1793559600,
     "AVAX": 1793559600,
     "ADA": 1793559600,
-    "ZRO": 1793559600,
     "INJ": 1793559600,
-    "UNI": 1793559600
+    "UNI": 1793559600,
+    "ZRO": 1793559600
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"

@@ -20,10 +20,10 @@
       "fees": 0.5068785148037369
     }
   ],
-  "cycles": 55,
+  "cycles": 56,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.5553603590289526,
-  "last_cycle": "2026-11-01T20:46:33.778165+00:00",
+  "last_cycle": "2026-11-01T20:56:47.249353+00:00",
   "last_signals": {
     "BTC": 1793559600,
     "ETH": 1793559600,
@@ -36,9 +36,9 @@
     "HYPE": 1793559600,
     "AVAX": 1793559600,
     "ADA": 1793559600,
-    "ZRO": 1793559600,
     "INJ": 1793559600,
-    "UNI": 1793559600
+    "UNI": 1793559600,
+    "ZRO": 1793559600
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/donchian_trend-before-liquidity-30d-2026-11.json"
