@@ -5,23 +5,8 @@
   "strategy_name": "MACD Trend",
   "started_at": "2026-11-01T12:04:32.939485+00:00",
   "initial_capital": 1000.0,
-  "cash": 896.1729115657542,
-  "positions": {
-    "HYPE": {
-      "symbol": "HYPE",
-      "pair": "HYPEEUR",
-      "qty": 1.2694337719556141,
-      "entry_price": 78.7752793483239,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T12:04:46.343843+00:00",
-      "entry_candle_ts": 1793530800,
-      "high_water": 79.08,
-      "trailing_stop": 78.13714285714285,
-      "holding_cycles": 49
-    }
-  },
+  "cash": 994.9875057317809,
+  "positions": {},
   "trades": [
     {
       "symbol": "AVAX",
@@ -44,27 +29,38 @@
       "pnl": -3.172878726526122,
       "reason": "MACD_CROSS_DOWN",
       "fees": 0.5130845351022981
+    },
+    {
+      "symbol": "HYPE",
+      "entry_ts": "2026-11-01T12:04:46.343843+00:00",
+      "exit_ts": "2026-11-01T20:06:40.738527+00:00",
+      "entry_price": 78.7752793483239,
+      "exit_price": 78.044388,
+      "qty": 1.2694337719556141,
+      "pnl": -1.4454058339734388,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5175876727808995
     }
   ],
-  "cycles": 50,
+  "cycles": 51,
   "max_equity": 1000.1485377035106,
   "max_drawdown_pct": 0.5371560021914086,
-  "last_cycle": "2026-11-01T19:56:35.601032+00:00",
+  "last_cycle": "2026-11-01T20:06:40.738708+00:00",
   "last_signals": {
-    "BTC": 1793556000,
-    "ETH": 1793556000,
-    "XRP": 1793556000,
-    "SOL": 1793556000,
-    "TRX": 1793556000,
-    "NEAR": 1793556000,
-    "ZEC": 1793556000,
-    "LINK": 1793556000,
-    "HYPE": 1793556000,
-    "AVAX": 1793556000,
-    "ADA": 1793556000,
-    "ZRO": 1793556000,
-    "INJ": 1793556000,
-    "UNI": 1793556000
+    "BTC": 1793559600,
+    "ETH": 1793559600,
+    "XRP": 1793559600,
+    "SOL": 1793559600,
+    "TRX": 1793559600,
+    "NEAR": 1793559600,
+    "ZEC": 1793559600,
+    "LINK": 1793559600,
+    "HYPE": 1793559600,
+    "AVAX": 1793559600,
+    "ADA": 1793559600,
+    "ZRO": 1793559600,
+    "INJ": 1793559600,
+    "UNI": 1793559600
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/macd_trend-before-liquidity-30d-2026-11.json"

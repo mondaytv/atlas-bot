@@ -5,22 +5,8 @@
   "strategy_name": "Mean Reversion",
   "started_at": "2026-11-01T12:04:32.940521+00:00",
   "initial_capital": 1000.0,
-  "cash": 793.788226611575,
+  "cash": 792.343818663655,
   "positions": {
-    "ZEC": {
-      "symbol": "ZEC",
-      "pair": "XZECZEUR",
-      "qty": 0.09070488525279077,
-      "entry_price": 1102.4764512000002,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T18:06:04.590757+00:00",
-      "entry_candle_ts": 1793552400,
-      "high_water": 1109.0,
-      "trailing_stop": 1096.9440714285715,
-      "holding_cycles": 12
-    },
     "NEAR": {
       "symbol": "NEAR",
       "pair": "NEAREUR",
@@ -32,8 +18,22 @@
       "entry_ts": "2026-11-01T19:06:18.209699+00:00",
       "entry_candle_ts": 1793556000,
       "high_water": 3.8548,
-      "trailing_stop": 3.807625,
-      "holding_cycles": 6
+      "trailing_stop": 3.808407142857143,
+      "holding_cycles": 7
+    },
+    "INJ": {
+      "symbol": "INJ",
+      "pair": "INJEUR",
+      "qty": 15.812115135094126,
+      "entry_price": 6.3242646,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T20:06:42.479661+00:00",
+      "entry_candle_ts": 1793559600,
+      "high_water": 6.35,
+      "trailing_stop": 6.265785714285714,
+      "holding_cycles": 0
     }
   },
   "trades": [
@@ -80,27 +80,38 @@
       "pnl": -1.8975920741127936,
       "reason": "ATR_TRAILING_STOP",
       "fees": 0.5164089238092107
+    },
+    {
+      "symbol": "ZEC",
+      "entry_ts": "2026-11-01T18:06:04.590757+00:00",
+      "exit_ts": "2026-11-01T20:06:42.479465+00:00",
+      "entry_price": 1102.4764512000002,
+      "exit_price": 1092.2585046000002,
+      "qty": 0.09070488525279077,
+      "pnl": -1.4444079479200695,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5175902740479325
     }
   ],
-  "cycles": 50,
+  "cycles": 51,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.7906627191955068,
-  "last_cycle": "2026-11-01T19:56:37.619561+00:00",
+  "last_cycle": "2026-11-01T20:06:42.479704+00:00",
   "last_signals": {
-    "BTC": 1793556000,
-    "ETH": 1793556000,
-    "XRP": 1793556000,
-    "SOL": 1793556000,
-    "TRX": 1793556000,
-    "NEAR": 1793556000,
-    "ZEC": 1793556000,
-    "LINK": 1793556000,
-    "HYPE": 1793556000,
-    "AVAX": 1793556000,
-    "ADA": 1793556000,
-    "ZRO": 1793556000,
-    "INJ": 1793556000,
-    "UNI": 1793556000
+    "BTC": 1793559600,
+    "ETH": 1793559600,
+    "XRP": 1793559600,
+    "SOL": 1793559600,
+    "TRX": 1793559600,
+    "NEAR": 1793559600,
+    "ZEC": 1793559600,
+    "LINK": 1793559600,
+    "HYPE": 1793559600,
+    "AVAX": 1793559600,
+    "ADA": 1793559600,
+    "ZRO": 1793559600,
+    "INJ": 1793559600,
+    "UNI": 1793559600
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/mean_reversion-before-liquidity-30d-2026-11.json"
