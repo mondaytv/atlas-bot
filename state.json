@@ -19,14 +19,14 @@
       "entry_candle_ts": 1793534400,
       "high_water": 1.719,
       "trailing_stop": 1.5924285714285715,
-      "holding_cycles": 1
+      "holding_cycles": 2
     }
   },
   "trades": [],
-  "cycles": 27,
+  "cycles": 28,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.08643326694100324,
-  "last_cycle": "2026-11-01T16:15:42.065838+00:00",
+  "last_cycle": "2026-11-01T16:25:44.031637+00:00",
   "last_signals": {
     "BTC": 1793534400,
     "ETH": 1793534400,
@@ -44,7 +44,7 @@
   "stopped": false,
   "pilot_archive_file": "pilot_archive/baseline_breakout-before-liquidity-30d-2026-11.json",
   "scheduler": {
-    "last_gap_minutes": 9.8,
+    "last_gap_minutes": 9.7,
     "max_gap_minutes": 9.8,
     "status": "HEALTHY"
   }
