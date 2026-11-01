@@ -206,3 +206,6 @@
 {"ts": "2026-11-01T19:06:18.209704+00:00", "strategy": "mean_reversion", "kind": "BUY", "message": "NEAR PAPER BUY", "data": {"entry": 3.82506486, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T19:06:18.495712+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "ZEC PAPER BUY", "data": {"entry": 1100.3570273999999, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T19:06:18.497568+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T19:16:16.043648+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "ZEC PAPER SELL: ATR_TRAILING_STOP", "data": {"symbol": "ZEC", "entry_ts": "2026-11-01T19:06:18.495691+00:00", "exit_ts": "2026-11-01T19:16:16.043636+00:00", "entry_price": 1100.3570273999999, "exit_price": 1092.9003762, "qty": 0.09087959408619124, "pnl": -1.1958955249691314, "reason": "ATR_TRAILING_STOP", "fees": 0.5182380906708244}}
+{"ts": "2026-11-01T19:16:16.043763+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "BTC PAPER BUY", "data": {"entry": 69587.51472, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T19:16:16.045032+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
