@@ -17,9 +17,9 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T20:06:41.606174+00:00",
       "entry_candle_ts": 1793559600,
-      "high_water": 6.4232,
-      "trailing_stop": 6.292314285714285,
-      "holding_cycles": 11
+      "high_water": 6.4661,
+      "trailing_stop": 6.332928571428571,
+      "holding_cycles": 12
     },
     "ZRO": {
       "symbol": "ZRO",
@@ -31,9 +31,9 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T21:06:51.291035+00:00",
       "entry_candle_ts": 1793563200,
-      "high_water": 1.625,
-      "trailing_stop": 1.5768571428571427,
-      "holding_cycles": 5
+      "high_water": 1.642,
+      "trailing_stop": 1.591,
+      "holding_cycles": 6
     }
   },
   "trades": [
@@ -71,30 +71,30 @@
       "fees": 0.5160270707925687
     }
   ],
-  "cycles": 62,
+  "cycles": 63,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.633085315926678,
-  "last_cycle": "2026-11-01T21:56:59.931812+00:00",
+  "last_cycle": "2026-11-01T22:07:08.559196+00:00",
   "last_signals": {
-    "BTC": 1793563200,
-    "ETH": 1793563200,
-    "XRP": 1793563200,
-    "SOL": 1793563200,
-    "ZEC": 1793563200,
-    "NEAR": 1793563200,
-    "TRX": 1793563200,
-    "LINK": 1793563200,
-    "HYPE": 1793563200,
-    "AVAX": 1793563200,
-    "ADA": 1793563200,
-    "LTC": 1793563200,
-    "SUI": 1793563200,
-    "INJ": 1793563200,
-    "UNI": 1793563200,
-    "XDG": 1793563200,
-    "PEPE": 1793563200,
-    "AAVE": 1793563200,
-    "ZRO": 1793563200
+    "BTC": 1793566800,
+    "ETH": 1793566800,
+    "XRP": 1793566800,
+    "SOL": 1793566800,
+    "ZEC": 1793566800,
+    "NEAR": 1793566800,
+    "LINK": 1793566800,
+    "TRX": 1793566800,
+    "HYPE": 1793566800,
+    "AVAX": 1793566800,
+    "ADA": 1793566800,
+    "XDG": 1793566800,
+    "LTC": 1793566800,
+    "SUI": 1793566800,
+    "UNI": 1793566800,
+    "PEPE": 1793566800,
+    "INJ": 1793566800,
+    "AAVE": 1793566800,
+    "ZRO": 1793566800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/rsi_pullback-before-liquidity-30d-2026-11.json"

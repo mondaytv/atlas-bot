@@ -5,7 +5,7 @@
   "strategy_name": "EMA Trend",
   "started_at": "2026-11-01T12:04:32.939235+00:00",
   "initial_capital": 1000.0,
-  "cash": 893.1681033911925,
+  "cash": 792.9081033911925,
   "positions": {
     "ETH": {
       "symbol": "ETH",
@@ -17,9 +17,23 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T21:06:49.772207+00:00",
       "entry_candle_ts": 1793563200,
-      "high_water": 2029.71,
-      "trailing_stop": 2016.2814285714285,
-      "holding_cycles": 5
+      "high_water": 2038.66,
+      "trailing_stop": 2024.5857142857144,
+      "holding_cycles": 6
+    },
+    "AVAX": {
+      "symbol": "AVAX",
+      "pair": "AVAXEUR",
+      "qty": 12.809737860243455,
+      "entry_price": 7.806560999999999,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T22:07:06.522686+00:00",
+      "entry_candle_ts": 1793566800,
+      "high_water": 7.818,
+      "trailing_stop": 7.712,
+      "holding_cycles": 0
     }
   },
   "trades": [
@@ -57,30 +71,30 @@
       "fees": 0.5167144321709491
     }
   ],
-  "cycles": 62,
+  "cycles": 63,
   "max_equity": 1000.5709204635477,
   "max_drawdown_pct": 0.7418823601398271,
-  "last_cycle": "2026-11-01T21:56:57.897302+00:00",
+  "last_cycle": "2026-11-01T22:07:06.522834+00:00",
   "last_signals": {
-    "BTC": 1793563200,
-    "ETH": 1793563200,
-    "XRP": 1793563200,
-    "SOL": 1793563200,
-    "ZEC": 1793563200,
-    "NEAR": 1793563200,
-    "TRX": 1793563200,
-    "LINK": 1793563200,
-    "HYPE": 1793563200,
-    "AVAX": 1793563200,
-    "ADA": 1793563200,
-    "LTC": 1793563200,
-    "SUI": 1793563200,
-    "INJ": 1793563200,
-    "UNI": 1793563200,
-    "XDG": 1793563200,
-    "PEPE": 1793563200,
-    "AAVE": 1793563200,
-    "ZRO": 1793563200
+    "BTC": 1793566800,
+    "ETH": 1793566800,
+    "XRP": 1793566800,
+    "SOL": 1793566800,
+    "ZEC": 1793566800,
+    "NEAR": 1793566800,
+    "LINK": 1793566800,
+    "TRX": 1793566800,
+    "HYPE": 1793566800,
+    "AVAX": 1793566800,
+    "ADA": 1793566800,
+    "XDG": 1793566800,
+    "LTC": 1793566800,
+    "SUI": 1793566800,
+    "UNI": 1793566800,
+    "PEPE": 1793566800,
+    "INJ": 1793566800,
+    "AAVE": 1793566800,
+    "ZRO": 1793566800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"

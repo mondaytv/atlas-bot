@@ -257,3 +257,8 @@
 {"ts": "2026-11-01T21:56:44.570116+00:00", "strategy": "baseline_breakout", "kind": "BOOK_ERROR", "message": "XDG book unavailable", "data": {"error": "Kraken PreTrade error: ['EQuery:Unknown asset pair']"}}
 {"ts": "2026-11-01T21:57:01.654663+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "ZEC PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "ZEC", "entry_ts": "2026-11-01T21:47:02.288141+00:00", "exit_ts": "2026-11-01T21:57:01.654646+00:00", "entry_price": 1113.8767308, "exit_price": 1112.1395276, "qty": 0.08977654100753031, "pnl": -0.6755545980779658, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5195945037547597}}
 {"ts": "2026-11-01T21:57:01.657209+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T22:06:48.757347+00:00", "strategy": "baseline_breakout", "kind": "BOOK_ERROR", "message": "XDG book unavailable", "data": {"error": "Kraken PreTrade error: ['EQuery:Unknown asset pair']"}}
+{"ts": "2026-11-01T22:07:06.522706+00:00", "strategy": "ema_trend", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.806560999999999, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T22:07:07.201346+00:00", "strategy": "macd_trend", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.945786, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T22:07:10.279788+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.945786, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T22:07:10.282957+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

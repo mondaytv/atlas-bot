@@ -17,9 +17,9 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T19:06:18.209699+00:00",
       "entry_candle_ts": 1793556000,
-      "high_water": 3.8548,
-      "trailing_stop": 3.808407142857143,
-      "holding_cycles": 18
+      "high_water": 3.877,
+      "trailing_stop": 3.8272,
+      "holding_cycles": 19
     },
     "INJ": {
       "symbol": "INJ",
@@ -31,9 +31,9 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T20:06:42.479661+00:00",
       "entry_candle_ts": 1793559600,
-      "high_water": 6.369,
-      "trailing_stop": 6.2901428571428575,
-      "holding_cycles": 11
+      "high_water": 6.414,
+      "trailing_stop": 6.335464285714286,
+      "holding_cycles": 12
     }
   },
   "trades": [
@@ -93,30 +93,30 @@
       "fees": 0.5175902740479325
     }
   ],
-  "cycles": 62,
+  "cycles": 63,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.8235672096860184,
-  "last_cycle": "2026-11-01T21:57:01.294894+00:00",
+  "last_cycle": "2026-11-01T22:07:09.918864+00:00",
   "last_signals": {
-    "BTC": 1793563200,
-    "ETH": 1793563200,
-    "XRP": 1793563200,
-    "SOL": 1793563200,
-    "ZEC": 1793563200,
-    "NEAR": 1793563200,
-    "TRX": 1793563200,
-    "LINK": 1793563200,
-    "HYPE": 1793563200,
-    "AVAX": 1793563200,
-    "ADA": 1793563200,
-    "LTC": 1793563200,
-    "SUI": 1793563200,
-    "INJ": 1793563200,
-    "UNI": 1793563200,
-    "XDG": 1793563200,
-    "PEPE": 1793563200,
-    "AAVE": 1793563200,
-    "ZRO": 1793563200
+    "BTC": 1793566800,
+    "ETH": 1793566800,
+    "XRP": 1793566800,
+    "SOL": 1793566800,
+    "ZEC": 1793566800,
+    "NEAR": 1793566800,
+    "LINK": 1793566800,
+    "TRX": 1793566800,
+    "HYPE": 1793566800,
+    "AVAX": 1793566800,
+    "ADA": 1793566800,
+    "XDG": 1793566800,
+    "LTC": 1793566800,
+    "SUI": 1793566800,
+    "UNI": 1793566800,
+    "PEPE": 1793566800,
+    "INJ": 1793566800,
+    "AAVE": 1793566800,
+    "ZRO": 1793566800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/mean_reversion-before-liquidity-30d-2026-11.json"
