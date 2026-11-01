@@ -5,37 +5,8 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 758.2280280378625,
-  "positions": {
-    "ZRO": {
-      "symbol": "ZRO",
-      "pair": "ZROEUR",
-      "qty": 58.433666861017045,
-      "entry_price": 1.7113422,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T15:45:34.298436+00:00",
-      "entry_candle_ts": 1793547000,
-      "high_water": 1.709,
-      "trailing_stop": 1.6933142857142858,
-      "holding_cycles": 1
-    },
-    "ZEC": {
-      "symbol": "ZEC",
-      "pair": "XZECZEUR",
-      "qty": 0.09061375408523117,
-      "entry_price": 1103.5852229004897,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T23:17:09.016364+00:00",
-      "entry_candle_ts": 1793574000,
-      "high_water": 1107.174,
-      "trailing_stop": 1097.5684285714285,
-      "holding_cycles": 0
-    }
-  },
+  "cash": 951.9199996372123,
+  "positions": {},
   "trades": [
     {
       "symbol": "ZRO",
@@ -729,23 +700,46 @@
       "pnl": -0.17318809710980076,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5209040615074338
+    },
+    {
+      "symbol": "ZRO",
+      "entry_ts": "2026-11-01T15:45:34.298436+00:00",
+      "exit_ts": "2026-11-01T23:57:28.800570+00:00",
+      "entry_price": 1.7113422,
+      "exit_price": 1.6236752,
+      "qty": 58.433666861017045,
+      "pnl": -6.1417226385231345,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 1.0190183658183618
+    },
+    {
+      "symbol": "ZEC",
+      "entry_ts": "2026-11-01T23:17:09.016364+00:00",
+      "exit_ts": "2026-11-01T23:57:28.800719+00:00",
+      "entry_price": 1103.5852229004897,
+      "exit_price": 1107.742515630325,
+      "qty": 0.09061375408523117,
+      "pnl": -0.6863057621270485,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 1.063013663208653
     }
   ],
-  "cycles": 74,
+  "cycles": 75,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 4.347117196213754,
-  "last_cycle": "2026-11-01T23:47:24.646650+00:00",
+  "max_drawdown_pct": 4.80800003627877,
+  "last_cycle": "2026-11-01T23:57:28.800787+00:00",
   "last_signals": {
     "BTC": 1793575800,
     "ETH": 1793575800,
-    "XRP": 1793575800,
     "SOL": 1793575800,
+    "XRP": 1793575800,
     "HYPE": 1793575800,
-    "ADA": 1793575800,
+    "NEAR": 1793575800,
     "LINK": 1793575800,
     "TRX": 1793575800,
-    "NEAR": 1793575800,
-    "SUI": 1793575800
+    "ZEC": 1793575800,
+    "SUI": 1793575800,
+    "ZRO": 1793575800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json",
