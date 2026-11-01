@@ -15,7 +15,7 @@ MAX_UNIVERSE = 25
 MIN_QUOTE_VOLUME_EUR = 100000.0
 EXCLUDED_BASES = {
     "EUR", "USD", "GBP", "CHF", "JPY", "CAD", "AUD",
-    "USDT", "USDC", "DAI", "PYUSD", "EURT", "TUSD"
+    "USDT", "USDC", "EURC", "DAI", "PYUSD", "EURT", "TUSD"
 }
 INTERVAL = 240
 TRADE_EUR = 20.0
@@ -87,7 +87,7 @@ def discover_eur_pairs():
             continue
         if ".d" in key.lower() or ".d" in altname.lower():
             continue
-        base = wsname.split("/")[0].upper()
+        base = wsname.split("/")[0].upper()\n        if base == "XBT":\n            base = "BTC"
         if base in EXCLUDED_BASES:
             continue
         pairs[base] = key
