@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 1.719,
       "trailing_stop": 1.6717142857142857,
-      "holding_cycles": 39
+      "holding_cycles": 40
     },
     "AVAX": {
       "symbol": "AVAX",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793538000,
       "high_water": 7.876,
       "trailing_stop": 7.728285714285715,
-      "holding_cycles": 27
+      "holding_cycles": 28
     }
   },
   "trades": [
@@ -49,10 +49,10 @@
       "fees": 0.5168492334066415
     }
   ],
-  "cycles": 40,
+  "cycles": 41,
   "max_equity": 1000.5709204635477,
-  "max_drawdown_pct": 0.4647402831589327,
-  "last_cycle": "2026-11-01T18:26:01.303857+00:00",
+  "max_drawdown_pct": 0.559944455394077,
+  "last_cycle": "2026-11-01T18:36:10.937612+00:00",
   "last_signals": {
     "BTC": 1793552400,
     "ETH": 1793552400,
