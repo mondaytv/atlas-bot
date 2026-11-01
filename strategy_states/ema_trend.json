@@ -5,7 +5,7 @@
   "strategy_name": "EMA Trend",
   "started_at": "2026-11-01T12:04:32.939235+00:00",
   "initial_capital": 1000.0,
-  "cash": 799.48,
+  "cash": 797.7513174614555,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -17,45 +17,57 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T12:04:45.916418+00:00",
       "entry_candle_ts": 1793530800,
-      "high_water": 1.676,
-      "trailing_stop": 1.6269999999999998,
-      "holding_cycles": 11
+      "high_water": 1.719,
+      "trailing_stop": 1.668,
+      "holding_cycles": 12
     },
-    "LINK": {
-      "symbol": "LINK",
-      "pair": "LINKEUR",
-      "qty": 9.535272686966888,
-      "entry_price": 10.487377056,
+    "AVAX": {
+      "symbol": "AVAX",
+      "pair": "AVAXEUR",
+      "qty": 12.74929915827597,
+      "entry_price": 7.8435684,
       "entry_notional": 100.0,
       "entry_fee": 0.26,
       "cost_total": 100.26,
-      "entry_ts": "2026-11-01T12:04:45.916600+00:00",
-      "entry_candle_ts": 1793530800,
-      "high_water": 10.57168,
-      "trailing_stop": 10.389681428571429,
-      "holding_cycles": 11
+      "entry_ts": "2026-11-01T14:05:05.468677+00:00",
+      "entry_candle_ts": 1793538000,
+      "high_water": 7.867,
+      "trailing_stop": 7.706,
+      "holding_cycles": 0
     }
   },
-  "trades": [],
-  "cycles": 12,
+  "trades": [
+    {
+      "symbol": "LINK",
+      "entry_ts": "2026-11-01T12:04:45.916600+00:00",
+      "exit_ts": "2026-11-01T14:05:05.468517+00:00",
+      "entry_price": 10.487377056,
+      "exit_price": 10.360287528,
+      "qty": 9.535272686966888,
+      "pnl": -1.7286825385445468,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5168492334066415
+    }
+  ],
+  "cycles": 13,
   "max_equity": 1000.5709204635477,
   "max_drawdown_pct": 0.25824273566566947,
-  "last_cycle": "2026-11-01T13:55:09.189201+00:00",
+  "last_cycle": "2026-11-01T14:05:05.468737+00:00",
   "last_signals": {
-    "ETH": 1793534400,
-    "BTC": 1793534400,
-    "SOL": 1793534400,
-    "XRP": 1793534400,
-    "TRX": 1793534400,
-    "NEAR": 1793534400,
-    "ZEC": 1793534400,
-    "LINK": 1793534400,
-    "HYPE": 1793534400,
-    "ZRO": 1793534400,
-    "PEPE": 1793534400,
-    "AVAX": 1793534400,
-    "INJ": 1793534400,
-    "SUI": 1793534400
+    "ETH": 1793538000,
+    "BTC": 1793538000,
+    "SOL": 1793538000,
+    "XRP": 1793538000,
+    "TRX": 1793538000,
+    "NEAR": 1793538000,
+    "LINK": 1793538000,
+    "ZEC": 1793538000,
+    "HYPE": 1793538000,
+    "ZRO": 1793538000,
+    "PEPE": 1793538000,
+    "AVAX": 1793538000,
+    "INJ": 1793538000,
+    "SUI": 1793538000
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"

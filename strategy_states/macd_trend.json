@@ -5,7 +5,7 @@
   "strategy_name": "MACD Trend",
   "started_at": "2026-11-01T12:04:32.939485+00:00",
   "initial_capital": 1000.0,
-  "cash": 799.48,
+  "cash": 799.0857902922803,
   "positions": {
     "HYPE": {
       "symbol": "HYPE",
@@ -18,44 +18,56 @@
       "entry_ts": "2026-11-01T12:04:46.343843+00:00",
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
-      "trailing_stop": 78.10142857142857,
-      "holding_cycles": 11
+      "trailing_stop": 78.10857142857142,
+      "holding_cycles": 12
     },
-    "AVAX": {
-      "symbol": "AVAX",
-      "pair": "AVAXEUR",
-      "qty": 12.780263837300287,
-      "entry_price": 7.824564600000001,
+    "ZRO": {
+      "symbol": "ZRO",
+      "pair": "ZROEUR",
+      "qty": 58.229472335003,
+      "entry_price": 1.7173434,
       "entry_notional": 100.0,
       "entry_fee": 0.26,
       "cost_total": 100.26,
-      "entry_ts": "2026-11-01T12:14:47.043015+00:00",
-      "entry_candle_ts": 1793530800,
-      "high_water": 7.893,
-      "trailing_stop": 7.742999999999999,
-      "holding_cycles": 10
+      "entry_ts": "2026-11-01T14:05:05.964414+00:00",
+      "entry_candle_ts": 1793538000,
+      "high_water": 1.719,
+      "trailing_stop": 1.668,
+      "holding_cycles": 0
     }
   },
-  "trades": [],
-  "cycles": 12,
+  "trades": [
+    {
+      "symbol": "AVAX",
+      "entry_ts": "2026-11-01T12:14:47.043015+00:00",
+      "exit_ts": "2026-11-01T14:05:05.964234+00:00",
+      "entry_price": 7.824564600000001,
+      "exit_price": 7.8344328,
+      "qty": 12.780263837300287,
+      "pnl": -0.39420970771972463,
+      "reason": "MACD_CROSS_DOWN",
+      "fees": 0.520327907318958
+    }
+  ],
+  "cycles": 13,
   "max_equity": 1000.1485377035106,
-  "max_drawdown_pct": 0.1027031754226641,
-  "last_cycle": "2026-11-01T13:55:09.456111+00:00",
+  "max_drawdown_pct": 0.12374561751567967,
+  "last_cycle": "2026-11-01T14:05:05.964474+00:00",
   "last_signals": {
-    "ETH": 1793534400,
-    "BTC": 1793534400,
-    "SOL": 1793534400,
-    "XRP": 1793534400,
-    "TRX": 1793534400,
-    "NEAR": 1793534400,
-    "ZEC": 1793534400,
-    "LINK": 1793534400,
-    "HYPE": 1793534400,
-    "ZRO": 1793534400,
-    "PEPE": 1793534400,
-    "AVAX": 1793534400,
-    "INJ": 1793534400,
-    "SUI": 1793534400
+    "ETH": 1793538000,
+    "BTC": 1793538000,
+    "SOL": 1793538000,
+    "XRP": 1793538000,
+    "TRX": 1793538000,
+    "NEAR": 1793538000,
+    "LINK": 1793538000,
+    "ZEC": 1793538000,
+    "HYPE": 1793538000,
+    "ZRO": 1793538000,
+    "PEPE": 1793538000,
+    "AVAX": 1793538000,
+    "INJ": 1793538000,
+    "SUI": 1793538000
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/macd_trend-before-liquidity-30d-2026-11.json"
