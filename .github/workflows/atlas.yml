@@ -134,6 +134,21 @@ jobs:
             sleep 20
           done
 
+      - name: Run parallel experimental paper profile with retry
+        if: steps.due.outputs.run == 'true' && steps.due.outputs.end_test != 'true'
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python atlas_test_runner.py; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "ATLAS TEST attempt $attempt failed; retrying in 20 seconds"
+            sleep 20
+          done
+
       - name: Commit updated paper state
         if: steps.due.outputs.run == 'true'
         shell: bash
@@ -141,6 +156,7 @@ jobs:
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add state.json STATUS.md events.jsonl dashboard/state.json
+          git add state_test.json STATUS_TEST.md events_test.jsonl dashboard/test_state.json
           if git diff --cached --quiet; then
             echo "No state changes"
           else
@@ -154,14 +170,20 @@ jobs:
         run: |
           rm -rf /tmp/atlas-dashboard
           cp dashboard/state.json /tmp/atlas-dashboard-state.json
+          if [ -f dashboard/test_state.json ]; then
+            cp dashboard/test_state.json /tmp/atlas-dashboard-test-state.json
+          fi
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" /tmp/atlas-dashboard
           cd /tmp/atlas-dashboard
           git fetch origin data
           git checkout -B data origin/data
           cp /tmp/atlas-dashboard-state.json state.json
+          if [ -f /tmp/atlas-dashboard-test-state.json ]; then
+            cp /tmp/atlas-dashboard-test-state.json test-state.json
+          fi
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json
+          git add state.json test-state.json
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
           else
