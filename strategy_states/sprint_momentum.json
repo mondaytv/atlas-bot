@@ -5,8 +5,37 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 983.3174902296834,
-  "positions": {},
+  "cash": 782.7974902296834,
+  "positions": {
+    "ZEC": {
+      "symbol": "ZEC",
+      "pair": "XZECZEUR",
+      "qty": 0.08981420372246547,
+      "entry_price": 1113.4096373999998,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T15:05:20.986702+00:00",
+      "entry_candle_ts": 1793544300,
+      "high_water": 1116.064,
+      "trailing_stop": 1109.9519714285716,
+      "holding_cycles": 0
+    },
+    "TRX": {
+      "symbol": "TRX",
+      "pair": "TRXEUR",
+      "qty": 358.3833820206118,
+      "entry_price": 0.27903079499999994,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T15:05:20.986871+00:00",
+      "entry_candle_ts": 1793544300,
+      "high_water": 0.279223,
+      "trailing_stop": 0.27877522857142856,
+      "holding_cycles": 0
+    }
+  },
   "trades": [
     {
       "symbol": "ZRO",
@@ -295,21 +324,21 @@
       "fees": 0.5193470736041561
     }
   ],
-  "cycles": 18,
+  "cycles": 19,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 1.6682509770316643,
-  "last_cycle": "2026-11-01T14:55:26.870456+00:00",
+  "max_drawdown_pct": 1.7336721962836577,
+  "last_cycle": "2026-11-01T15:05:20.986902+00:00",
   "last_signals": {
-    "BTC": 1793543400,
-    "ETH": 1793543400,
-    "SOL": 1793543400,
-    "XRP": 1793543400,
-    "NEAR": 1793543400,
-    "TRX": 1793543400,
-    "LINK": 1793543400,
-    "ZEC": 1793543400,
-    "HYPE": 1793543400,
-    "ZRO": 1793543400
+    "BTC": 1793544300,
+    "ETH": 1793544300,
+    "SOL": 1793544300,
+    "XRP": 1793544300,
+    "NEAR": 1793544300,
+    "TRX": 1793544300,
+    "LINK": 1793544300,
+    "ZEC": 1793544300,
+    "HYPE": 1793544300,
+    "ZRO": 1793544300
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
