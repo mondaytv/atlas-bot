@@ -19,22 +19,22 @@
       "entry_candle_ts": 1793538000,
       "high_water": 1.719,
       "trailing_stop": 1.6570357142857142,
-      "holding_cycles": 22
+      "holding_cycles": 23
     }
   },
   "trades": [],
-  "cycles": 35,
+  "cycles": 36,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.1415470711332432,
-  "last_cycle": "2026-11-01T17:36:02.341743+00:00",
+  "max_drawdown_pct": 0.17357328091749197,
+  "last_cycle": "2026-11-01T17:45:53.668038+00:00",
   "last_signals": {
     "BTC": 1793548800,
     "ETH": 1793548800,
     "SOL": 1793548800,
     "XRP": 1793548800,
     "TRX": 1793548800,
-    "NEAR": 1793548800,
     "LINK": 1793548800,
+    "NEAR": 1793548800,
     "ZEC": 1793548800,
     "HYPE": 1793548800,
     "AVAX": 1793548800,
