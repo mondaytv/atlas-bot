@@ -815,6 +815,15 @@ def render_status(summaries: list[dict]) -> None:
     STATUS_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def include_managed_positions(selected: list[str], positions: dict, universe: dict) -> list[str]:
+    """Keep every open position observable even when it drops out of a rank slice."""
+    result = list(selected)
+    for symbol in positions:
+        if symbol in universe and symbol not in result:
+            result.append(symbol)
+    return result
+
+
 def main() -> None:
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
     ai_weights = learn_ai_weights(states)
@@ -828,9 +837,16 @@ def main() -> None:
     candles_by_interval: dict[int, dict[str, list[dict]]] = {}
     for interval in sorted({strategy.interval for strategy in STRATEGIES}):
         max_universe = max(strategy.universe_size for strategy in STRATEGIES if strategy.interval == interval)
+        interval_symbols = list(ranked_symbols[:max_universe])
+        for strategy in (item for item in STRATEGIES if item.interval == interval):
+            interval_symbols = include_managed_positions(
+                interval_symbols,
+                states[strategy.id].get("positions", {}),
+                universe,
+            )
         candles_by_interval[interval] = {}
         market_api.INTERVAL = interval
-        for symbol in ranked_symbols[:max_universe]:
+        for symbol in interval_symbols:
             info = universe[symbol]
             try:
                 candles_by_interval[interval][symbol] = market_api.get_ohlc(info["pair"])
@@ -841,7 +857,11 @@ def main() -> None:
     baseline_market = {}
     for strategy in STRATEGIES:
         profile_market = {}
-        symbols = ranked_symbols[:strategy.universe_size]
+        symbols = include_managed_positions(
+            ranked_symbols[:strategy.universe_size],
+            states[strategy.id].get("positions", {}),
+            universe,
+        )
         for symbol in symbols:
             candles = candles_by_interval.get(strategy.interval, {}).get(symbol)
             if not candles:
