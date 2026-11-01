@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 10.57168,
       "trailing_stop": 10.389681428571429,
-      "holding_cycles": 8
+      "holding_cycles": 9
     },
     "HYPE": {
       "symbol": "HYPE",
@@ -33,14 +33,14 @@
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
       "trailing_stop": 78.10142857142857,
-      "holding_cycles": 8
+      "holding_cycles": 9
     }
   },
   "trades": [],
-  "cycles": 9,
+  "cycles": 10,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.1269144072569702,
-  "last_cycle": "2026-11-01T13:25:00.005273+00:00",
+  "max_drawdown_pct": 0.13614681973886036,
+  "last_cycle": "2026-11-01T13:35:10.777408+00:00",
   "last_signals": {
     "ETH": 1793534400,
     "BTC": 1793534400,
@@ -48,14 +48,13 @@
     "SOL": 1793534400,
     "TRX": 1793534400,
     "NEAR": 1793534400,
-    "LINK": 1793534400,
     "ZEC": 1793534400,
+    "LINK": 1793534400,
     "HYPE": 1793534400,
     "ZRO": 1793534400,
     "PEPE": 1793534400,
     "INJ": 1793534400,
-    "AVAX": 1793534400,
-    "SUI": 1793534400
+    "AVAX": 1793534400
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/rsi_pullback-before-liquidity-30d-2026-11.json"

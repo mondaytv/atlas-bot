@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 7.893,
       "trailing_stop": 7.742999999999999,
-      "holding_cycles": 7
+      "holding_cycles": 8
     },
     "ZRO": {
       "symbol": "ZRO",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793534400,
       "high_water": 1.676,
       "trailing_stop": 1.6269999999999998,
-      "holding_cycles": 2
+      "holding_cycles": 3
     }
   },
   "trades": [
@@ -49,10 +49,10 @@
       "fees": 0.518006774661731
     }
   ],
-  "cycles": 9,
+  "cycles": 10,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.18768200524176562,
-  "last_cycle": "2026-11-01T13:24:59.498910+00:00",
+  "last_cycle": "2026-11-01T13:35:10.294766+00:00",
   "last_signals": {
     "ETH": 1793534400,
     "BTC": 1793534400,
@@ -60,14 +60,13 @@
     "SOL": 1793534400,
     "TRX": 1793534400,
     "NEAR": 1793534400,
-    "LINK": 1793534400,
     "ZEC": 1793534400,
+    "LINK": 1793534400,
     "HYPE": 1793534400,
     "ZRO": 1793534400,
     "PEPE": 1793534400,
     "INJ": 1793534400,
-    "AVAX": 1793534400,
-    "SUI": 1793534400
+    "AVAX": 1793534400
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/momentum_12-before-liquidity-30d-2026-11.json"
