@@ -1,4 +1,4 @@
-"""ATLAS multi-strategy forward PAPER test.
+"""ATLAS thirty-day multi-strategy forward PAPER test.
 
 Ten isolated EUR accounts share the same public Kraken market reads.  No API
 key, authenticated endpoint, or real-order code exists in this module.
