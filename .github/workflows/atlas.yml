@@ -1,6 +1,11 @@
 name: ATLAS resilient paper cycle
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/atlas.yml"
   schedule:
     # Primary hourly trigger plus a staggered recovery trigger.
     # GitHub may delay or drop scheduled events; the due gate prevents duplicates.
