@@ -235,3 +235,6 @@
 {"ts": "2026-11-01T20:26:44.042152+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
 {"ts": "2026-11-01T20:36:43.298697+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.7754458710286185, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T20:36:43.300633+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T20:46:36.589401+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "AVAX PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "AVAX", "entry_ts": "2026-11-01T20:36:43.298676+00:00", "exit_ts": "2026-11-01T20:46:36.589384+00:00", "entry_price": 7.7754458710286185, "exit_price": 7.783443, "qty": 12.86099879784398, "pnl": -0.4174163466846892, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5202674127718265}}
+{"ts": "2026-11-01T20:46:36.589584+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.788358727845245, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T20:46:36.591410+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

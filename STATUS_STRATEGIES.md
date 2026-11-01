@@ -1,20 +1,20 @@
 # ATLAS — 10 strategie PAPER
 
-Aggiornato: 2026-11-01T20:36:43.300541+00:00
+Aggiornato: 2026-11-01T20:46:36.591318+00:00
 
 Ogni strategia usa un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni.
 
 | Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline Breakout | 240m | 54 | 1 | 0 | €993.70 | €+0.00 | 0.63% |
-| Fast Breakout | 60m | 54 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| Donchian Trend | 60m | 54 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| EMA Trend | 60m | 54 | 0 | 3 | €993.43 | €-6.57 | 0.71% |
-| MACD Trend | 60m | 54 | 0 | 3 | €994.99 | €-5.01 | 0.54% |
-| Momentum 12 | 60m | 54 | 0 | 4 | €995.70 | €-4.30 | 0.45% |
-| RSI Pullback | 60m | 54 | 1 | 3 | €994.22 | €-5.72 | 0.61% |
-| Bollinger Breakout | 60m | 54 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| Mean Reversion | 60m | 54 | 2 | 5 | €992.53 | €-7.14 | 0.82% |
-| Sprint Momentum | 15m | 54 | 2 | 52 | €965.78 | €-33.66 | 3.42% |
+| Baseline Breakout | 240m | 55 | 1 | 0 | €994.31 | €+0.00 | 0.63% |
+| Fast Breakout | 60m | 55 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| Donchian Trend | 60m | 55 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| EMA Trend | 60m | 55 | 0 | 3 | €993.43 | €-6.57 | 0.71% |
+| MACD Trend | 60m | 55 | 0 | 3 | €994.99 | €-5.01 | 0.54% |
+| Momentum 12 | 60m | 55 | 0 | 4 | €995.70 | €-4.30 | 0.45% |
+| RSI Pullback | 60m | 55 | 1 | 3 | €994.52 | €-5.72 | 0.61% |
+| Bollinger Breakout | 60m | 55 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| Mean Reversion | 60m | 55 | 2 | 5 | €993.13 | €-7.14 | 0.82% |
+| Sprint Momentum | 15m | 55 | 2 | 53 | €965.37 | €-34.08 | 3.46% |
 
 PAPER ONLY — nessun ordine reale e nessuna API privata.
