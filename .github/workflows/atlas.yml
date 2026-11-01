@@ -36,7 +36,7 @@ jobs:
         id: due
         shell: python
         env:
-          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
           TRIGGER: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           SAMPLE_MINUTES: ${{ env.SAMPLE_MINUTES }}
@@ -183,7 +183,10 @@ jobs:
           fi
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json test-state.json
+          git add state.json
+          if [ -f test-state.json ]; then
+            git add test-state.json
+          fi
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
           else
