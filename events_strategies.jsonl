@@ -29,3 +29,12 @@
 {"ts": "2026-11-01T11:52:28.166508+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "LINK PAPER BUY", "data": {"entry": 10.56121182, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T11:52:28.168054+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
 {"ts": "2026-11-01T11:54:56.999032+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T12:04:45.916440+00:00", "strategy": "ema_trend", "kind": "BUY", "message": "ZRO PAPER BUY", "data": {"entry": 1.6733346, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:45.916607+00:00", "strategy": "ema_trend", "kind": "BUY", "message": "LINK PAPER BUY", "data": {"entry": 10.487377056, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:46.343866+00:00", "strategy": "macd_trend", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.7752793483239, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:46.771145+00:00", "strategy": "momentum_12", "kind": "BUY", "message": "LINK PAPER BUY", "data": {"entry": 10.487377056, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:47.199830+00:00", "strategy": "rsi_pullback", "kind": "BUY", "message": "LINK PAPER BUY", "data": {"entry": 10.487377056, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:47.199968+00:00", "strategy": "rsi_pullback", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.7752793483239, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:48.413319+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "ZRO PAPER BUY", "data": {"entry": 1.6733346, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:48.413465+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.7752793483239, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T12:04:48.414796+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

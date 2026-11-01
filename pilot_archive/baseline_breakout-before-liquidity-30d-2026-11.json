@@ -1,0 +1,48 @@
+{
+  "version": "multi-paper-v1",
+  "started_at": null,
+  "initial_capital": 1000.0,
+  "cash": 1000.0,
+  "positions": {},
+  "trades": [],
+  "cycles": 23,
+  "max_equity": 1000.0,
+  "max_drawdown_pct": 0.0,
+  "last_cycle": "2026-11-01T11:54:51.265745+00:00",
+  "last_signals": {
+    "ETH": 1793505600,
+    "BTC": 1793505600,
+    "XRP": 1793505600,
+    "SOL": 1793505600,
+    "NEAR": 1793505600,
+    "TRX": 1793505600,
+    "LINK": 1793505600,
+    "ZEC": 1793505600,
+    "HYPE": 1793505600,
+    "ZRO": 1793505600,
+    "PEPE": 1793505600,
+    "INJ": 1793505600,
+    "AVAX": 1793505600,
+    "SUI": 1793505600,
+    "STX": 1793505600,
+    "ZAMA": 1793505600,
+    "QNT": 1793505600
+  },
+  "stopped": false,
+  "scheduler": {
+    "last_gap_minutes": 9.6,
+    "max_gap_minutes": 137.5,
+    "missed_cycles_total": 1,
+    "last_recovery_at": "2026-11-01T09:56:56.483410+00:00",
+    "status": "HEALTHY",
+    "missed_samples_total": 7
+  },
+  "capital_migration": {
+    "at": "2026-11-01T11:14:54.468438+00:00",
+    "from": 200.0,
+    "to": 1000.0,
+    "cash_adjustment": 800.0
+  },
+  "strategy_id": "baseline_breakout",
+  "strategy_name": "Baseline Breakout"
+}
