@@ -19,14 +19,14 @@
       "entry_candle_ts": 1793538000,
       "high_water": 1.719,
       "trailing_stop": 1.6629,
-      "holding_cycles": 3
+      "holding_cycles": 4
     }
   },
   "trades": [],
-  "cycles": 16,
+  "cycles": 17,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.11534380858248597,
-  "last_cycle": "2026-11-01T14:35:17.254122+00:00",
+  "last_cycle": "2026-11-01T14:45:19.192709+00:00",
   "last_signals": {
     "ETH": 1793538000,
     "BTC": 1793538000,
@@ -39,8 +39,8 @@
     "HYPE": 1793538000,
     "ZRO": 1793538000,
     "PEPE": 1793538000,
-    "INJ": 1793538000,
-    "AVAX": 1793538000
+    "AVAX": 1793538000,
+    "INJ": 1793538000
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/bollinger_breakout-before-liquidity-30d-2026-11.json"
