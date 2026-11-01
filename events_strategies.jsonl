@@ -251,3 +251,6 @@
 {"ts": "2026-11-01T21:26:52.645665+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
 {"ts": "2026-11-01T21:36:52.809475+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "ZEC PAPER BUY", "data": {"entry": 1116.5262606000001, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T21:36:52.811829+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T21:47:02.287948+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "ZEC PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "ZEC", "entry_ts": "2026-11-01T21:36:52.809449+00:00", "exit_ts": "2026-11-01T21:47:02.287930+00:00", "entry_price": 1116.5262606000001, "exit_price": 1112.2475060000002, "qty": 0.08956350023174725, "pnl": -0.9022238659883044, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5190036273796175}}
+{"ts": "2026-11-01T21:47:02.288150+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "ZEC PAPER BUY", "data": {"entry": 1113.8767308, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T21:47:02.290962+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
