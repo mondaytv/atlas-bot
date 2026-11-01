@@ -8,10 +8,10 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 8,
+  "cycles": 9,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-01T13:14:57.037811+00:00",
+  "last_cycle": "2026-11-01T13:24:57.994709+00:00",
   "last_signals": {
     "ETH": 1793534400,
     "BTC": 1793534400,
