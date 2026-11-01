@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/atlas.yml"
+      - "atlas_multi_runner.py"
   schedule:
     # Ten-minute sampling for the 72-hour paper test.
     - cron: "3,13,23,33,43,53 * * * *"
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   atlas:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
       SAMPLE_MINUTES: "10"
@@ -119,33 +120,18 @@ jobs:
         if: steps.due.outputs.run == 'true'
         run: pip install -r requirements.txt
 
-      - name: Run ATLAS paper cycle with retry
+      - name: Run all 10 isolated PAPER strategies with retry
         if: steps.due.outputs.run == 'true'
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            if python atlas_runner.py; then
+            if python atlas_multi_runner.py; then
               exit 0
             fi
             if [ "$attempt" -eq 3 ]; then
               exit 1
             fi
-            echo "ATLAS attempt $attempt failed; retrying in 20 seconds"
-            sleep 20
-          done
-
-      - name: Run parallel experimental paper profile with retry
-        if: steps.due.outputs.run == 'true' && steps.due.outputs.end_test != 'true'
-        shell: bash
-        run: |
-          for attempt in 1 2 3; do
-            if python atlas_test_runner.py; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              exit 1
-            fi
-            echo "ATLAS TEST attempt $attempt failed; retrying in 20 seconds"
+            echo "ATLAS multi-strategy attempt $attempt failed; retrying in 20 seconds"
             sleep 20
           done
 
@@ -155,8 +141,8 @@ jobs:
         run: |
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json STATUS.md events.jsonl dashboard/state.json
-          git add state_test.json STATUS_TEST.md events_test.jsonl dashboard/test_state.json
+          git add state.json state_test.json strategy_states
+          git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if git diff --cached --quiet; then
             echo "No state changes"
           else
@@ -169,24 +155,15 @@ jobs:
         shell: bash
         run: |
           rm -rf /tmp/atlas-dashboard
-          cp dashboard/state.json /tmp/atlas-dashboard-state.json
-          if [ -f dashboard/test_state.json ]; then
-            cp dashboard/test_state.json /tmp/atlas-dashboard-test-state.json
-          fi
+          cp dashboard/strategies.json /tmp/atlas-dashboard-strategies.json
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" /tmp/atlas-dashboard
           cd /tmp/atlas-dashboard
           git fetch origin data
           git checkout -B data origin/data
-          cp /tmp/atlas-dashboard-state.json state.json
-          if [ -f /tmp/atlas-dashboard-test-state.json ]; then
-            cp /tmp/atlas-dashboard-test-state.json test-state.json
-          fi
+          cp /tmp/atlas-dashboard-strategies.json strategies.json
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json
-          if [ -f test-state.json ]; then
-            git add test-state.json
-          fi
+          git add strategies.json
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
           else
