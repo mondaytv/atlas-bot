@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,8 @@ MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
 MIN_BOOK_DEPTH_MULTIPLE = 20.0
 LATENCY_BUFFER = 0.0002
+SCOUT_SHORTLIST_SIZE = 25
+SCOUT_BOOK_WORKERS = 6
 TEST_PLAN_ID = "liquidity-30d-2026-11"
 PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
@@ -57,7 +60,7 @@ STRATEGIES = (
     Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
     Strategy("bollinger_breakout", "Bollinger Breakout", "bollinger_breakout", 60, "1h · close sopra banda alta", atr_mult=2.2, max_hold=48),
     Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
-    Strategy("ai_ensemble", "ATLAS AI Ensemble", "ai_ensemble", 60, "IA · regime, consenso e apprendimento dai risultati paper", atr_mult=1.8, max_hold=48),
+    Strategy("ai_ensemble", "ATLAS AI Portfolio Trader", "ai_ensemble", 60, "IA · riceve la shortlist, valuta regime, consenso e risultati paper", atr_mult=1.8, max_hold=48),
     Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "15m · top momentum, uscita dopo almeno 8 minuti", universe_size=10, atr_mult=1.2),
 )
 
@@ -257,6 +260,114 @@ def get_book_metrics(symbol: str) -> dict:
     if payload.get("error"):
         raise RuntimeError(f"Kraken PreTrade error: {payload['error']}")
     return analyze_book(payload["result"])
+
+
+def scout_quality_score(volume_eur: float, book: dict) -> float:
+    """Comparable 0-100 execution-quality score for the scout ranking."""
+    if not book.get("book_ok"):
+        return 0.0
+    volume_score = min(35.0, max(0.0, math.log10(max(volume_eur, 1.0) / MIN_VOLUME_EUR_24H) * 18.0 + 15.0))
+    spread_score = max(0.0, 25.0 * (1.0 - float(book.get("spread_pct", MAX_SPREAD_PCT)) / MAX_SPREAD_PCT))
+    depth = min(float(book.get("bid_depth_eur", 0.0)), float(book.get("ask_depth_eur", 0.0)))
+    depth_score = min(25.0, depth / (TRADE_EUR * MIN_BOOK_DEPTH_MULTIPLE) * 8.0)
+    impact = max(float(book.get("buy_impact_pct", 0.0)), float(book.get("sell_impact_pct", 0.0)))
+    impact_score = max(0.0, 15.0 * (1.0 - impact / MAX_EXECUTION_IMPACT_PCT))
+    return round(min(100.0, volume_score + spread_score + depth_score + impact_score), 2)
+
+
+def run_market_scout(aggregate_positions: dict) -> tuple[dict, dict, dict, list[dict]]:
+    """Agent 1: inspect every eligible Kraken/EUR market and rank a shortlist.
+
+    Asset discovery and 24h ticker filtering cover the full online EUR universe.
+    Order-book checks run concurrently to keep the single GitHub job inexpensive.
+    Open positions are always retained for management, even outside the shortlist.
+    """
+    pairs = market_api.discover_eur_pairs()
+    ticker = market_api.ticker_quote_volumes(pairs)
+    candidates = {
+        symbol: {
+            "pair": data["pair"],
+            "last": data["last"],
+            "quote_volume_eur": data["quote_volume_eur"],
+        }
+        for symbol, data in ticker.items()
+        if data["quote_volume_eur"] >= MIN_VOLUME_EUR_24H
+    }
+    volume_eligible_count = len(candidates)
+    for symbol, position in aggregate_positions.items():
+        pair = position.get("pair") or pairs.get(symbol)
+        if pair:
+            candidates.setdefault(symbol, {
+                "pair": pair,
+                "last": ticker.get(symbol, {}).get("last", position.get("entry_price", 0.0)),
+                "quote_volume_eur": ticker.get(symbol, {}).get("quote_volume_eur", 0.0),
+            })
+
+    books = {}
+    with ThreadPoolExecutor(max_workers=SCOUT_BOOK_WORKERS) as pool:
+        futures = {pool.submit(get_book_metrics, symbol): symbol for symbol in candidates}
+        for future in as_completed(futures):
+            symbol = futures[future]
+            try:
+                books[symbol] = future.result()
+            except Exception as exc:
+                books[symbol] = {
+                    "book_ok": False,
+                    "book_reason": "BOOK_UNAVAILABLE",
+                    "book_error": str(exc),
+                }
+                log_event(STRATEGIES[0], "BOOK_ERROR", f"{symbol} book unavailable", {"error": str(exc)})
+
+    rows = []
+    for symbol, info in candidates.items():
+        book = books[symbol]
+        volume_ok = info["quote_volume_eur"] >= MIN_VOLUME_EUR_24H
+        tradeable = volume_ok and book.get("book_ok", False)
+        reason = "OK" if tradeable else ("VOLUME" if not volume_ok else book.get("book_reason", "BOOK_UNAVAILABLE"))
+        rows.append({
+            "symbol": symbol,
+            "pair": info["pair"],
+            "price": book.get("mark_price", info.get("last", 0.0)),
+            "volume_eur_24h": info["quote_volume_eur"],
+            "tradeable": tradeable,
+            "reason": reason,
+            "scout_score": scout_quality_score(info["quote_volume_eur"], book),
+            "spread_pct": book.get("spread_pct"),
+            "bid_depth_eur": book.get("bid_depth_eur"),
+            "ask_depth_eur": book.get("ask_depth_eur"),
+            "buy_impact_pct": book.get("buy_impact_pct"),
+            "sell_impact_pct": book.get("sell_impact_pct"),
+        })
+    rows.sort(key=lambda row: (row["tradeable"], row["scout_score"], row["volume_eur_24h"]), reverse=True)
+    shortlist_rows = [row for row in rows if row["tradeable"]][:SCOUT_SHORTLIST_SIZE]
+    shortlist = {
+        row["symbol"]: {
+            "pair": row["pair"],
+            "quote_volume_eur": row["volume_eur_24h"],
+        }
+        for row in shortlist_rows
+    }
+    for symbol, position in aggregate_positions.items():
+        if symbol in candidates:
+            shortlist.setdefault(symbol, {
+                "pair": candidates[symbol]["pair"],
+                "quote_volume_eur": candidates[symbol]["quote_volume_eur"],
+            })
+    report = {
+        "agent": "ATLAS AI Market Scout",
+        "eur_pairs_discovered": len(pairs),
+        "tickers_analyzed": len(ticker),
+        "volume_eligible": volume_eligible_count,
+        "managed_outside_filter": max(0, len(candidates) - volume_eligible_count),
+        "execution_tradeable": sum(1 for row in rows if row["tradeable"]),
+        "shortlist_size": len(shortlist_rows),
+        "shortlist": [
+            {"symbol": row["symbol"], "score": row["scout_score"], "reason": "EXECUTION_OK"}
+            for row in shortlist_rows
+        ],
+        "handoff_to": "ATLAS AI Portfolio Trader",
+    }
+    return shortlist, books, report, rows
 
 
 def sma(values: list[float], length: int) -> float | None:
@@ -687,17 +798,8 @@ def main() -> None:
     for state in states.values():
         aggregate_positions.update(state.get("positions", {}))
     market_api.MIN_QUOTE_VOLUME_EUR = MIN_VOLUME_EUR_24H
-    market_api.MAX_UNIVERSE = 20
-    universe = market_api.build_universe({"positions": aggregate_positions})
+    universe, books, scout_report, scout_rows = run_market_scout(aggregate_positions)
     ranked_symbols = list(universe)
-
-    books = {}
-    for symbol in ranked_symbols:
-        try:
-            books[symbol] = get_book_metrics(symbol)
-        except Exception as exc:
-            books[symbol] = {"book_ok": False, "book_reason": "BOOK_UNAVAILABLE"}
-            log_event(STRATEGIES[0], "BOOK_ERROR", f"{symbol} book unavailable", {"error": str(exc)})
 
     candles_by_interval: dict[int, dict[str, list[dict]]] = {}
     for interval in sorted({strategy.interval for strategy in STRATEGIES}):
@@ -742,6 +844,29 @@ def main() -> None:
         if strategy.id == "baseline_breakout":
             baseline_market = profile_market
 
+    market_rows = []
+    for row in scout_rows:
+        signal = baseline_market.get(row["symbol"], {})
+        market_rows.append({
+            "symbol": row["symbol"],
+            "price": row["price"],
+            "volume_eur_24h": row["volume_eur_24h"],
+            "slope_pct": signal.get("slope200"),
+            "adx": signal.get("adx"),
+            "atr_pct": signal.get("atr_pct"),
+            "gate": "PASS" if signal.get("entry_ok") else "WAIT",
+            "technical_gate": "PASS" if signal.get("technical_entry_ok") else "WAIT",
+            "liquidity": "TRADEABLE" if row["tradeable"] else "BLOCKED",
+            "liquidity_reason": row["reason"],
+            "scout_score": row["scout_score"],
+            "shortlisted": row["symbol"] in universe and row["tradeable"],
+            "spread_pct": row["spread_pct"],
+            "bid_depth_eur": row["bid_depth_eur"],
+            "ask_depth_eur": row["ask_depth_eur"],
+            "buy_impact_pct": row["buy_impact_pct"],
+            "sell_impact_pct": row["sell_impact_pct"],
+        })
+
     payload = {
         "generated_at": now_iso(),
         "mode": "PAPER",
@@ -750,6 +875,12 @@ def main() -> None:
         "trade_size": TRADE_EUR,
         "max_positions": MAX_POSITIONS,
         "strategy_count": len(summaries),
+        "ai_pipeline": {
+            "scout": scout_report,
+            "trader": "ATLAS AI Portfolio Trader",
+            "handoff": "ranked execution-safe shortlist",
+            "real_orders": False,
+        },
         "execution_policy": {
             "min_volume_eur_24h": MIN_VOLUME_EUR_24H,
             "max_spread_pct": MAX_SPREAD_PCT,
@@ -759,26 +890,7 @@ def main() -> None:
             "source": "Kraken public PreTrade top-10 book",
         },
         "strategies": summaries,
-        "market": [
-            {
-                "symbol": symbol,
-                "price": signal.get("mark_price", signal["close"]),
-                "volume_eur_24h": signal["quote_volume_eur"],
-                "slope_pct": signal["slope200"],
-                "adx": signal["adx"],
-                "atr_pct": signal["atr_pct"],
-                "gate": "PASS" if signal["entry_ok"] else "WAIT",
-                "technical_gate": "PASS" if signal["technical_entry_ok"] else "WAIT",
-                "liquidity": "TRADEABLE" if signal["liquidity_ok"] else "BLOCKED",
-                "liquidity_reason": signal["liquidity_reason"],
-                "spread_pct": signal.get("spread_pct"),
-                "bid_depth_eur": signal.get("bid_depth_eur"),
-                "ask_depth_eur": signal.get("ask_depth_eur"),
-                "buy_impact_pct": signal.get("buy_impact_pct"),
-                "sell_impact_pct": signal.get("sell_impact_pct"),
-            }
-            for symbol, signal in baseline_market.items()
-        ],
+        "market": market_rows,
     }
     SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -787,7 +899,7 @@ def main() -> None:
         STRATEGIES[0],
         "MULTI_CYCLE",
         "Ten strategies plus adaptive AI agent PAPER cycle completed",
-        {"strategies": len(summaries), "ai_agent": True},
+        {"strategies": len(summaries), "ai_agents": 2, "scout": scout_report},
     )
 
 
