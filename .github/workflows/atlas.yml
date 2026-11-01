@@ -8,8 +8,8 @@ on:
       - ".github/workflows/atlas.yml"
       - "atlas_multi_runner.py"
   schedule:
-    # Ten-minute sampling for the 72-hour paper test.
-    - cron: "3,13,23,33,43,53 * * * *"
+    # Low-cost daily catch-up; the public heartbeat supplies the active cadence.
+    - cron: "17 12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,11 @@ jobs:
     timeout-minutes: 15
     env:
       DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
-      SAMPLE_MINUTES: "10"
-      TEST_UNTIL: "2026-11-04T10:00:00+00:00"
+      FAST_SAMPLE_MINUTES: "10"
+      SLOW_SAMPLE_MINUTES: "60"
+      INTENSIVE_UNTIL: "2026-11-08T10:00:00+00:00"
+      TEST_UNTIL: "2026-12-01T10:00:00+00:00"
+      MAX_PRIVATE_CYCLES: "1800"
     steps:
       - name: Checkout latest paper state
         uses: actions/checkout@v7
@@ -40,8 +43,11 @@ jobs:
           FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
           TRIGGER: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
-          SAMPLE_MINUTES: ${{ env.SAMPLE_MINUTES }}
+          FAST_SAMPLE_MINUTES: ${{ env.FAST_SAMPLE_MINUTES }}
+          SLOW_SAMPLE_MINUTES: ${{ env.SLOW_SAMPLE_MINUTES }}
+          INTENSIVE_UNTIL: ${{ env.INTENSIVE_UNTIL }}
           TEST_UNTIL: ${{ env.TEST_UNTIL }}
+          MAX_PRIVATE_CYCLES: ${{ env.MAX_PRIVATE_CYCLES }}
         run: |
           import json
           import math
@@ -56,10 +62,19 @@ jobs:
           last = datetime.fromisoformat(last_raw.replace("Z", "+00:00")) if last_raw else None
           gap_minutes = (now - last).total_seconds() / 60 if last else None
           force = os.environ.get("FORCE_RUN", "false").lower() == "true"
-          sample_minutes = int(os.environ.get("SAMPLE_MINUTES", "10"))
-          due = force or gap_minutes is None or gap_minutes >= max(5, sample_minutes - 2)
+          intensive_until = datetime.fromisoformat(os.environ["INTENSIVE_UNTIL"])
           test_until = datetime.fromisoformat(os.environ["TEST_UNTIL"])
           end_test = now >= test_until
+          intensive = now < intensive_until
+          sample_minutes = int(os.environ[
+              "FAST_SAMPLE_MINUTES" if intensive else "SLOW_SAMPLE_MINUTES"
+          ])
+          max_private_cycles = int(os.environ.get("MAX_PRIVATE_CYCLES", "1800"))
+          current_cycles = int(state.get("cycles", 0))
+          budget_stop = current_cycles >= max_private_cycles
+          due_by_time = force or gap_minutes is None or gap_minutes >= max(5, sample_minutes - 2)
+          due = due_by_time and not end_test and not budget_stop
+          phase = "INTENSIVE_10M" if intensive else ("FORWARD_60M" if not end_test else "COMPLETE")
 
           scheduler = state.setdefault("scheduler", {})
           missed = 0
@@ -100,13 +115,18 @@ jobs:
               output.write(f"gap_minutes={'' if gap_minutes is None else round(gap_minutes, 1)}\n")
               output.write(f"missed_samples={missed}\n")
               output.write(f"end_test={'true' if end_test else 'false'}\n")
+              output.write(f"budget_stop={'true' if budget_stop else 'false'}\n")
+              output.write(f"phase={phase}\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("## ATLAS scheduler monitor\n\n")
               summary.write(f"- Trigger: `{os.environ.get('TRIGGER')}`\n")
               summary.write(f"- Cron: `{os.environ.get('SCHEDULE') or 'manual'}`\n")
               summary.write(f"- Time since last successful cycle: {gap_label}\n")
               summary.write(f"- Paper cycle due: **{'yes' if due else 'no'}**\n")
+              summary.write(f"- Test phase: **{phase}**\n")
               summary.write(f"- Sampling interval: {sample_minutes} minutes\n")
+              summary.write(f"- Private cycles: {current_cycles}/{max_private_cycles}\n")
+              summary.write(f"- Credit safety stop: **{'active' if budget_stop else 'clear'}**\n")
               summary.write(f"- Estimated missed samples recovered: {missed}\n")
 
       - name: Set up Python
@@ -171,22 +191,25 @@ jobs:
             git push origin HEAD:data
           fi
 
-      - name: Return to normal schedule after the 72-hour test
+      - name: Disable private scheduled fallback after the 30-day test
         if: steps.due.outputs.end_test == 'true'
         shell: python
         run: |
+          import re
           from pathlib import Path
 
           path = Path(".github/workflows/atlas.yml")
           text = path.read_text(encoding="utf-8")
-          text = text.replace(
-              '- cron: "3,13,23,33,43,53 * * * *"',
-              '- cron: "17,47 * * * *"',
+          text, changes = re.subn(
+              r'  schedule:\n(?:    .*\n)+?(?=  workflow_dispatch:)',
+              '',
+              text,
           )
-          text = text.replace('SAMPLE_MINUTES: "10"', 'SAMPLE_MINUTES: "60"')
+          if changes > 1:
+              raise RuntimeError("Unexpected number of schedule blocks")
           path.write_text(text, encoding="utf-8")
 
-      - name: Commit normal schedule after the test
+      - name: Commit final credit-safe workflow
         if: steps.due.outputs.end_test == 'true'
         shell: bash
         run: |
@@ -194,9 +217,9 @@ jobs:
           git config user.email "atlas-bot@users.noreply.github.com"
           git add .github/workflows/atlas.yml
           if git diff --cached --quiet; then
-            echo "Normal schedule already active"
+            echo "Private scheduled fallback already disabled"
           else
-            git commit -m "End intensive ATLAS sampling window"
+            git commit -m "Finish thirty-day ATLAS paper test"
             git push origin HEAD:main
           fi
 
