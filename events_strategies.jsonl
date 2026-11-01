@@ -228,3 +228,6 @@
 {"ts": "2026-11-01T20:06:42.479666+00:00", "strategy": "mean_reversion", "kind": "BUY", "message": "INJ PAPER BUY", "data": {"entry": 6.3242646, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T20:06:42.789571+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "NEAR PAPER BUY", "data": {"entry": 3.8197638, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T20:06:42.791751+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T20:16:35.552712+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "NEAR PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "NEAR", "entry_ts": "2026-11-01T20:06:42.789547+00:00", "exit_ts": "2026-11-01T20:16:35.552694+00:00", "entry_price": 3.8197638, "exit_price": 3.8062386, "qty": 26.17962922210007, "pnl": -0.8731641008797482, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5190793797249976}}
+{"ts": "2026-11-01T20:16:35.552924+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "TRX PAPER BUY", "data": {"entry": 0.2804580804, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T20:16:35.554514+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
