@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793534400,
       "high_water": 85.38,
       "trailing_stop": 84.79392857142857,
-      "holding_cycles": 0
+      "holding_cycles": 1
     },
     "PEPE": {
       "symbol": "PEPE",
@@ -33,17 +33,17 @@
       "entry_candle_ts": 1793534400,
       "high_water": 4.404e-06,
       "trailing_stop": 4.312178571428571e-06,
-      "holding_cycles": 0
+      "holding_cycles": 1
     }
   },
   "trades": [],
-  "cycles": 7,
+  "cycles": 8,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.06684915411468638,
-  "last_cycle": "2026-11-01T13:05:07.322834+00:00",
+  "last_cycle": "2026-11-01T13:14:59.487049+00:00",
   "last_signals": {
-    "BTC": 1793534400,
     "ETH": 1793534400,
+    "BTC": 1793534400,
     "XRP": 1793534400,
     "SOL": 1793534400,
     "TRX": 1793534400,
