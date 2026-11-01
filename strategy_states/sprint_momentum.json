@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 775.5076007576399,
+  "cash": 875.4041180784913,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -20,20 +20,6 @@
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
-    },
-    "HYPE": {
-      "symbol": "HYPE",
-      "pair": "HYPEEUR",
-      "qty": 1.2684598325196672,
-      "entry_price": 78.835764,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T16:45:46.040884+00:00",
-      "entry_candle_ts": 1793550600,
-      "high_water": 78.98,
-      "trailing_stop": 78.74942857142858,
-      "holding_cycles": 0
     }
   },
   "trades": [
@@ -443,12 +429,23 @@
       "pnl": -0.6560685833249664,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5196452994619561
+    },
+    {
+      "symbol": "HYPE",
+      "entry_ts": "2026-11-01T16:45:46.040884+00:00",
+      "exit_ts": "2026-11-01T16:55:51.279314+00:00",
+      "entry_price": 78.835764,
+      "exit_price": 78.959477280214,
+      "qty": 1.2684598325196672,
+      "pnl": -0.3634826791487171,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5204080058494218
     }
   ],
-  "cycles": 30,
+  "cycles": 31,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 2.451873754232247,
-  "last_cycle": "2026-11-01T16:45:46.040914+00:00",
+  "max_drawdown_pct": 2.459588192150875,
+  "last_cycle": "2026-11-01T16:55:51.279405+00:00",
   "last_signals": {
     "BTC": 1793550600,
     "ETH": 1793550600,

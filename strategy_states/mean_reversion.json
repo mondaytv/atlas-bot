@@ -5,22 +5,8 @@
   "strategy_name": "Mean Reversion",
   "started_at": "2026-11-01T12:04:32.940521+00:00",
   "initial_capital": 1000.0,
-  "cash": 797.1086177786019,
+  "cash": 896.7264980154448,
   "positions": {
-    "SOL": {
-      "symbol": "SOL",
-      "pair": "SOLEUR",
-      "qty": 1.1780370448827637,
-      "entry_price": 84.88697400000001,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T13:05:07.322595+00:00",
-      "entry_candle_ts": 1793534400,
-      "high_water": 85.38,
-      "trailing_stop": 84.79392857142857,
-      "holding_cycles": 23
-    },
     "NEAR": {
       "symbol": "NEAR",
       "pair": "NEAREUR",
@@ -33,7 +19,7 @@
       "entry_candle_ts": 1793545200,
       "high_water": 3.9192,
       "trailing_stop": 3.8690571428571428,
-      "holding_cycles": 4
+      "holding_cycles": 5
     }
   },
   "trades": [
@@ -47,12 +33,23 @@
       "pnl": -2.3713822213981075,
       "reason": "ATR_TRAILING_STOP",
       "fees": 0.5151738582558301
+    },
+    {
+      "symbol": "SOL",
+      "entry_ts": "2026-11-01T13:05:07.322595+00:00",
+      "exit_ts": "2026-11-01T16:55:50.922147+00:00",
+      "entry_price": 84.88697400000001,
+      "exit_price": 84.78304,
+      "qty": 1.1780370448827637,
+      "pnl": -0.6421197631570692,
+      "reason": "TIME_EXIT",
+      "fees": 0.5196816609342205
     }
   ],
-  "cycles": 30,
+  "cycles": 31,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.3729481883475046,
-  "last_cycle": "2026-11-01T16:45:45.855895+00:00",
+  "last_cycle": "2026-11-01T16:55:50.922290+00:00",
   "last_signals": {
     "BTC": 1793545200,
     "ETH": 1793545200,
