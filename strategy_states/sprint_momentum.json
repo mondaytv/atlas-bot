@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 767.8063820125401,
+  "cash": 867.5579853326766,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -20,20 +20,6 @@
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
-    },
-    "AVAX": {
-      "symbol": "AVAX",
-      "pair": "AVAXEUR",
-      "qty": 12.908974047669485,
-      "entry_price": 7.746549,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T19:46:26.397856+00:00",
-      "entry_candle_ts": 1793561400,
-      "high_water": 7.775,
-      "trailing_stop": 7.751257142857143,
-      "holding_cycles": 0
     }
   },
   "trades": [
@@ -575,12 +561,23 @@
       "pnl": -0.8679609833151147,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5190929430954287
+    },
+    {
+      "symbol": "AVAX",
+      "entry_ts": "2026-11-01T19:46:26.397856+00:00",
+      "exit_ts": "2026-11-01T19:56:37.978796+00:00",
+      "entry_price": 7.746549,
+      "exit_price": 7.7474501999999985,
+      "qty": 12.908974047669485,
+      "pnl": -0.5083966798635373,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5200302472752705
     }
   ],
-  "cycles": 49,
+  "cycles": 50,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 3.22265229623074,
-  "last_cycle": "2026-11-01T19:46:26.397899+00:00",
+  "max_drawdown_pct": 3.2442014667323402,
+  "last_cycle": "2026-11-01T19:56:37.978989+00:00",
   "last_signals": {
     "BTC": 1793561400,
     "ETH": 1793561400,
@@ -588,8 +585,8 @@
     "SOL": 1793561400,
     "TRX": 1793561400,
     "NEAR": 1793561400,
-    "LINK": 1793561400,
     "ZEC": 1793561400,
+    "LINK": 1793561400,
     "HYPE": 1793561400,
     "AVAX": 1793561400
   },

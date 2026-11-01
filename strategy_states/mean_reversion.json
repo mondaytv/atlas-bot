@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793552400,
       "high_water": 1109.0,
       "trailing_stop": 1096.9440714285715,
-      "holding_cycles": 11
+      "holding_cycles": 12
     },
     "NEAR": {
       "symbol": "NEAR",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793556000,
       "high_water": 3.8548,
       "trailing_stop": 3.807625,
-      "holding_cycles": 5
+      "holding_cycles": 6
     }
   },
   "trades": [
@@ -82,10 +82,10 @@
       "fees": 0.5164089238092107
     }
   ],
-  "cycles": 49,
+  "cycles": 50,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.7906627191955068,
-  "last_cycle": "2026-11-01T19:46:26.121560+00:00",
+  "last_cycle": "2026-11-01T19:56:37.619561+00:00",
   "last_signals": {
     "BTC": 1793556000,
     "ETH": 1793556000,
@@ -93,12 +93,13 @@
     "SOL": 1793556000,
     "TRX": 1793556000,
     "NEAR": 1793556000,
-    "LINK": 1793556000,
     "ZEC": 1793556000,
+    "LINK": 1793556000,
     "HYPE": 1793556000,
     "AVAX": 1793556000,
     "ADA": 1793556000,
     "ZRO": 1793556000,
+    "INJ": 1793556000,
     "UNI": 1793556000
   },
   "stopped": false,
