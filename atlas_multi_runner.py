@@ -1,0 +1,502 @@
+"""ATLAS multi-strategy forward PAPER test.
+
+Ten isolated EUR accounts share the same public Kraken market reads.  No API
+key, authenticated endpoint, or real-order code exists in this module.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import statistics
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import atlas_runner as market_api
+
+
+INITIAL_CAPITAL = 1000.0
+TRADE_EUR = 100.0
+MAX_POSITIONS = 2
+FEE = 0.0026
+SLIPPAGE = 0.0005
+RISK_STOP = 0.10
+EVENTS_FILE = Path("events_strategies.jsonl")
+SUMMARY_FILE = Path("dashboard/strategies.json")
+STATUS_FILE = Path("STATUS_STRATEGIES.md")
+
+
+@dataclass(frozen=True)
+class Strategy:
+    id: str
+    name: str
+    family: str
+    interval: int
+    description: str
+    universe_size: int = 25
+    atr_mult: float = 2.0
+    max_hold: int = 0
+
+
+STRATEGIES = (
+    Strategy("baseline_breakout", "Baseline Breakout", "breakout_strict", 240, "4h · Donchian 40 + SMA200 + ADX18"),
+    Strategy("fast_breakout", "Fast Breakout", "breakout_fast", 60, "1h · Donchian 20 + SMA200 + ADX15"),
+    Strategy("donchian_trend", "Donchian Trend", "donchian", 60, "1h · Donchian 20 + SMA100", atr_mult=2.5),
+    Strategy("ema_trend", "EMA Trend", "ema", 60, "1h · EMA20 sopra EMA50", max_hold=72),
+    Strategy("macd_trend", "MACD Trend", "macd", 60, "1h · MACD positivo + SMA100", max_hold=72),
+    Strategy("momentum_12", "Momentum 12", "momentum", 60, "1h · ROC 12h + SMA50", max_hold=48),
+    Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
+    Strategy("bollinger_breakout", "Bollinger Breakout", "bollinger_breakout", 60, "1h · close sopra banda alta", atr_mult=2.2, max_hold=48),
+    Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
+    Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "15m · top momentum, uscita al ciclo seguente", universe_size=10, atr_mult=1.2, max_hold=1),
+)
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def state_path(strategy: Strategy) -> Path:
+    if strategy.id == "baseline_breakout":
+        return Path("state.json")
+    if strategy.id == "fast_breakout":
+        return Path("state_test.json")
+    return Path("strategy_states") / f"{strategy.id}.json"
+
+
+def blank_state(strategy: Strategy) -> dict:
+    return {
+        "version": "multi-paper-v1",
+        "strategy_id": strategy.id,
+        "strategy_name": strategy.name,
+        "started_at": now_iso(),
+        "initial_capital": INITIAL_CAPITAL,
+        "cash": INITIAL_CAPITAL,
+        "positions": {},
+        "trades": [],
+        "cycles": 0,
+        "max_equity": INITIAL_CAPITAL,
+        "max_drawdown_pct": 0.0,
+        "last_cycle": None,
+        "last_signals": {},
+        "stopped": False,
+    }
+
+
+def load_state(strategy: Strategy) -> dict:
+    path = state_path(strategy)
+    if path.exists():
+        state = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        state = blank_state(strategy)
+
+    # One-time, auditable migration from the previous €200 paper accounts.
+    old_capital = float(state.get("initial_capital", INITIAL_CAPITAL))
+    if old_capital != INITIAL_CAPITAL:
+        delta = INITIAL_CAPITAL - old_capital
+        state["cash"] = float(state.get("cash", old_capital)) + delta
+        state["max_equity"] = float(state.get("max_equity", old_capital)) + delta
+        state["capital_migration"] = {
+            "at": now_iso(),
+            "from": old_capital,
+            "to": INITIAL_CAPITAL,
+            "cash_adjustment": delta,
+        }
+    state["initial_capital"] = INITIAL_CAPITAL
+    state["version"] = "multi-paper-v1"
+    state["strategy_id"] = strategy.id
+    state["strategy_name"] = strategy.name
+    state.setdefault("cash", INITIAL_CAPITAL)
+    state.setdefault("positions", {})
+    state.setdefault("trades", [])
+    state.setdefault("cycles", 0)
+    state.setdefault("last_signals", {})
+    state.setdefault("max_equity", INITIAL_CAPITAL)
+    state.setdefault("max_drawdown_pct", 0.0)
+    state.setdefault("stopped", False)
+    return state
+
+
+def save_state(strategy: Strategy, state: dict) -> None:
+    path = state_path(strategy)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def log_event(strategy: Strategy, kind: str, message: str, data: dict | None = None) -> None:
+    row = {"ts": now_iso(), "strategy": strategy.id, "kind": kind, "message": message}
+    if data is not None:
+        row["data"] = data
+    with EVENTS_FILE.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def sma(values: list[float], length: int) -> float | None:
+    return sum(values[-length:]) / length if len(values) >= length else None
+
+
+def ema(values: list[float], length: int) -> float | None:
+    if len(values) < length:
+        return None
+    alpha = 2.0 / (length + 1)
+    value = sum(values[:length]) / length
+    for current in values[length:]:
+        value = current * alpha + value * (1 - alpha)
+    return value
+
+
+def rsi(values: list[float], length: int = 14) -> float | None:
+    if len(values) < length + 1:
+        return None
+    changes = [values[i] - values[i - 1] for i in range(len(values) - length, len(values))]
+    gains = sum(max(change, 0.0) for change in changes) / length
+    losses = sum(max(-change, 0.0) for change in changes) / length
+    if losses == 0:
+        return 100.0
+    return 100.0 - 100.0 / (1.0 + gains / losses)
+
+
+def atr(candles: list[dict], length: int = 14) -> float | None:
+    if len(candles) < length + 1:
+        return None
+    ranges = []
+    for index in range(len(candles) - length, len(candles)):
+        current, previous = candles[index], candles[index - 1]
+        ranges.append(max(
+            current["high"] - current["low"],
+            abs(current["high"] - previous["close"]),
+            abs(current["low"] - previous["close"]),
+        ))
+    return sum(ranges) / length
+
+
+def adx(candles: list[dict], length: int = 14) -> float:
+    return float(market_api.adx(candles, length) or 0.0)
+
+
+def common_indicators(candles: list[dict]) -> dict:
+    closes = [row["close"] for row in candles]
+    close = closes[-1]
+    avg20 = sma(closes, 20)
+    std20 = statistics.pstdev(closes[-20:]) if len(closes) >= 20 else 0.0
+    current_atr = atr(candles) or 0.0
+    macd_line = (ema(closes, 12) or close) - (ema(closes, 26) or close)
+    macd_series = []
+    if len(closes) >= 35:
+        for end in range(26, len(closes) + 1):
+            sample = closes[:end]
+            macd_series.append((ema(sample, 12) or sample[-1]) - (ema(sample, 26) or sample[-1]))
+    signal_line = ema(macd_series, 9) if macd_series else 0.0
+    return {
+        "close": close,
+        "high": candles[-1]["high"],
+        "low": candles[-1]["low"],
+        "candle_ts": candles[-1]["ts"],
+        "sma20": avg20,
+        "sma50": sma(closes, 50),
+        "sma100": sma(closes, 100),
+        "sma200": sma(closes, 200),
+        "slope200": ((sma(closes, 200) / sma(closes[:-1], 200)) - 1) * 100 if len(closes) >= 201 else 0.0,
+        "ema20": ema(closes, 20),
+        "ema50": ema(closes, 50),
+        "rsi": rsi(closes) or 50.0,
+        "atr": current_atr,
+        "atr_pct": current_atr / close * 100 if close else 0.0,
+        "adx": adx(candles),
+        "roc3": (close / closes[-4] - 1) * 100 if len(closes) >= 4 else 0.0,
+        "roc12": (close / closes[-13] - 1) * 100 if len(closes) >= 13 else 0.0,
+        "upper20": avg20 + 2 * std20 if avg20 is not None else close,
+        "lower20": avg20 - 2 * std20 if avg20 is not None else close,
+        "macd": macd_line,
+        "macd_signal": signal_line or 0.0,
+        "high20": max(row["high"] for row in candles[-21:-1]),
+        "high40": max(row["high"] for row in candles[-41:-1]),
+        "low10": min(row["low"] for row in candles[-11:-1]),
+    }
+
+
+def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
+    signal = common_indicators(candles)
+    close = signal["close"]
+    family = strategy.family
+    entry = False
+    score = 0.0
+
+    if family == "breakout_strict":
+        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"]
+        score = (close / signal["high40"] - 1) * 100
+    elif family == "breakout_fast":
+        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 15 and signal["atr_pct"] >= 0.7 and close > signal["high20"]
+        score = (close / signal["high20"] - 1) * 100
+    elif family == "donchian":
+        entry = close > signal["sma100"] and signal["adx"] >= 12 and close > signal["high20"]
+        score = (close / signal["high20"] - 1) * 100
+    elif family == "ema":
+        entry = signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 10
+        score = (signal["ema20"] / signal["ema50"] - 1) * 100
+    elif family == "macd":
+        entry = close > signal["sma100"] and signal["macd"] > signal["macd_signal"] and 48 <= signal["rsi"] <= 75
+        score = signal["macd"] - signal["macd_signal"]
+    elif family == "momentum":
+        entry = close > signal["sma50"] and signal["roc12"] > 1.0 and signal["rsi"] < 78
+        score = signal["roc12"]
+    elif family == "pullback":
+        entry = close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01
+        score = 52 - signal["rsi"]
+    elif family == "bollinger_breakout":
+        entry = close > signal["upper20"] and signal["adx"] >= 12 and signal["rsi"] < 80
+        score = (close / signal["upper20"] - 1) * 100
+    elif family == "mean_reversion":
+        entry = close < signal["lower20"] and signal["rsi"] < 42
+        score = 42 - signal["rsi"]
+    elif family == "sprint":
+        # Ranking happens across the universe; two strongest are selected even
+        # in a weak market so the execution lifecycle is continuously tested.
+        entry = True
+        score = signal["roc3"]
+
+    signal["entry_ok"] = bool(entry)
+    signal["score"] = float(score)
+    return signal
+
+
+def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
+    close = signal["close"]
+    if close <= position.get("trailing_stop", 0.0):
+        return "ATR_TRAILING_STOP"
+    if close <= position["entry_price"] * 0.94:
+        return "HARD_STOP_6PCT"
+    if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
+        return "TIME_EXIT"
+    if strategy.family == "sprint" and position.get("holding_cycles", 0) >= 1:
+        return "NEXT_CYCLE_EXIT"
+    if strategy.family in {"breakout_strict", "breakout_fast", "donchian", "bollinger_breakout"} and close < signal["low10"]:
+        return "DONCHIAN_10_EXIT"
+    if strategy.family == "ema" and signal["ema20"] < signal["ema50"]:
+        return "EMA_CROSS_DOWN"
+    if strategy.family == "macd" and signal["macd"] < signal["macd_signal"]:
+        return "MACD_CROSS_DOWN"
+    if strategy.family == "momentum" and signal["roc12"] <= 0:
+        return "MOMENTUM_LOST"
+    if strategy.family == "pullback" and signal["rsi"] >= 68:
+        return "RSI_TARGET"
+    if strategy.family == "mean_reversion" and close >= signal["sma20"]:
+        return "MEAN_REACHED"
+    return None
+
+
+def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
+    if symbol in state["positions"] or len(state["positions"]) >= MAX_POSITIONS:
+        return
+    notional = min(TRADE_EUR, max(0.0, state["cash"] / (1 + FEE)))
+    if notional < 5:
+        return
+    entry = signal["close"] * (1 + SLIPPAGE)
+    fee = notional * FEE
+    quantity = notional / entry
+    state["cash"] -= notional + fee
+    state["positions"][symbol] = {
+        "symbol": symbol,
+        "pair": signal.get("pair"),
+        "qty": quantity,
+        "entry_price": entry,
+        "entry_notional": notional,
+        "entry_fee": fee,
+        "cost_total": notional + fee,
+        "entry_ts": now_iso(),
+        "entry_candle_ts": signal["candle_ts"],
+        "high_water": signal["high"],
+        "trailing_stop": signal["high"] - strategy.atr_mult * signal["atr"],
+        "holding_cycles": 0,
+    }
+    log_event(strategy, "BUY", f"{symbol} PAPER BUY", {"entry": entry, "notional": notional, "fee": fee})
+
+
+def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str) -> None:
+    position = state["positions"][symbol]
+    exit_price = signal["close"] * (1 - SLIPPAGE)
+    gross = position["qty"] * exit_price
+    fee = gross * FEE
+    net = gross - fee
+    pnl = net - position["cost_total"]
+    state["cash"] += net
+    trade = {
+        "symbol": symbol,
+        "entry_ts": position["entry_ts"],
+        "exit_ts": now_iso(),
+        "entry_price": position["entry_price"],
+        "exit_price": exit_price,
+        "qty": position["qty"],
+        "pnl": pnl,
+        "reason": reason,
+        "fees": position["entry_fee"] + fee,
+    }
+    state["trades"].append(trade)
+    del state["positions"][symbol]
+    log_event(strategy, "SELL", f"{symbol} PAPER SELL: {reason}", trade)
+
+
+def mark_equity(state: dict, market: dict) -> tuple[float, float]:
+    equity = state["cash"]
+    for symbol, position in state["positions"].items():
+        price = market.get(symbol, {}).get("close", position["entry_price"])
+        equity += position["qty"] * price
+    state["max_equity"] = max(float(state.get("max_equity", equity)), equity)
+    drawdown = (state["max_equity"] - equity) / state["max_equity"] * 100 if state["max_equity"] else 0.0
+    state["max_drawdown_pct"] = max(float(state.get("max_drawdown_pct", 0.0)), drawdown)
+    return equity, drawdown
+
+
+def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
+    for symbol in list(state["positions"]):
+        signal = market.get(symbol)
+        if not signal:
+            continue
+        position = state["positions"][symbol]
+        position["holding_cycles"] = int(position.get("holding_cycles", 0)) + 1
+        position["high_water"] = max(position.get("high_water", signal["high"]), signal["high"])
+        position["trailing_stop"] = max(
+            position.get("trailing_stop", 0.0),
+            position["high_water"] - strategy.atr_mult * signal["atr"],
+        )
+        reason = exit_reason(strategy, position, signal)
+        if reason:
+            sell(strategy, state, symbol, signal, reason)
+
+    equity, _ = mark_equity(state, market)
+    if equity <= INITIAL_CAPITAL * (1 - RISK_STOP):
+        state["stopped"] = True
+
+    if not state["stopped"]:
+        candidates = [
+            (symbol, signal) for symbol, signal in market.items()
+            if signal["entry_ok"] and state["last_signals"].get(symbol) != signal["candle_ts"]
+        ]
+        candidates.sort(key=lambda item: (item[1]["score"], item[1].get("quote_volume_eur", 0.0)), reverse=True)
+        for symbol, signal in candidates:
+            buy(strategy, state, symbol, signal)
+
+    state["last_signals"] = {symbol: signal["candle_ts"] for symbol, signal in market.items()}
+    state["cycles"] = int(state.get("cycles", 0)) + 1
+    state["last_cycle"] = now_iso()
+    equity, drawdown = mark_equity(state, market)
+    save_state(strategy, state)
+
+    wins = sum(1 for trade in state["trades"] if trade["pnl"] > 0)
+    realized = sum(trade["pnl"] for trade in state["trades"])
+    return {
+        "id": strategy.id,
+        "name": strategy.name,
+        "description": strategy.description,
+        "interval_minutes": strategy.interval,
+        "status": "STOP_RISK" if state["stopped"] else "ACTIVE",
+        "initial_capital": INITIAL_CAPITAL,
+        "trade_size": TRADE_EUR,
+        "cash": state["cash"],
+        "equity": equity,
+        "realized_pnl": realized,
+        "open_positions": len(state["positions"]),
+        "closed_trades": len(state["trades"]),
+        "win_rate": wins / len(state["trades"]) * 100 if state["trades"] else 0.0,
+        "max_drawdown_pct": state["max_drawdown_pct"],
+        "cycles": state["cycles"],
+        "passes": sum(1 for signal in market.values() if signal["entry_ok"]),
+        "positions": [
+            {"symbol": symbol, "entry_price": pos["entry_price"], "qty": pos["qty"], "entry_ts": pos["entry_ts"]}
+            for symbol, pos in state["positions"].items()
+        ],
+        "trades": state["trades"][-10:][::-1],
+    }
+
+
+def render_status(summaries: list[dict]) -> None:
+    lines = [
+        "# ATLAS — 10 strategie PAPER",
+        "",
+        f"Aggiornato: {now_iso()}",
+        "",
+        "Ogni strategia usa un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni.",
+        "",
+        "| Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for item in summaries:
+        lines.append(
+            f"| {item['name']} | {item['interval_minutes']}m | {item['cycles']} | "
+            f"{item['open_positions']} | {item['closed_trades']} | €{item['equity']:.2f} | "
+            f"€{item['realized_pnl']:+.2f} | {item['max_drawdown_pct']:.2f}% |"
+        )
+    lines += ["", "PAPER ONLY — nessun ordine reale e nessuna API privata."]
+    STATUS_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
+    aggregate_positions = {}
+    for state in states.values():
+        aggregate_positions.update(state.get("positions", {}))
+    universe = market_api.build_universe({"positions": aggregate_positions})
+    ranked_symbols = list(universe)
+
+    candles_by_interval: dict[int, dict[str, list[dict]]] = {}
+    for interval in sorted({strategy.interval for strategy in STRATEGIES}):
+        max_universe = max(strategy.universe_size for strategy in STRATEGIES if strategy.interval == interval)
+        candles_by_interval[interval] = {}
+        market_api.INTERVAL = interval
+        for symbol in ranked_symbols[:max_universe]:
+            info = universe[symbol]
+            try:
+                candles_by_interval[interval][symbol] = market_api.get_ohlc(info["pair"])
+            except Exception as exc:
+                log_event(STRATEGIES[0], "SCAN_ERROR", f"{symbol} {interval}m scan failed", {"error": str(exc)})
+
+    summaries = []
+    baseline_market = {}
+    for strategy in STRATEGIES:
+        profile_market = {}
+        symbols = ranked_symbols[:strategy.universe_size]
+        for symbol in symbols:
+            candles = candles_by_interval.get(strategy.interval, {}).get(symbol)
+            if not candles:
+                continue
+            signal = evaluate(strategy, candles)
+            signal["pair"] = universe[symbol]["pair"]
+            signal["quote_volume_eur"] = universe[symbol].get("quote_volume_eur", 0.0)
+            profile_market[symbol] = signal
+        summary = run_strategy(strategy, states[strategy.id], profile_market)
+        summaries.append(summary)
+        if strategy.id == "baseline_breakout":
+            baseline_market = profile_market
+
+    payload = {
+        "generated_at": now_iso(),
+        "mode": "PAPER",
+        "paper_only": True,
+        "account_capital": INITIAL_CAPITAL,
+        "trade_size": TRADE_EUR,
+        "max_positions": MAX_POSITIONS,
+        "strategy_count": len(summaries),
+        "strategies": summaries,
+        "market": [
+            {
+                "symbol": symbol,
+                "price": signal["close"],
+                "volume_eur_24h": signal["quote_volume_eur"],
+                "slope_pct": signal["slope200"],
+                "adx": signal["adx"],
+                "atr_pct": signal["atr_pct"],
+                "gate": "PASS" if signal["entry_ok"] else "WAIT",
+            }
+            for symbol, signal in baseline_market.items()
+        ],
+    }
+    SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    render_status(summaries)
+    log_event(STRATEGIES[0], "MULTI_CYCLE", "Ten-strategy PAPER cycle completed", {"strategies": len(summaries)})
+
+
+if __name__ == "__main__":
+    main()
+
