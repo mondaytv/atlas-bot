@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
       "trailing_stop": 78.13714285714285,
-      "holding_cycles": 41
+      "holding_cycles": 42
     },
     "LINK": {
       "symbol": "LINK",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793538000,
       "high_water": 10.42911,
       "trailing_stop": 10.26545,
-      "holding_cycles": 29
+      "holding_cycles": 30
     }
   },
   "trades": [
@@ -49,10 +49,10 @@
       "fees": 0.5168492334066415
     }
   ],
-  "cycles": 42,
+  "cycles": 43,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.3528326273709354,
-  "last_cycle": "2026-11-01T18:46:07.165081+00:00",
+  "max_drawdown_pct": 0.38249911864579644,
+  "last_cycle": "2026-11-01T18:56:09.210847+00:00",
   "last_signals": {
     "BTC": 1793552400,
     "ETH": 1793552400,
@@ -60,12 +60,11 @@
     "SOL": 1793552400,
     "TRX": 1793552400,
     "NEAR": 1793552400,
-    "LINK": 1793552400,
     "ZEC": 1793552400,
+    "LINK": 1793552400,
     "HYPE": 1793552400,
     "AVAX": 1793552400,
     "ZRO": 1793552400,
-    "PEPE": 1793552400,
     "UNI": 1793552400
   },
   "stopped": false,
