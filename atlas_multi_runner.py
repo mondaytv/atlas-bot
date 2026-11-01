@@ -55,7 +55,7 @@ STRATEGIES = (
     Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
     Strategy("bollinger_breakout", "Bollinger Breakout", "bollinger_breakout", 60, "1h · close sopra banda alta", atr_mult=2.2, max_hold=48),
     Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
-    Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "15m · top momentum, uscita al ciclo seguente", universe_size=10, atr_mult=1.2, max_hold=1),
+    Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "15m · top momentum, uscita dopo almeno 8 minuti", universe_size=10, atr_mult=1.2),
 )
 
 
@@ -374,8 +374,10 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
         return "ATR_TRAILING_STOP"
     if close <= position["entry_price"] * 0.94:
         return "HARD_STOP_6PCT"
-    if strategy.family == "sprint" and position.get("holding_cycles", 0) >= 1:
-        return "NEXT_CYCLE_EXIT"
+    if strategy.family == "sprint":
+        entry_time = datetime.fromisoformat(position["entry_ts"].replace("Z", "+00:00"))
+        if (datetime.now(timezone.utc) - entry_time).total_seconds() >= 8 * 60:
+            return "NEXT_CYCLE_EXIT"
     if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
         return "TIME_EXIT"
     if strategy.family in {"breakout_strict", "breakout_fast", "donchian", "bollinger_breakout"} and close < signal["low10"]:
