@@ -1,21 +1,21 @@
 # ATLAS — 10 strategie + 1 agente IA PAPER
 
-Aggiornato: 2026-11-01T23:27:47.116361+00:00
+Aggiornato: 2026-11-01T23:37:28.566744+00:00
 
 Ogni strategia e l'agente IA usano un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni.
 
 | Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline Breakout | 240m | 72 | 1 | 0 | €993.85 | €+0.00 | 0.63% |
-| Fast Breakout | 60m | 72 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| Donchian Trend | 60m | 72 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| EMA Trend | 60m | 72 | 1 | 4 | €991.65 | €-7.34 | 0.92% |
-| MACD Trend | 60m | 72 | 0 | 4 | €993.61 | €-6.39 | 0.66% |
-| Momentum 12 | 60m | 72 | 0 | 4 | €995.70 | €-4.30 | 0.45% |
-| RSI Pullback | 60m | 72 | 2 | 3 | €994.21 | €-5.72 | 0.63% |
-| Bollinger Breakout | 60m | 72 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
-| Mean Reversion | 60m | 72 | 2 | 6 | €993.67 | €-7.78 | 0.82% |
-| ATLAS AI Portfolio Trader | 60m | 4 | 1 | 0 | €999.99 | €+0.00 | 0.04% |
-| Sprint Momentum | 15m | 72 | 2 | 63 | €958.23 | €-41.25 | 4.18% |
+| Baseline Breakout | 240m | 73 | 1 | 0 | €994.29 | €+0.00 | 0.63% |
+| Fast Breakout | 60m | 73 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| Donchian Trend | 60m | 73 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| EMA Trend | 60m | 73 | 1 | 4 | €991.89 | €-7.34 | 0.92% |
+| MACD Trend | 60m | 73 | 0 | 4 | €993.61 | €-6.39 | 0.66% |
+| Momentum 12 | 60m | 73 | 0 | 4 | €995.70 | €-4.30 | 0.45% |
+| RSI Pullback | 60m | 73 | 2 | 3 | €994.92 | €-5.72 | 0.63% |
+| Bollinger Breakout | 60m | 73 | 0 | 1 | €994.45 | €-5.55 | 0.56% |
+| Mean Reversion | 60m | 73 | 2 | 6 | €993.98 | €-7.78 | 0.82% |
+| ATLAS AI Portfolio Trader | 60m | 5 | 1 | 0 | €1000.23 | €+0.00 | 0.04% |
+| Sprint Momentum | 15m | 73 | 2 | 63 | €958.23 | €-41.25 | 4.18% |
 
 PAPER ONLY — nessun ordine reale e nessuna API privata.
