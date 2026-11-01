@@ -5,37 +5,8 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 784.3758598040862,
-  "positions": {
-    "ZEC": {
-      "symbol": "ZEC",
-      "pair": "XZECZEUR",
-      "qty": 0.08964026800556255,
-      "entry_price": 1115.5700694,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T14:45:20.017609+00:00",
-      "entry_candle_ts": 1793543400,
-      "high_water": 1114.901,
-      "trailing_stop": 1108.7462,
-      "holding_cycles": 0
-    },
-    "SOL": {
-      "symbol": "SOL",
-      "pair": "SOLEUR",
-      "qty": 1.173198826557148,
-      "entry_price": 85.237044,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T14:45:20.017663+00:00",
-      "entry_candle_ts": 1793543400,
-      "high_water": 85.25,
-      "trailing_stop": 84.95771428571429,
-      "holding_cycles": 0
-    }
-  },
+  "cash": 983.3174902296834,
+  "positions": {},
   "trades": [
     {
       "symbol": "ZRO",
@@ -300,15 +271,37 @@
       "pnl": -0.46618490234835974,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5201402839922742
+    },
+    {
+      "symbol": "ZEC",
+      "entry_ts": "2026-11-01T14:45:20.017609+00:00",
+      "exit_ts": "2026-11-01T14:55:26.870191+00:00",
+      "entry_price": 1115.5700694,
+      "exit_price": 1112.35000487185,
+      "qty": 0.08964026800556255,
+      "pnl": -0.8078969639356046,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5192495166370237
+    },
+    {
+      "symbol": "SOL",
+      "entry_ts": "2026-11-01T14:45:20.017663+00:00",
+      "exit_ts": "2026-11-01T14:55:26.870393+00:00",
+      "entry_price": 85.237044,
+      "exit_price": 85.02299201564884,
+      "qty": 1.173198826557148,
+      "pnl": -0.7704726104671806,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5193470736041561
     }
   ],
-  "cycles": 17,
+  "cycles": 18,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 1.5722617028965487,
-  "last_cycle": "2026-11-01T14:45:20.017712+00:00",
+  "max_drawdown_pct": 1.6682509770316643,
+  "last_cycle": "2026-11-01T14:55:26.870456+00:00",
   "last_signals": {
-    "ETH": 1793543400,
     "BTC": 1793543400,
+    "ETH": 1793543400,
     "SOL": 1793543400,
     "XRP": 1793543400,
     "NEAR": 1793543400,
