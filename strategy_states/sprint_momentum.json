@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793547000,
       "high_water": 0.280662,
       "trailing_stop": 0.28008565714285716,
-      "holding_cycles": 0
+      "holding_cycles": 1
     },
     "ZRO": {
       "symbol": "ZRO",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793547000,
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
-      "holding_cycles": 0
+      "holding_cycles": 1
     }
   },
   "trades": [
@@ -390,10 +390,10 @@
       "fees": 0.5200508295098042
     }
   ],
-  "cycles": 23,
+  "cycles": 24,
   "max_equity": 1000.0,
   "max_drawdown_pct": 2.145073718716219,
-  "last_cycle": "2026-11-01T15:45:34.298476+00:00",
+  "last_cycle": "2026-11-01T15:46:11.199797+00:00",
   "last_signals": {
     "BTC": 1793547000,
     "ETH": 1793547000,
