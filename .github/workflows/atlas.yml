@@ -32,20 +32,6 @@ jobs:
         with:
           ref: main
 
-      - name: Verify cloud trigger token scope
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
-        shell: bash
-        run: |
-          test -n "$GH_TOKEN"
-          gh api repos/mondaytv/atlas-bot --jq '.private' >/dev/null
-          gh api repos/mondaytv/atlas-dashboard/actions/secrets/public-key \
-            --jq '.key_id' >/dev/null
-          gh workflow run atlas.yml \
-            --repo mondaytv/atlas-bot \
-            --ref main
-
       - name: Check schedule health and decide whether a cycle is due
         id: due
         shell: python
