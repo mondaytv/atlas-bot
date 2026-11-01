@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793548800,
       "high_water": 3.8834,
       "trailing_stop": 3.8377357142857145,
-      "holding_cycles": 9
+      "holding_cycles": 10
     },
     "ZEC": {
       "symbol": "ZEC",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793552400,
       "high_water": 1109.0,
       "trailing_stop": 1096.4395357142857,
-      "holding_cycles": 3
+      "holding_cycles": 4
     }
   },
   "trades": [
@@ -71,10 +71,10 @@
       "fees": 0.5193204669567194
     }
   ],
-  "cycles": 41,
+  "cycles": 42,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.5453918841456357,
-  "last_cycle": "2026-11-01T18:36:12.671107+00:00",
+  "last_cycle": "2026-11-01T18:46:07.746978+00:00",
   "last_signals": {
     "BTC": 1793552400,
     "ETH": 1793552400,
@@ -87,7 +87,8 @@
     "HYPE": 1793552400,
     "AVAX": 1793552400,
     "ZRO": 1793552400,
-    "PEPE": 1793552400
+    "PEPE": 1793552400,
+    "UNI": 1793552400
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/mean_reversion-before-liquidity-30d-2026-11.json"

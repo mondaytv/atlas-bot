@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
       "trailing_stop": 78.13714285714285,
-      "holding_cycles": 40
+      "holding_cycles": 41
     }
   },
   "trades": [
@@ -46,10 +46,10 @@
       "fees": 0.5130845351022981
     }
   ],
-  "cycles": 41,
+  "cycles": 42,
   "max_equity": 1000.1485377035106,
   "max_drawdown_pct": 0.44957808054982135,
-  "last_cycle": "2026-11-01T18:36:11.283195+00:00",
+  "last_cycle": "2026-11-01T18:46:06.580664+00:00",
   "last_signals": {
     "BTC": 1793552400,
     "ETH": 1793552400,
@@ -62,7 +62,8 @@
     "HYPE": 1793552400,
     "AVAX": 1793552400,
     "ZRO": 1793552400,
-    "PEPE": 1793552400
+    "PEPE": 1793552400,
+    "UNI": 1793552400
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/macd_trend-before-liquidity-30d-2026-11.json"
