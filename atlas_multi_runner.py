@@ -267,10 +267,10 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
         return "ATR_TRAILING_STOP"
     if close <= position["entry_price"] * 0.94:
         return "HARD_STOP_6PCT"
-    if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
-        return "TIME_EXIT"
     if strategy.family == "sprint" and position.get("holding_cycles", 0) >= 1:
         return "NEXT_CYCLE_EXIT"
+    if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
+        return "TIME_EXIT"
     if strategy.family in {"breakout_strict", "breakout_fast", "donchian", "bollinger_breakout"} and close < signal["low10"]:
         return "DONCHIAN_10_EXIT"
     if strategy.family == "ema" and signal["ema20"] < signal["ema50"]:
