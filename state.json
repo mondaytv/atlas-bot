@@ -19,35 +19,36 @@
       "entry_candle_ts": 1793534400,
       "high_water": 1.719,
       "trailing_stop": 1.5924285714285715,
-      "holding_cycles": 33
+      "holding_cycles": 34
     }
   },
   "trades": [],
-  "cycles": 59,
+  "cycles": 60,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.6298663687484577,
-  "last_cycle": "2026-11-01T21:26:48.433980+00:00",
+  "last_cycle": "2026-11-01T21:36:48.364790+00:00",
   "last_signals": {
     "BTC": 1793548800,
     "ETH": 1793548800,
     "XRP": 1793548800,
     "SOL": 1793548800,
-    "TRX": 1793548800,
-    "NEAR": 1793548800,
     "ZEC": 1793548800,
+    "NEAR": 1793548800,
+    "TRX": 1793548800,
     "LINK": 1793548800,
     "HYPE": 1793548800,
     "AVAX": 1793548800,
     "ADA": 1793548800,
+    "LTC": 1793548800,
     "INJ": 1793548800,
     "UNI": 1793548800,
-    "LTC": 1793548800,
+    "PEPE": 1793548800,
     "ZRO": 1793548800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/baseline_breakout-before-liquidity-30d-2026-11.json",
   "scheduler": {
-    "last_gap_minutes": 9.6,
+    "last_gap_minutes": 9.7,
     "max_gap_minutes": 9.8,
     "status": "HEALTHY"
   }
