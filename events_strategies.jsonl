@@ -262,3 +262,7 @@
 {"ts": "2026-11-01T22:07:07.201346+00:00", "strategy": "macd_trend", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.945786, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T22:07:10.279788+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.945786, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T22:07:10.282957+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T22:16:45.880616+00:00", "strategy": "baseline_breakout", "kind": "BOOK_ERROR", "message": "XDG book unavailable", "data": {"error": "Kraken PreTrade error: ['EQuery:Unknown asset pair']"}}
+{"ts": "2026-11-01T22:17:01.191384+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "HYPE PAPER SELL: ATR_TRAILING_STOP", "data": {"symbol": "HYPE", "entry_ts": "2026-11-01T22:07:10.279767+00:00", "exit_ts": "2026-11-01T22:17:01.191363+00:00", "entry_price": 78.945786, "exit_price": 78.29433800000001, "qty": 1.266692056242242, "pnl": -1.3430385282375994, "reason": "ATR_TRAILING_STOP", "fees": 0.5178545215826973}}
+{"ts": "2026-11-01T22:17:01.191559+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "NEAR PAPER BUY", "data": {"entry": 3.83296644, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T22:17:01.194091+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
