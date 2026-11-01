@@ -19,14 +19,14 @@
       "entry_candle_ts": 1793534400,
       "high_water": 1.719,
       "trailing_stop": 1.5924285714285715,
-      "holding_cycles": 32
+      "holding_cycles": 33
     }
   },
   "trades": [],
-  "cycles": 58,
+  "cycles": 59,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.6298663687484577,
-  "last_cycle": "2026-11-01T21:16:48.199112+00:00",
+  "last_cycle": "2026-11-01T21:26:48.433980+00:00",
   "last_signals": {
     "BTC": 1793548800,
     "ETH": 1793548800,
@@ -41,6 +41,7 @@
     "ADA": 1793548800,
     "INJ": 1793548800,
     "UNI": 1793548800,
+    "LTC": 1793548800,
     "ZRO": 1793548800
   },
   "stopped": false,
