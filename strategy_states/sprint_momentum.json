@@ -4,8 +4,37 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T11:14:54.468932+00:00",
   "initial_capital": 1000.0,
-  "cash": 997.2430088538167,
-  "positions": {},
+  "cash": 796.7230088538167,
+  "positions": {
+    "LINK": {
+      "symbol": "LINK",
+      "pair": "LINKEUR",
+      "qty": 9.454507229457025,
+      "entry_price": 10.57696584,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T11:34:43.791402+00:00",
+      "entry_candle_ts": 1793531700,
+      "high_water": 10.57168,
+      "trailing_stop": 10.526979142857144,
+      "holding_cycles": 0
+    },
+    "ZRO": {
+      "symbol": "ZRO",
+      "pair": "ZROEUR",
+      "qty": 59.81449729952498,
+      "entry_price": 1.6718355,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T11:34:43.791571+00:00",
+      "entry_candle_ts": 1793531700,
+      "high_water": 1.671,
+      "trailing_stop": 1.6608857142857143,
+      "holding_cycles": 0
+    }
+  },
   "trades": [
     {
       "symbol": "XRP",
@@ -52,21 +81,21 @@
       "fees": 0.5197401299350325
     }
   ],
-  "cycles": 3,
+  "cycles": 4,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.27569911461832813,
-  "last_cycle": "2026-11-01T11:24:39.494586+00:00",
+  "max_drawdown_pct": 0.3376941171170756,
+  "last_cycle": "2026-11-01T11:34:43.791629+00:00",
   "last_signals": {
-    "ETH": 1793530800,
-    "BTC": 1793530800,
-    "XRP": 1793530800,
-    "SOL": 1793530800,
-    "NEAR": 1793530800,
-    "TRX": 1793530800,
-    "LINK": 1793530800,
-    "ZEC": 1793530800,
-    "HYPE": 1793530800,
-    "ZRO": 1793530800
+    "ETH": 1793531700,
+    "BTC": 1793531700,
+    "XRP": 1793531700,
+    "SOL": 1793531700,
+    "NEAR": 1793531700,
+    "TRX": 1793531700,
+    "LINK": 1793531700,
+    "ZEC": 1793531700,
+    "HYPE": 1793531700,
+    "ZRO": 1793531700
   },
   "stopped": false
 }
