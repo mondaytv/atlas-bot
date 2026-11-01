@@ -16,6 +16,8 @@ jobs:
   atlas:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -32,9 +34,7 @@ jobs:
         run: python atlas_runner.py
 
       - name: Publish cockpit state
-        if: ${{ secrets.DASHBOARD_TOKEN != '' }}
-        env:
-          DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
+        if: ${{ env.DASHBOARD_TOKEN != '' }}
         run: |
           cp dashboard/state.json /tmp/atlas-dashboard-state.json
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" /tmp/atlas-dashboard
