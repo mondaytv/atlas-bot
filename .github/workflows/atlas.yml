@@ -1,8 +1,11 @@
-name: ATLAS hourly paper cycle
+name: ATLAS resilient paper cycle
 
 on:
   schedule:
+    # Primary hourly trigger plus a staggered recovery trigger.
+    # GitHub may delay or drop scheduled events; the due gate prevents duplicates.
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,23 +22,124 @@ jobs:
     env:
       DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
     steps:
-      - name: Checkout
+      - name: Checkout latest paper state
         uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check schedule health and decide whether a cycle is due
+        id: due
+        shell: python
+        env:
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          TRIGGER: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          import json
+          import math
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          state_path = Path("state.json")
+          state = json.loads(state_path.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          last_raw = state.get("last_cycle")
+          last = datetime.fromisoformat(last_raw.replace("Z", "+00:00")) if last_raw else None
+          gap_minutes = (now - last).total_seconds() / 60 if last else None
+          force = os.environ.get("FORCE_RUN", "false").lower() == "true"
+          due = force or gap_minutes is None or gap_minutes >= 50
+
+          scheduler = state.setdefault("scheduler", {})
+          missed = 0
+          if due and gap_minutes is not None:
+              missed = max(0, math.floor(gap_minutes / 60) - 1)
+              scheduler["last_gap_minutes"] = round(gap_minutes, 1)
+              scheduler["max_gap_minutes"] = max(
+                  float(scheduler.get("max_gap_minutes", 0.0)),
+                  round(gap_minutes, 1),
+              )
+              if missed:
+                  scheduler["missed_cycles_total"] = int(
+                      scheduler.get("missed_cycles_total", 0)
+                  ) + missed
+                  scheduler["last_recovery_at"] = now.isoformat()
+                  with Path("events.jsonl").open("a", encoding="utf-8") as events:
+                      events.write(json.dumps({
+                          "ts": now.isoformat(),
+                          "kind": "SCHEDULE_GAP",
+                          "message": "Recovered after delayed or dropped schedule events",
+                          "data": {
+                              "gap_minutes": round(gap_minutes, 1),
+                              "estimated_missed_cycles": missed,
+                              "trigger": os.environ.get("TRIGGER"),
+                              "schedule": os.environ.get("SCHEDULE") or None,
+                          },
+                      }) + "\n")
+              scheduler["status"] = "RECOVERED" if missed else "HEALTHY"
+              state_path.write_text(
+                  json.dumps(state, indent=2, ensure_ascii=False) + "\n",
+                  encoding="utf-8",
+              )
+
+          gap_label = "never" if gap_minutes is None else f"{gap_minutes:.1f} minutes"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"run={'true' if due else 'false'}\n")
+              output.write(f"gap_minutes={'' if gap_minutes is None else round(gap_minutes, 1)}\n")
+              output.write(f"missed_cycles={missed}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## ATLAS scheduler monitor\n\n")
+              summary.write(f"- Trigger: `{os.environ.get('TRIGGER')}`\n")
+              summary.write(f"- Cron: `{os.environ.get('SCHEDULE') or 'manual'}`\n")
+              summary.write(f"- Time since last successful cycle: {gap_label}\n")
+              summary.write(f"- Paper cycle due: **{'yes' if due else 'no'}**\n")
+              summary.write(f"- Estimated missed hourly cycles recovered: {missed}\n")
 
       - name: Set up Python
+        if: steps.due.outputs.run == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
+        if: steps.due.outputs.run == 'true'
         run: pip install -r requirements.txt
 
-      - name: Run ATLAS paper cycle
-        run: python atlas_runner.py
+      - name: Run ATLAS paper cycle with retry
+        if: steps.due.outputs.run == 'true'
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python atlas_runner.py; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "ATLAS attempt $attempt failed; retrying in 20 seconds"
+            sleep 20
+          done
+
+      - name: Commit updated paper state
+        if: steps.due.outputs.run == 'true'
+        shell: bash
+        run: |
+          git config user.name "atlas-bot"
+          git config user.email "atlas-bot@users.noreply.github.com"
+          git add state.json STATUS.md events.jsonl dashboard/state.json
+          if git diff --cached --quiet; then
+            echo "No state changes"
+          else
+            git commit -m "ATLAS cloud cycle"
+            git push origin HEAD:main
+          fi
 
       - name: Publish cockpit state
-        if: ${{ env.DASHBOARD_TOKEN != '' }}
+        if: ${{ always() && env.DASHBOARD_TOKEN != '' && (steps.due.outputs.run != 'true' || success()) }}
+        shell: bash
         run: |
+          rm -rf /tmp/atlas-dashboard
           cp dashboard/state.json /tmp/atlas-dashboard-state.json
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" /tmp/atlas-dashboard
           cp /tmp/atlas-dashboard-state.json /tmp/atlas-dashboard/state.json
@@ -47,17 +151,6 @@ jobs:
             echo "Dashboard state unchanged"
           else
             git commit -m "Update ATLAS dashboard state"
-            git push
+            git push origin HEAD:main
           fi
 
-      - name: Commit updated paper state
-        run: |
-          git config user.name "atlas-bot"
-          git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json STATUS.md events.jsonl dashboard/state.json
-          if git diff --cached --quiet; then
-            echo "No state changes"
-          else
-            git commit -m "ATLAS cloud cycle"
-            git push
-          fi
