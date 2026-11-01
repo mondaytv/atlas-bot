@@ -87,7 +87,9 @@ def discover_eur_pairs():
             continue
         if ".d" in key.lower() or ".d" in altname.lower():
             continue
-        base = wsname.split("/")[0].upper()\n        if base == "XBT":\n            base = "BTC"
+        base = wsname.split("/")[0].upper()
+        if base == "XBT":
+            base = "BTC"
         if base in EXCLUDED_BASES:
             continue
         pairs[base] = key
