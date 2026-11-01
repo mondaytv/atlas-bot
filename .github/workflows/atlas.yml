@@ -40,7 +40,7 @@ jobs:
         id: due
         shell: python
         env:
-          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
           TRIGGER: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           FAST_SAMPLE_MINUTES: ${{ env.FAST_SAMPLE_MINUTES }}
