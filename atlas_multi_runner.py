@@ -28,6 +28,8 @@ MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
 MIN_BOOK_DEPTH_MULTIPLE = 20.0
 LATENCY_BUFFER = 0.0002
+TEST_PLAN_ID = "liquidity-30d-2026-11"
+PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
 STATUS_FILE = Path("STATUS_STRATEGIES.md")
@@ -73,7 +75,8 @@ def state_path(strategy: Strategy) -> Path:
 
 def blank_state(strategy: Strategy) -> dict:
     return {
-        "version": "multi-paper-v1",
+        "version": "multi-paper-v2",
+        "test_plan_id": TEST_PLAN_ID,
         "strategy_id": strategy.id,
         "strategy_name": strategy.name,
         "started_at": now_iso(),
@@ -94,6 +97,16 @@ def load_state(strategy: Strategy) -> dict:
     path = state_path(strategy)
     if path.exists():
         state = json.loads(path.read_text(encoding="utf-8"))
+        if state.get("test_plan_id") != TEST_PLAN_ID:
+            PILOT_ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+            archive_path = PILOT_ARCHIVE_DIR / f"{strategy.id}-before-{TEST_PLAN_ID}.json"
+            if not archive_path.exists():
+                archive_path.write_text(
+                    json.dumps(state, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+            state = blank_state(strategy)
+            state["pilot_archive_file"] = archive_path.as_posix()
     else:
         state = blank_state(strategy)
 
@@ -110,7 +123,8 @@ def load_state(strategy: Strategy) -> dict:
             "cash_adjustment": delta,
         }
     state["initial_capital"] = INITIAL_CAPITAL
-    state["version"] = "multi-paper-v1"
+    state["version"] = "multi-paper-v2"
+    state["test_plan_id"] = TEST_PLAN_ID
     state["strategy_id"] = strategy.id
     state["strategy_name"] = strategy.name
     state.setdefault("cash", INITIAL_CAPITAL)
