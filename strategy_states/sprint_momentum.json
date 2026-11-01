@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 872.9610676946666,
+  "cash": 772.7010676946666,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -20,6 +20,20 @@
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
+    },
+    "TRX": {
+      "symbol": "TRX",
+      "pair": "TRXEUR",
+      "qty": 355.9869540264841,
+      "entry_price": 0.28090917060000004,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T18:06:04.907073+00:00",
+      "entry_candle_ts": 1793555100,
+      "high_water": 0.280776,
+      "trailing_stop": 0.2802083142857143,
+      "holding_cycles": 0
     }
   },
   "trades": [
@@ -486,21 +500,21 @@
       "fees": 0.519694349754534
     }
   ],
-  "cycles": 37,
+  "cycles": 38,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 2.7038932305333447,
-  "last_cycle": "2026-11-01T17:56:06.701905+00:00",
+  "max_drawdown_pct": 2.732159820828849,
+  "last_cycle": "2026-11-01T18:06:04.907238+00:00",
   "last_signals": {
-    "BTC": 1793554200,
-    "ETH": 1793554200,
-    "SOL": 1793554200,
-    "XRP": 1793554200,
-    "TRX": 1793554200,
-    "LINK": 1793554200,
-    "NEAR": 1793554200,
-    "ZEC": 1793554200,
-    "HYPE": 1793554200,
-    "AVAX": 1793554200
+    "BTC": 1793555100,
+    "ETH": 1793555100,
+    "XRP": 1793555100,
+    "SOL": 1793555100,
+    "NEAR": 1793555100,
+    "TRX": 1793555100,
+    "LINK": 1793555100,
+    "ZEC": 1793555100,
+    "HYPE": 1793555100,
+    "AVAX": 1793555100
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
