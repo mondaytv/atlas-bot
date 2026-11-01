@@ -5,7 +5,7 @@
   "strategy_name": "Momentum 12",
   "started_at": "2026-11-01T12:04:32.939846+00:00",
   "initial_capital": 1000.0,
-  "cash": 899.74,
+  "cash": 799.48,
   "positions": {
     "LINK": {
       "symbol": "LINK",
@@ -19,17 +19,31 @@
       "entry_candle_ts": 1793530800,
       "high_water": 10.57168,
       "trailing_stop": 10.389681428571429,
+      "holding_cycles": 1
+    },
+    "AVAX": {
+      "symbol": "AVAX",
+      "pair": "AVAXEUR",
+      "qty": 12.780263837300287,
+      "entry_price": 7.824564600000001,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T12:14:47.509765+00:00",
+      "entry_candle_ts": 1793530800,
+      "high_water": 7.893,
+      "trailing_stop": 7.742999999999999,
       "holding_cycles": 0
     }
   },
   "trades": [],
-  "cycles": 1,
+  "cycles": 2,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.03342517023886557,
-  "last_cycle": "2026-11-01T12:04:46.771269+00:00",
+  "max_drawdown_pct": 0.07369681618881713,
+  "last_cycle": "2026-11-01T12:14:47.509919+00:00",
   "last_signals": {
-    "BTC": 1793530800,
     "ETH": 1793530800,
+    "BTC": 1793530800,
     "XRP": 1793530800,
     "SOL": 1793530800,
     "NEAR": 1793530800,
@@ -39,7 +53,8 @@
     "HYPE": 1793530800,
     "ZRO": 1793530800,
     "PEPE": 1793530800,
-    "INJ": 1793530800
+    "INJ": 1793530800,
+    "AVAX": 1793530800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/momentum_12-before-liquidity-30d-2026-11.json"

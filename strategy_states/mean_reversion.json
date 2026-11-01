@@ -8,13 +8,13 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 1,
+  "cycles": 2,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-01T12:04:48.057250+00:00",
+  "last_cycle": "2026-11-01T12:14:48.913149+00:00",
   "last_signals": {
-    "BTC": 1793530800,
     "ETH": 1793530800,
+    "BTC": 1793530800,
     "XRP": 1793530800,
     "SOL": 1793530800,
     "NEAR": 1793530800,
@@ -24,7 +24,8 @@
     "HYPE": 1793530800,
     "ZRO": 1793530800,
     "PEPE": 1793530800,
-    "INJ": 1793530800
+    "INJ": 1793530800,
+    "AVAX": 1793530800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/mean_reversion-before-liquidity-30d-2026-11.json"

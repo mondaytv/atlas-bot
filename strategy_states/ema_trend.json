@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 1.674,
       "trailing_stop": 1.6247142857142856,
-      "holding_cycles": 0
+      "holding_cycles": 1
     },
     "LINK": {
       "symbol": "LINK",
@@ -33,17 +33,17 @@
       "entry_candle_ts": 1793530800,
       "high_water": 10.57168,
       "trailing_stop": 10.389681428571429,
-      "holding_cycles": 0
+      "holding_cycles": 1
     }
   },
   "trades": [],
-  "cycles": 1,
+  "cycles": 2,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.07038890695954479,
-  "last_cycle": "2026-11-01T12:04:45.916660+00:00",
+  "max_drawdown_pct": 0.13580675948180668,
+  "last_cycle": "2026-11-01T12:14:46.576455+00:00",
   "last_signals": {
-    "BTC": 1793530800,
     "ETH": 1793530800,
+    "BTC": 1793530800,
     "XRP": 1793530800,
     "SOL": 1793530800,
     "NEAR": 1793530800,
@@ -53,7 +53,8 @@
     "HYPE": 1793530800,
     "ZRO": 1793530800,
     "PEPE": 1793530800,
-    "INJ": 1793530800
+    "INJ": 1793530800,
+    "AVAX": 1793530800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"
