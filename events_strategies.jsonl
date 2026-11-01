@@ -140,3 +140,6 @@
 {"ts": "2026-11-01T15:45:34.298440+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "ZRO PAPER BUY", "data": {"entry": 1.7113422, "notional": 100.0, "fee": 0.26}}
 {"ts": "2026-11-01T15:45:34.300424+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
 {"ts": "2026-11-01T15:46:11.201575+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}
+{"ts": "2026-11-01T15:55:40.615413+00:00", "strategy": "sprint_momentum", "kind": "SELL", "message": "TRX PAPER SELL: NEXT_CYCLE_EXIT", "data": {"symbol": "TRX", "entry_ts": "2026-11-01T15:45:34.298388+00:00", "exit_ts": "2026-11-01T15:55:40.615394+00:00", "entry_price": 0.28073368546061805, "exit_price": 0.2800709746, "qty": 356.20947958533543, "pnl": -0.7554501246602854, "reason": "NEXT_CYCLE_EXIT", "fees": 0.5193862338839816}}
+{"ts": "2026-11-01T15:55:40.615571+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.848569400000001, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T15:55:40.616954+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

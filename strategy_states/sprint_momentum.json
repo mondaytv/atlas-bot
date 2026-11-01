@@ -5,22 +5,8 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 778.7332118614952,
+  "cash": 777.977761736835,
   "positions": {
-    "TRX": {
-      "symbol": "TRX",
-      "pair": "TRXEUR",
-      "qty": 356.20947958533543,
-      "entry_price": 0.28073368546061805,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T15:45:34.298388+00:00",
-      "entry_candle_ts": 1793547000,
-      "high_water": 0.280662,
-      "trailing_stop": 0.28008565714285716,
-      "holding_cycles": 1
-    },
     "ZRO": {
       "symbol": "ZRO",
       "pair": "ZROEUR",
@@ -34,6 +20,20 @@
       "high_water": 1.709,
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
+    },
+    "AVAX": {
+      "symbol": "AVAX",
+      "pair": "AVAXEUR",
+      "qty": 12.74117548097364,
+      "entry_price": 7.848569400000001,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T15:55:40.615565+00:00",
+      "entry_candle_ts": 1793547000,
+      "high_water": 7.874,
+      "trailing_stop": 7.844257142857143,
+      "holding_cycles": 0
     }
   },
   "trades": [
@@ -388,12 +388,23 @@
       "pnl": -0.5005010180466627,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5200508295098042
+    },
+    {
+      "symbol": "TRX",
+      "entry_ts": "2026-11-01T15:45:34.298388+00:00",
+      "exit_ts": "2026-11-01T15:55:40.615394+00:00",
+      "entry_price": 0.28073368546061805,
+      "exit_price": 0.2800709746,
+      "qty": 356.20947958533543,
+      "pnl": -0.7554501246602854,
+      "reason": "NEXT_CYCLE_EXIT",
+      "fees": 0.5193862338839816
     }
   ],
-  "cycles": 24,
+  "cycles": 25,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 2.145073718716219,
-  "last_cycle": "2026-11-01T15:46:11.199797+00:00",
+  "max_drawdown_pct": 2.2061346027186346,
+  "last_cycle": "2026-11-01T15:55:40.615600+00:00",
   "last_signals": {
     "BTC": 1793547000,
     "ETH": 1793547000,
@@ -404,7 +415,7 @@
     "LINK": 1793547000,
     "ZEC": 1793547000,
     "HYPE": 1793547000,
-    "ZRO": 1793547000
+    "AVAX": 1793547000
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
