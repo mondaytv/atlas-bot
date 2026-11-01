@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
       "trailing_stop": 78.13714285714285,
-      "holding_cycles": 42
+      "holding_cycles": 43
     },
     "LINK": {
       "symbol": "LINK",
@@ -32,8 +32,8 @@
       "entry_ts": "2026-11-01T14:05:06.959771+00:00",
       "entry_candle_ts": 1793538000,
       "high_water": 10.42911,
-      "trailing_stop": 10.26545,
-      "holding_cycles": 30
+      "trailing_stop": 10.27138857142857,
+      "holding_cycles": 31
     }
   },
   "trades": [
@@ -49,23 +49,24 @@
       "fees": 0.5168492334066415
     }
   ],
-  "cycles": 43,
+  "cycles": 44,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.38249911864579644,
-  "last_cycle": "2026-11-01T18:56:09.210847+00:00",
+  "max_drawdown_pct": 0.3899798105548939,
+  "last_cycle": "2026-11-01T19:06:17.468579+00:00",
   "last_signals": {
-    "BTC": 1793552400,
-    "ETH": 1793552400,
-    "XRP": 1793552400,
-    "SOL": 1793552400,
-    "TRX": 1793552400,
-    "NEAR": 1793552400,
-    "ZEC": 1793552400,
-    "LINK": 1793552400,
-    "HYPE": 1793552400,
-    "AVAX": 1793552400,
-    "ZRO": 1793552400,
-    "UNI": 1793552400
+    "BTC": 1793556000,
+    "ETH": 1793556000,
+    "XRP": 1793556000,
+    "SOL": 1793556000,
+    "TRX": 1793556000,
+    "NEAR": 1793556000,
+    "LINK": 1793556000,
+    "ZEC": 1793556000,
+    "HYPE": 1793556000,
+    "AVAX": 1793556000,
+    "ZRO": 1793556000,
+    "ADA": 1793556000,
+    "UNI": 1793556000
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/rsi_pullback-before-liquidity-30d-2026-11.json"
