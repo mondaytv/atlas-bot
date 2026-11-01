@@ -5,8 +5,37 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 986.0785509062869,
-  "positions": {},
+  "cash": 785.5585509062869,
+  "positions": {
+    "ZEC": {
+      "symbol": "ZEC",
+      "pair": "XZECZEUR",
+      "qty": 0.08959375800832686,
+      "entry_price": 1116.1491852,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T14:35:17.911160+00:00",
+      "entry_candle_ts": 1793542500,
+      "high_water": 1114.176,
+      "trailing_stop": 1107.9954857142857,
+      "holding_cycles": 0
+    },
+    "SOL": {
+      "symbol": "SOL",
+      "pair": "SOLEUR",
+      "qty": 1.1745771146522577,
+      "entry_price": 85.137024,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T14:35:17.911339+00:00",
+      "entry_candle_ts": 1793542500,
+      "high_water": 85.28,
+      "trailing_stop": 84.98942857142858,
+      "holding_cycles": 0
+    }
+  },
   "trades": [
     {
       "symbol": "ZRO",
@@ -251,21 +280,21 @@
       "fees": 0.5199539558627231
     }
   ],
-  "cycles": 15,
+  "cycles": 16,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 1.3921449093713134,
-  "last_cycle": "2026-11-01T14:25:14.602931+00:00",
+  "max_drawdown_pct": 1.4571352925897827,
+  "last_cycle": "2026-11-01T14:35:17.911380+00:00",
   "last_signals": {
-    "ETH": 1793541600,
-    "BTC": 1793541600,
-    "SOL": 1793541600,
-    "XRP": 1793541600,
-    "NEAR": 1793541600,
-    "TRX": 1793541600,
-    "LINK": 1793541600,
-    "ZEC": 1793541600,
-    "HYPE": 1793541600,
-    "ZRO": 1793541600
+    "ETH": 1793542500,
+    "BTC": 1793542500,
+    "SOL": 1793542500,
+    "XRP": 1793542500,
+    "NEAR": 1793542500,
+    "TRX": 1793542500,
+    "LINK": 1793542500,
+    "ZEC": 1793542500,
+    "HYPE": 1793542500,
+    "ZRO": 1793542500
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"
