@@ -5,7 +5,7 @@
   "strategy_name": "Mean Reversion",
   "started_at": "2026-11-01T12:04:32.940521+00:00",
   "initial_capital": 1000.0,
-  "cash": 799.48,
+  "cash": 797.1086177786019,
   "positions": {
     "SOL": {
       "symbol": "SOL",
@@ -19,42 +19,53 @@
       "entry_candle_ts": 1793534400,
       "high_water": 85.38,
       "trailing_stop": 84.79392857142857,
-      "holding_cycles": 18
+      "holding_cycles": 19
     },
-    "PEPE": {
-      "symbol": "PEPE",
-      "pair": "PEPEEUR",
-      "qty": 22707245.968476076,
-      "entry_price": 4.4038806e-06,
+    "NEAR": {
+      "symbol": "NEAR",
+      "pair": "NEAREUR",
+      "qty": 25.745481794097998,
+      "entry_price": 3.88417668,
       "entry_notional": 100.0,
       "entry_fee": 0.26,
       "cost_total": 100.26,
-      "entry_ts": "2026-11-01T13:05:07.322742+00:00",
-      "entry_candle_ts": 1793534400,
-      "high_water": 4.41e-06,
-      "trailing_stop": 4.3212857142857145e-06,
-      "holding_cycles": 18
+      "entry_ts": "2026-11-01T16:05:39.390900+00:00",
+      "entry_candle_ts": 1793545200,
+      "high_water": 3.9192,
+      "trailing_stop": 3.8690571428571428,
+      "holding_cycles": 0
     }
   },
-  "trades": [],
-  "cycles": 25,
+  "trades": [
+    {
+      "symbol": "PEPE",
+      "entry_ts": "2026-11-01T13:05:07.322742+00:00",
+      "exit_ts": "2026-11-01T16:05:39.390709+00:00",
+      "entry_price": 4.4038806e-06,
+      "exit_price": 4.3221354e-06,
+      "qty": 22707245.968476076,
+      "pnl": -2.3713822213981075,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5151738582558301
+    }
+  ],
+  "cycles": 26,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.25905835259200105,
-  "last_cycle": "2026-11-01T15:55:40.348162+00:00",
+  "max_drawdown_pct": 0.29028207636824843,
+  "last_cycle": "2026-11-01T16:05:39.390964+00:00",
   "last_signals": {
-    "BTC": 1793541600,
-    "ETH": 1793541600,
-    "SOL": 1793541600,
-    "XRP": 1793541600,
-    "TRX": 1793541600,
-    "NEAR": 1793541600,
-    "LINK": 1793541600,
-    "ZEC": 1793541600,
-    "HYPE": 1793541600,
-    "AVAX": 1793541600,
-    "ZRO": 1793541600,
-    "PEPE": 1793541600,
-    "INJ": 1793541600
+    "BTC": 1793545200,
+    "ETH": 1793545200,
+    "SOL": 1793545200,
+    "XRP": 1793545200,
+    "TRX": 1793545200,
+    "NEAR": 1793545200,
+    "LINK": 1793545200,
+    "ZEC": 1793545200,
+    "HYPE": 1793545200,
+    "AVAX": 1793545200,
+    "ZRO": 1793545200,
+    "PEPE": 1793545200
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/mean_reversion-before-liquidity-30d-2026-11.json"

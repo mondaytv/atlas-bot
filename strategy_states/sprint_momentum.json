@@ -5,7 +5,7 @@
   "strategy_name": "Sprint Momentum",
   "started_at": "2026-11-01T12:04:32.940892+00:00",
   "initial_capital": 1000.0,
-  "cash": 777.977761736835,
+  "cash": 777.4051682076245,
   "positions": {
     "ZRO": {
       "symbol": "ZRO",
@@ -21,18 +21,18 @@
       "trailing_stop": 1.6933142857142858,
       "holding_cycles": 1
     },
-    "AVAX": {
-      "symbol": "AVAX",
-      "pair": "AVAXEUR",
-      "qty": 12.74117548097364,
-      "entry_price": 7.848569400000001,
+    "TRX": {
+      "symbol": "TRX",
+      "pair": "TRXEUR",
+      "qty": 356.5489076227765,
+      "entry_price": 0.2804664321277308,
       "entry_notional": 100.0,
       "entry_fee": 0.26,
       "cost_total": 100.26,
-      "entry_ts": "2026-11-01T15:55:40.615565+00:00",
-      "entry_candle_ts": 1793547000,
-      "high_water": 7.874,
-      "trailing_stop": 7.844257142857143,
+      "entry_ts": "2026-11-01T16:05:39.744383+00:00",
+      "entry_candle_ts": 1793547900,
+      "high_water": 0.280778,
+      "trailing_stop": 0.2801611142857143,
       "holding_cycles": 0
     }
   },
@@ -399,23 +399,34 @@
       "pnl": -0.7554501246602854,
       "reason": "NEXT_CYCLE_EXIT",
       "fees": 0.5193862338839816
+    },
+    {
+      "symbol": "AVAX",
+      "entry_ts": "2026-11-01T15:55:40.615565+00:00",
+      "exit_ts": "2026-11-01T16:05:39.744202+00:00",
+      "entry_price": 7.848569400000001,
+      "exit_price": 7.8444308000000005,
+      "qty": 12.74117548097364,
+      "pnl": -0.5725935292105788,
+      "reason": "ATR_TRAILING_STOP",
+      "fees": 0.5198629003650015
     }
   ],
-  "cycles": 25,
+  "cycles": 26,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 2.2061346027186346,
-  "last_cycle": "2026-11-01T15:55:40.615600+00:00",
+  "max_drawdown_pct": 2.264276342066739,
+  "last_cycle": "2026-11-01T16:05:39.744449+00:00",
   "last_signals": {
-    "BTC": 1793547000,
-    "ETH": 1793547000,
-    "SOL": 1793547000,
-    "XRP": 1793547000,
-    "TRX": 1793547000,
-    "NEAR": 1793547000,
-    "LINK": 1793547000,
-    "ZEC": 1793547000,
-    "HYPE": 1793547000,
-    "AVAX": 1793547000
+    "BTC": 1793547900,
+    "ETH": 1793547900,
+    "SOL": 1793547900,
+    "XRP": 1793547900,
+    "TRX": 1793547900,
+    "NEAR": 1793547900,
+    "LINK": 1793547900,
+    "ZEC": 1793547900,
+    "HYPE": 1793547900,
+    "AVAX": 1793547900
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/sprint_momentum-before-liquidity-30d-2026-11.json"

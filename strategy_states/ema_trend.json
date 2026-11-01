@@ -18,8 +18,8 @@
       "entry_ts": "2026-11-01T12:04:45.916418+00:00",
       "entry_candle_ts": 1793530800,
       "high_water": 1.719,
-      "trailing_stop": 1.668,
-      "holding_cycles": 24
+      "trailing_stop": 1.6688571428571428,
+      "holding_cycles": 25
     },
     "AVAX": {
       "symbol": "AVAX",
@@ -31,9 +31,9 @@
       "cost_total": 100.26,
       "entry_ts": "2026-11-01T14:05:05.468677+00:00",
       "entry_candle_ts": 1793538000,
-      "high_water": 7.867,
-      "trailing_stop": 7.706,
-      "holding_cycles": 12
+      "high_water": 7.876,
+      "trailing_stop": 7.708285714285715,
+      "holding_cycles": 13
     }
   },
   "trades": [
@@ -49,24 +49,23 @@
       "fees": 0.5168492334066415
     }
   ],
-  "cycles": 25,
+  "cycles": 26,
   "max_equity": 1000.5709204635477,
   "max_drawdown_pct": 0.25824273566566947,
-  "last_cycle": "2026-11-01T15:55:38.613597+00:00",
+  "last_cycle": "2026-11-01T16:05:37.234666+00:00",
   "last_signals": {
-    "BTC": 1793541600,
-    "ETH": 1793541600,
-    "SOL": 1793541600,
-    "XRP": 1793541600,
-    "TRX": 1793541600,
-    "NEAR": 1793541600,
-    "LINK": 1793541600,
-    "ZEC": 1793541600,
-    "HYPE": 1793541600,
-    "AVAX": 1793541600,
-    "ZRO": 1793541600,
-    "PEPE": 1793541600,
-    "INJ": 1793541600
+    "BTC": 1793545200,
+    "ETH": 1793545200,
+    "SOL": 1793545200,
+    "XRP": 1793545200,
+    "TRX": 1793545200,
+    "NEAR": 1793545200,
+    "LINK": 1793545200,
+    "ZEC": 1793545200,
+    "HYPE": 1793545200,
+    "AVAX": 1793545200,
+    "ZRO": 1793545200,
+    "PEPE": 1793545200
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"

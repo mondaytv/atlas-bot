@@ -18,8 +18,8 @@
       "entry_ts": "2026-11-01T12:04:46.343843+00:00",
       "entry_candle_ts": 1793530800,
       "high_water": 79.08,
-      "trailing_stop": 78.12142857142857,
-      "holding_cycles": 24
+      "trailing_stop": 78.12857142857142,
+      "holding_cycles": 25
     },
     "ZRO": {
       "symbol": "ZRO",
@@ -32,8 +32,8 @@
       "entry_ts": "2026-11-01T14:05:05.964414+00:00",
       "entry_candle_ts": 1793538000,
       "high_water": 1.719,
-      "trailing_stop": 1.668,
-      "holding_cycles": 12
+      "trailing_stop": 1.6688571428571428,
+      "holding_cycles": 13
     }
   },
   "trades": [
@@ -49,24 +49,23 @@
       "fees": 0.520327907318958
     }
   ],
-  "cycles": 25,
+  "cycles": 26,
   "max_equity": 1000.1485377035106,
   "max_drawdown_pct": 0.25471422182150294,
-  "last_cycle": "2026-11-01T15:55:38.959944+00:00",
+  "last_cycle": "2026-11-01T16:05:37.669229+00:00",
   "last_signals": {
-    "BTC": 1793541600,
-    "ETH": 1793541600,
-    "SOL": 1793541600,
-    "XRP": 1793541600,
-    "TRX": 1793541600,
-    "NEAR": 1793541600,
-    "LINK": 1793541600,
-    "ZEC": 1793541600,
-    "HYPE": 1793541600,
-    "AVAX": 1793541600,
-    "ZRO": 1793541600,
-    "PEPE": 1793541600,
-    "INJ": 1793541600
+    "BTC": 1793545200,
+    "ETH": 1793545200,
+    "SOL": 1793545200,
+    "XRP": 1793545200,
+    "TRX": 1793545200,
+    "NEAR": 1793545200,
+    "LINK": 1793545200,
+    "ZEC": 1793545200,
+    "HYPE": 1793545200,
+    "AVAX": 1793545200,
+    "ZRO": 1793545200,
+    "PEPE": 1793545200
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/macd_trend-before-liquidity-30d-2026-11.json"
