@@ -19,7 +19,7 @@
       "entry_candle_ts": 1793530800,
       "high_water": 1.719,
       "trailing_stop": 1.6694285714285715,
-      "holding_cycles": 33
+      "holding_cycles": 34
     },
     "AVAX": {
       "symbol": "AVAX",
@@ -33,7 +33,7 @@
       "entry_candle_ts": 1793538000,
       "high_water": 7.876,
       "trailing_stop": 7.711714285714286,
-      "holding_cycles": 21
+      "holding_cycles": 22
     }
   },
   "trades": [
@@ -49,10 +49,10 @@
       "fees": 0.5168492334066415
     }
   ],
-  "cycles": 34,
+  "cycles": 35,
   "max_equity": 1000.5709204635477,
   "max_drawdown_pct": 0.25824273566566947,
-  "last_cycle": "2026-11-01T17:25:47.154155+00:00",
+  "last_cycle": "2026-11-01T17:36:02.814983+00:00",
   "last_signals": {
     "BTC": 1793548800,
     "ETH": 1793548800,
@@ -65,7 +65,8 @@
     "HYPE": 1793548800,
     "AVAX": 1793548800,
     "ZRO": 1793548800,
-    "PEPE": 1793548800
+    "PEPE": 1793548800,
+    "UNI": 1793548800
   },
   "stopped": false,
   "pilot_archive_file": "pilot_archive/ema_trend-before-liquidity-30d-2026-11.json"
