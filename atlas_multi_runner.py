@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import atlas_runner as market_api
+import requests
 
 
 INITIAL_CAPITAL = 1000.0
@@ -22,6 +23,11 @@ MAX_POSITIONS = 2
 FEE = 0.0026
 SLIPPAGE = 0.0005
 RISK_STOP = 0.10
+MIN_VOLUME_EUR_24H = 500000.0
+MAX_SPREAD_PCT = 0.25
+MAX_EXECUTION_IMPACT_PCT = 0.35
+MIN_BOOK_DEPTH_MULTIPLE = 20.0
+LATENCY_BUFFER = 0.0002
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
 STATUS_FILE = Path("STATUS_STRATEGIES.md")
@@ -130,6 +136,107 @@ def log_event(strategy: Strategy, kind: str, message: str, data: dict | None = N
         row["data"] = data
     with EVENTS_FILE.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _walk_buy(asks: list[dict], quote_amount: float) -> float:
+    remaining = quote_amount
+    acquired = 0.0
+    spent = 0.0
+    for level in asks:
+        price, quantity = float(level["price"]), float(level["qty"])
+        available_quote = price * quantity
+        take_quote = min(remaining, available_quote)
+        acquired += take_quote / price
+        spent += take_quote
+        remaining -= take_quote
+        if remaining <= 1e-9:
+            break
+    if remaining > 0.01 or acquired <= 0:
+        raise RuntimeError("Insufficient ask depth for paper order")
+    return spent / acquired
+
+
+def _walk_sell(bids: list[dict], base_quantity: float) -> float:
+    remaining = base_quantity
+    sold = 0.0
+    proceeds = 0.0
+    for level in bids:
+        price, quantity = float(level["price"]), float(level["qty"])
+        take_quantity = min(remaining, quantity)
+        sold += take_quantity
+        proceeds += take_quantity * price
+        remaining -= take_quantity
+        if remaining <= 1e-12:
+            break
+    if remaining > 1e-9 or sold <= 0:
+        raise RuntimeError("Insufficient bid depth for paper order")
+    return proceeds / sold
+
+
+def analyze_book(result: dict, quote_amount: float = TRADE_EUR) -> dict:
+    bids = result.get("bids") or []
+    asks = result.get("asks") or []
+    if not bids or not asks:
+        raise RuntimeError("Empty Kraken pre-trade book")
+    best_bid = float(bids[0]["price"])
+    best_ask = float(asks[0]["price"])
+    if best_bid <= 0 or best_ask <= best_bid:
+        raise RuntimeError("Invalid Kraken bid/ask")
+    mid = (best_bid + best_ask) / 2
+    spread_pct = (best_ask - best_bid) / mid * 100
+    bid_depth_eur = sum(float(level["price"]) * float(level["qty"]) for level in bids)
+    ask_depth_eur = sum(float(level["price"]) * float(level["qty"]) for level in asks)
+    buy_vwap = _walk_buy(asks, quote_amount)
+    base_quantity = quote_amount / mid
+    sell_vwap = _walk_sell(bids, base_quantity)
+    buy_price = buy_vwap * (1 + LATENCY_BUFFER)
+    sell_price = sell_vwap * (1 - LATENCY_BUFFER)
+    buy_impact_pct = (buy_price / mid - 1) * 100
+    sell_impact_pct = (1 - sell_price / mid) * 100
+    minimum_depth = quote_amount * MIN_BOOK_DEPTH_MULTIPLE
+    book_ok = (
+        spread_pct <= MAX_SPREAD_PCT
+        and bid_depth_eur >= minimum_depth
+        and ask_depth_eur >= minimum_depth
+        and buy_impact_pct <= MAX_EXECUTION_IMPACT_PCT
+        and sell_impact_pct <= MAX_EXECUTION_IMPACT_PCT
+    )
+    if spread_pct > MAX_SPREAD_PCT:
+        reason = "SPREAD"
+    elif min(bid_depth_eur, ask_depth_eur) < minimum_depth:
+        reason = "DEPTH"
+    elif max(buy_impact_pct, sell_impact_pct) > MAX_EXECUTION_IMPACT_PCT:
+        reason = "IMPACT"
+    else:
+        reason = "OK"
+    return {
+        "book_ok": book_ok,
+        "book_reason": reason,
+        "best_bid": best_bid,
+        "best_ask": best_ask,
+        "mark_price": mid,
+        "spread_pct": spread_pct,
+        "bid_depth_eur": bid_depth_eur,
+        "ask_depth_eur": ask_depth_eur,
+        "buy_price": buy_price,
+        "sell_price": sell_price,
+        "buy_impact_pct": buy_impact_pct,
+        "sell_impact_pct": sell_impact_pct,
+    }
+
+
+def get_book_metrics(symbol: str) -> dict:
+    response = requests.get(
+        "https://api.kraken.com/0/public/PreTrade",
+        params={"symbol": f"{symbol}/EUR"},
+        timeout=20,
+        headers={"Accept": "application/json", "User-Agent": "ATLAS-Paper-Bot/2.0"},
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if payload.get("error"):
+        raise RuntimeError(f"Kraken PreTrade error: {payload['error']}")
+    return analyze_book(payload["result"])
 
 
 def sma(values: list[float], length: int) -> float | None:
@@ -292,7 +399,7 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
     notional = min(TRADE_EUR, max(0.0, state["cash"] / (1 + FEE)))
     if notional < 5:
         return
-    entry = signal["close"] * (1 + SLIPPAGE)
+    entry = signal.get("buy_price", signal["close"] * (1 + SLIPPAGE))
     fee = notional * FEE
     quantity = notional / entry
     state["cash"] -= notional + fee
@@ -315,7 +422,7 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
 
 def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str) -> None:
     position = state["positions"][symbol]
-    exit_price = signal["close"] * (1 - SLIPPAGE)
+    exit_price = signal.get("sell_price", signal["close"] * (1 - SLIPPAGE))
     gross = position["qty"] * exit_price
     fee = gross * FEE
     net = gross - fee
@@ -340,7 +447,8 @@ def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str
 def mark_equity(state: dict, market: dict) -> tuple[float, float]:
     equity = state["cash"]
     for symbol, position in state["positions"].items():
-        price = market.get(symbol, {}).get("close", position["entry_price"])
+        signal = market.get(symbol, {})
+        price = signal.get("mark_price", signal.get("close", position["entry_price"]))
         equity += position["qty"] * price
     state["max_equity"] = max(float(state.get("max_equity", equity)), equity)
     drawdown = (state["max_equity"] - equity) / state["max_equity"] * 100 if state["max_equity"] else 0.0
@@ -436,8 +544,18 @@ def main() -> None:
     aggregate_positions = {}
     for state in states.values():
         aggregate_positions.update(state.get("positions", {}))
+    market_api.MIN_QUOTE_VOLUME_EUR = MIN_VOLUME_EUR_24H
+    market_api.MAX_UNIVERSE = 20
     universe = market_api.build_universe({"positions": aggregate_positions})
     ranked_symbols = list(universe)
+
+    books = {}
+    for symbol in ranked_symbols:
+        try:
+            books[symbol] = get_book_metrics(symbol)
+        except Exception as exc:
+            books[symbol] = {"book_ok": False, "book_reason": "BOOK_UNAVAILABLE"}
+            log_event(STRATEGIES[0], "BOOK_ERROR", f"{symbol} book unavailable", {"error": str(exc)})
 
     candles_by_interval: dict[int, dict[str, list[dict]]] = {}
     for interval in sorted({strategy.interval for strategy in STRATEGIES}):
@@ -463,6 +581,15 @@ def main() -> None:
             signal = evaluate(strategy, candles)
             signal["pair"] = universe[symbol]["pair"]
             signal["quote_volume_eur"] = universe[symbol].get("quote_volume_eur", 0.0)
+            signal.update(books.get(symbol, {"book_ok": False, "book_reason": "BOOK_UNAVAILABLE"}))
+            signal["technical_entry_ok"] = signal["entry_ok"]
+            signal["volume_ok"] = signal["quote_volume_eur"] >= MIN_VOLUME_EUR_24H
+            signal["liquidity_ok"] = signal["volume_ok"] and signal.get("book_ok", False)
+            if not signal["volume_ok"]:
+                signal["liquidity_reason"] = "VOLUME"
+            else:
+                signal["liquidity_reason"] = signal.get("book_reason", "BOOK_UNAVAILABLE")
+            signal["entry_ok"] = signal["technical_entry_ok"] and signal["liquidity_ok"]
             profile_market[symbol] = signal
         summary = run_strategy(strategy, states[strategy.id], profile_market)
         summaries.append(summary)
@@ -477,16 +604,32 @@ def main() -> None:
         "trade_size": TRADE_EUR,
         "max_positions": MAX_POSITIONS,
         "strategy_count": len(summaries),
+        "execution_policy": {
+            "min_volume_eur_24h": MIN_VOLUME_EUR_24H,
+            "max_spread_pct": MAX_SPREAD_PCT,
+            "max_execution_impact_pct": MAX_EXECUTION_IMPACT_PCT,
+            "min_book_depth_multiple": MIN_BOOK_DEPTH_MULTIPLE,
+            "latency_buffer_pct": LATENCY_BUFFER * 100,
+            "source": "Kraken public PreTrade top-10 book",
+        },
         "strategies": summaries,
         "market": [
             {
                 "symbol": symbol,
-                "price": signal["close"],
+                "price": signal.get("mark_price", signal["close"]),
                 "volume_eur_24h": signal["quote_volume_eur"],
                 "slope_pct": signal["slope200"],
                 "adx": signal["adx"],
                 "atr_pct": signal["atr_pct"],
                 "gate": "PASS" if signal["entry_ok"] else "WAIT",
+                "technical_gate": "PASS" if signal["technical_entry_ok"] else "WAIT",
+                "liquidity": "TRADEABLE" if signal["liquidity_ok"] else "BLOCKED",
+                "liquidity_reason": signal["liquidity_reason"],
+                "spread_pct": signal.get("spread_pct"),
+                "bid_depth_eur": signal.get("bid_depth_eur"),
+                "ask_depth_eur": signal.get("ask_depth_eur"),
+                "buy_impact_pct": signal.get("buy_impact_pct"),
+                "sell_impact_pct": signal.get("sell_impact_pct"),
             }
             for symbol, signal in baseline_market.items()
         ],
