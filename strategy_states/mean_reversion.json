@@ -5,22 +5,8 @@
   "strategy_name": "Mean Reversion",
   "started_at": "2026-11-01T12:04:32.940521+00:00",
   "initial_capital": 1000.0,
-  "cash": 792.343818663655,
+  "cash": 891.960657849134,
   "positions": {
-    "NEAR": {
-      "symbol": "NEAR",
-      "pair": "NEAREUR",
-      "qty": 26.14334754051726,
-      "entry_price": 3.82506486,
-      "entry_notional": 100.0,
-      "entry_fee": 0.26,
-      "cost_total": 100.26,
-      "entry_ts": "2026-11-01T19:06:18.209699+00:00",
-      "entry_candle_ts": 1793556000,
-      "high_water": 3.877,
-      "trailing_stop": 3.8272,
-      "holding_cycles": 23
-    },
     "INJ": {
       "symbol": "INJ",
       "pair": "INJEUR",
@@ -33,7 +19,7 @@
       "entry_candle_ts": 1793559600,
       "high_water": 6.414,
       "trailing_stop": 6.335464285714286,
-      "holding_cycles": 16
+      "holding_cycles": 17
     }
   },
   "trades": [
@@ -91,12 +77,23 @@
       "pnl": -1.4444079479200695,
       "reason": "ATR_TRAILING_STOP",
       "fees": 0.5175902740479325
+    },
+    {
+      "symbol": "NEAR",
+      "entry_ts": "2026-11-01T19:06:18.209699+00:00",
+      "exit_ts": "2026-11-01T22:57:08.725905+00:00",
+      "entry_price": 3.82506486,
+      "exit_price": 3.82034159848252,
+      "qty": 26.14334754051726,
+      "pnl": -0.6431608145210532,
+      "reason": "TIME_EXIT",
+      "fees": 0.5196789471448218
     }
   ],
-  "cycles": 67,
+  "cycles": 68,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.8235672096860184,
-  "last_cycle": "2026-11-01T22:47:03.148762+00:00",
+  "last_cycle": "2026-11-01T22:57:08.726086+00:00",
   "last_signals": {
     "BTC": 1793566800,
     "ETH": 1793566800,
