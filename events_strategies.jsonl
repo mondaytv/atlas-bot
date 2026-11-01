@@ -1,0 +1,12 @@
+{"ts": "2026-11-01T11:15:10.686024+00:00", "strategy": "ema_trend", "kind": "BUY", "message": "STX PAPER BUY", "data": {"entry": 0.2879439, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:10.686253+00:00", "strategy": "ema_trend", "kind": "BUY", "message": "ZRO PAPER BUY", "data": {"entry": 1.6608299999999998, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:11.601501+00:00", "strategy": "macd_trend", "kind": "BUY", "message": "HYPE PAPER BUY", "data": {"entry": 78.749355, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:11.601643+00:00", "strategy": "macd_trend", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.881939, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:12.500145+00:00", "strategy": "momentum_12", "kind": "BUY", "message": "AVAX PAPER BUY", "data": {"entry": 7.881939, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:12.500286+00:00", "strategy": "momentum_12", "kind": "BUY", "message": "ZAMA PAPER BUY", "data": {"entry": 0.06303149999999999, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:13.402158+00:00", "strategy": "rsi_pullback", "kind": "BUY", "message": "QNT PAPER BUY", "data": {"entry": 178.459185, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:13.402293+00:00", "strategy": "rsi_pullback", "kind": "BUY", "message": "LINK PAPER BUY", "data": {"entry": 10.510322534999998, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:15.195572+00:00", "strategy": "mean_reversion", "kind": "BUY", "message": "PEPE PAPER BUY", "data": {"entry": 4.3991985e-06, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:15.555339+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "XRP PAPER BUY", "data": {"entry": 1.12534239, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:15.555480+00:00", "strategy": "sprint_momentum", "kind": "BUY", "message": "TRX PAPER BUY", "data": {"entry": 0.2784841725, "notional": 100.0, "fee": 0.26}}
+{"ts": "2026-11-01T11:15:15.556662+00:00", "strategy": "baseline_breakout", "kind": "MULTI_CYCLE", "message": "Ten-strategy PAPER cycle completed", "data": {"strategies": 10}}

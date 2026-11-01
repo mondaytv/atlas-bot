@@ -1,0 +1,56 @@
+{
+  "version": "multi-paper-v1",
+  "strategy_id": "sprint_momentum",
+  "strategy_name": "Sprint Momentum",
+  "started_at": "2026-11-01T11:14:54.468932+00:00",
+  "initial_capital": 1000.0,
+  "cash": 799.48,
+  "positions": {
+    "XRP": {
+      "symbol": "XRP",
+      "pair": "XXRPZEUR",
+      "qty": 88.86184408284842,
+      "entry_price": 1.12534239,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T11:15:15.555315+00:00",
+      "entry_candle_ts": 1793529900,
+      "high_water": 1.12532,
+      "trailing_stop": 1.1227665714285715,
+      "holding_cycles": 0
+    },
+    "TRX": {
+      "symbol": "TRX",
+      "pair": "TRXEUR",
+      "qty": 359.0868346386903,
+      "entry_price": 0.2784841725,
+      "entry_notional": 100.0,
+      "entry_fee": 0.26,
+      "cost_total": 100.26,
+      "entry_ts": "2026-11-01T11:15:15.555474+00:00",
+      "entry_candle_ts": 1793529900,
+      "high_water": 0.278548,
+      "trailing_stop": 0.2780614,
+      "holding_cycles": 0
+    }
+  },
+  "trades": [],
+  "cycles": 1,
+  "max_equity": 1000.0,
+  "max_drawdown_pct": 0.061995002498747454,
+  "last_cycle": "2026-11-01T11:15:15.555526+00:00",
+  "last_signals": {
+    "ETH": 1793529900,
+    "BTC": 1793529900,
+    "XRP": 1793529900,
+    "SOL": 1793529900,
+    "NEAR": 1793529900,
+    "TRX": 1793529900,
+    "LINK": 1793529900,
+    "ZEC": 1793529900,
+    "HYPE": 1793529900,
+    "ZRO": 1793529900
+  },
+  "stopped": false
+}
