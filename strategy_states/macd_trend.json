@@ -56,5 +56,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-candle-close-robust-gates-v3-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-02T19:10:26.448863+00:00"
+  "last_stop_check": "2026-11-02T19:40:27.795249+00:00"
 }
