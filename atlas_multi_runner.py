@@ -32,7 +32,7 @@ MIN_BOOK_DEPTH_MULTIPLE = 20.0
 LATENCY_BUFFER = 0.0002
 SCOUT_SHORTLIST_SIZE = 25
 SCOUT_BOOK_WORKERS = 6
-TEST_PLAN_ID = "net-edge-30d-2026-11"
+TEST_PLAN_ID = "cost-aware-regime-replay-v2-2026-11"
 PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
@@ -54,13 +54,13 @@ class Strategy:
 
 
 STRATEGIES = (
-    Strategy("baseline_breakout", "Baseline Breakout", "breakout_strict", 240, "4h · Donchian 40 + SMA200 + ADX18"),
-    Strategy("ema_trend", "EMA Trend", "ema", 60, "1h · EMA20 sopra EMA50", max_hold=72),
-    Strategy("macd_trend", "MACD Trend", "macd", 60, "1h · MACD positivo + SMA100", max_hold=72),
-    Strategy("momentum_12", "Momentum 12", "momentum", 60, "1h · ROC 12h + SMA50", max_hold=48),
-    Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
-    Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
-    Strategy("ai_ensemble", "ATLAS AI Portfolio Trader", "ai_ensemble", 60, "IA · riceve la shortlist, valuta regime, consenso e risultati paper", atr_mult=1.8, max_hold=48),
+    Strategy("baseline_breakout", "Donchian Trend 4H", "donchian20", 240, "4h · breakout 20 barre + EMA20/50 + ADX", max_hold=42),
+    Strategy("ema_trend", "Trend Pullback 4H", "trend_pullback", 240, "4h · rientro su EMA20 dentro trend confermato", atr_mult=1.8, max_hold=36),
+    Strategy("macd_trend", "Volatility Breakout 4H", "volatility_breakout", 240, "4h · espansione sopra Bollinger con trend", max_hold=30),
+    Strategy("momentum_12", "Momentum Daily", "momentum_daily", 1440, "1d · momentum 12 giorni dentro trend primario", atr_mult=2.2, max_hold=30),
+    Strategy("rsi_pullback", "Trend Daily", "trend_daily", 1440, "1d · EMA20/50 + SMA200 + ADX", atr_mult=2.2, max_hold=45),
+    Strategy("mean_reversion", "Daily Pullback", "pullback_daily", 1440, "1d · pullback controllato in trend rialzista", atr_mult=1.8, max_hold=20),
+    Strategy("ai_ensemble", "ATLAS Regime Portfolio AI", "ai_ensemble", 240, "IA 4h · seleziona il modello coerente col regime e coi costi", atr_mult=2.0, max_hold=36),
 )
 
 AI_PEER_IDS = tuple(
@@ -81,7 +81,7 @@ def state_path(strategy: Strategy) -> Path:
 
 def blank_state(strategy: Strategy) -> dict:
     return {
-        "version": "multi-paper-v3-net-edge",
+        "version": "multi-paper-v4-cost-aware-replay",
         "test_plan_id": TEST_PLAN_ID,
         "strategy_id": strategy.id,
         "strategy_name": strategy.name,
@@ -95,6 +95,7 @@ def blank_state(strategy: Strategy) -> dict:
         "max_drawdown_pct": 0.0,
         "last_cycle": None,
         "last_signals": {},
+        "unique_market_candles": 0,
         "stopped": False,
     }
 
@@ -136,7 +137,7 @@ def load_state(strategy: Strategy) -> dict:
             "cash_adjustment": delta,
         }
     state["initial_capital"] = INITIAL_CAPITAL
-    state["version"] = "multi-paper-v3-net-edge"
+    state["version"] = "multi-paper-v4-cost-aware-replay"
     state["test_plan_id"] = TEST_PLAN_ID
     state["strategy_id"] = strategy.id
     state["strategy_name"] = strategy.name
@@ -147,6 +148,7 @@ def load_state(strategy: Strategy) -> dict:
     state.setdefault("trades", [])
     state.setdefault("cycles", 0)
     state.setdefault("last_signals", {})
+    state.setdefault("unique_market_candles", 0)
     state.setdefault("max_equity", INITIAL_CAPITAL)
     state.setdefault("max_drawdown_pct", 0.0)
     state.setdefault("stopped", False)
@@ -390,6 +392,20 @@ def ema(values: list[float], length: int) -> float | None:
     return value
 
 
+def ema_series(values: list[float], length: int) -> list[float | None]:
+    """Return the full EMA in one pass; keeps walk-forward replay inexpensive."""
+    result: list[float | None] = [None] * len(values)
+    if len(values) < length:
+        return result
+    alpha = 2.0 / (length + 1)
+    value = sum(values[:length]) / length
+    result[length - 1] = value
+    for index in range(length, len(values)):
+        value = values[index] * alpha + value * (1 - alpha)
+        result[index] = value
+    return result
+
+
 def rsi(values: list[float], length: int = 14) -> float | None:
     if len(values) < length + 1:
         return None
@@ -425,12 +441,14 @@ def common_indicators(candles: list[dict]) -> dict:
     avg20 = sma(closes, 20)
     std20 = statistics.pstdev(closes[-20:]) if len(closes) >= 20 else 0.0
     current_atr = atr(candles) or 0.0
-    macd_line = (ema(closes, 12) or close) - (ema(closes, 26) or close)
-    macd_series = []
-    if len(closes) >= 35:
-        for end in range(26, len(closes) + 1):
-            sample = closes[:end]
-            macd_series.append((ema(sample, 12) or sample[-1]) - (ema(sample, 26) or sample[-1]))
+    ema12_series = ema_series(closes, 12)
+    ema26_series = ema_series(closes, 26)
+    macd_series = [
+        float(fast) - float(slow)
+        for fast, slow in zip(ema12_series, ema26_series)
+        if fast is not None and slow is not None
+    ]
+    macd_line = macd_series[-1] if macd_series else 0.0
     signal_line = ema(macd_series, 9) if macd_series else 0.0
     return {
         "close": close,
@@ -467,24 +485,24 @@ def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
     entry = False
     score = 0.0
 
-    if family == "breakout_strict":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"]
-        score = (close / signal["high40"] - 1) * 100
-    elif family == "ema":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 14
-        score = (signal["ema20"] / signal["ema50"] - 1) * 100
-    elif family == "macd":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["macd"] > signal["macd_signal"] and 50 <= signal["rsi"] <= 72
-        score = signal["macd"] - signal["macd_signal"]
-    elif family == "momentum":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["roc12"] > 1.5 and signal["rsi"] < 75
+    if family == "donchian20":
+        entry = signal["ema20"] > signal["ema50"] and signal["adx"] >= 16 and signal["atr_pct"] >= 1.4 and close > signal["high20"]
+        score = (close / signal["high20"] - 1) * 100 + signal["adx"] / 100
+    elif family == "trend_pullback":
+        entry = close > signal["sma100"] and signal["ema20"] > signal["ema50"] and 44 <= signal["rsi"] <= 62 and close <= signal["ema20"] * 1.012 and signal["roc3"] > 0
+        score = signal["roc3"] + (62 - signal["rsi"]) / 20
+    elif family == "volatility_breakout":
+        entry = signal["ema20"] > signal["ema50"] and signal["adx"] >= 15 and signal["atr_pct"] >= 1.5 and close > signal["upper20"]
+        score = (close / signal["upper20"] - 1) * 100 + signal["atr_pct"] / 10
+    elif family == "momentum_daily":
+        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["roc12"] > 2 and 50 <= signal["rsi"] <= 75
         score = signal["roc12"]
-    elif family == "pullback":
-        entry = close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01
-        score = 52 - signal["rsi"]
-    elif family == "mean_reversion":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and close < signal["lower20"] and signal["rsi"] < 38
-        score = 42 - signal["rsi"]
+    elif family == "trend_daily":
+        entry = close > signal["sma200"] and signal["ema20"] > signal["ema50"] and signal["adx"] >= 15 and close > signal["ema20"] and signal["rsi"] < 76
+        score = (signal["ema20"] / signal["ema50"] - 1) * 100 + signal["adx"] / 100
+    elif family == "pullback_daily":
+        entry = close > signal["sma200"] and signal["ema20"] > signal["ema50"] and 40 <= signal["rsi"] <= 58 and close <= signal["ema20"] * 1.015 and signal["roc3"] > 0
+        score = signal["roc3"] + (58 - signal["rsi"]) / 20
 
     signal["entry_ok"] = bool(entry)
     signal["score"] = float(score)
@@ -518,30 +536,30 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
     signal = common_indicators(candles)
     close = signal["close"]
     votes = {
-        "baseline_breakout": close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"],
-        "ema_trend": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 14,
-        "macd_trend": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["macd"] > signal["macd_signal"] and 50 <= signal["rsi"] <= 72,
-        "momentum_12": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["roc12"] > 1.5 and signal["rsi"] < 75,
-        "rsi_pullback": close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01,
-        "mean_reversion": close > signal["sma200"] and signal["slope200"] >= 0 and close < signal["lower20"] and signal["rsi"] < 38,
+        "baseline_breakout": signal["ema20"] > signal["ema50"] and signal["adx"] >= 16 and signal["atr_pct"] >= 1.4 and close > signal["high20"],
+        "ema_trend": close > signal["sma100"] and signal["ema20"] > signal["ema50"] and 44 <= signal["rsi"] <= 62 and close <= signal["ema20"] * 1.012 and signal["roc3"] > 0,
+        "macd_trend": signal["ema20"] > signal["ema50"] and signal["adx"] >= 15 and signal["atr_pct"] >= 1.5 and close > signal["upper20"],
+        "momentum_12": close > signal["sma200"] and signal["slope200"] >= 0 and signal["roc12"] > 2 and 50 <= signal["rsi"] <= 75,
+        "rsi_pullback": close > signal["sma200"] and signal["ema20"] > signal["ema50"] and signal["adx"] >= 15 and close > signal["ema20"] and signal["rsi"] < 76,
+        "mean_reversion": close > signal["sma200"] and signal["ema20"] > signal["ema50"] and 40 <= signal["rsi"] <= 58 and close <= signal["ema20"] * 1.015 and signal["roc3"] > 0,
     }
 
     if close < signal["sma100"] and signal["ema20"] < signal["ema50"]:
         regime = "RISK_OFF"
-        active_models = ("ema_trend", "macd_trend", "momentum_12")
+        active_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
         threshold, minimum_votes = 1.0, 3
     elif signal["adx"] >= 18 and signal["ema20"] > signal["ema50"]:
         regime = "TREND"
-        active_models = ("baseline_breakout", "ema_trend", "macd_trend", "momentum_12")
-        threshold, minimum_votes = 0.55, 2
+        active_models = ("baseline_breakout", "ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
+        threshold, minimum_votes = 0.40, 2
     elif signal["adx"] < 15:
         regime = "RANGE"
-        active_models = ("rsi_pullback", "mean_reversion")
-        threshold, minimum_votes = 0.55, 2
+        active_models = ("ema_trend", "mean_reversion")
+        threshold, minimum_votes = 1.0, 2
     else:
         regime = "TRANSITION"
-        active_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
-        threshold, minimum_votes = 0.55, 2
+        active_models = ("ema_trend", "momentum_12", "rsi_pullback", "mean_reversion")
+        threshold, minimum_votes = 0.50, 2
 
     total_weight = sum(peer_weights.get(model, 1.0) for model in active_models)
     positive_models = [model for model in active_models if votes.get(model, False)]
@@ -574,18 +592,18 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
         return "HARD_STOP_6PCT"
     if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
         return "TIME_EXIT"
-    if strategy.family == "breakout_strict" and close < signal["low10"]:
+    if strategy.family == "donchian20" and close < signal["low10"]:
         return "DONCHIAN_10_EXIT"
-    if strategy.family == "ema" and signal["ema20"] < signal["ema50"]:
+    if strategy.family == "trend_pullback" and signal["ema20"] < signal["ema50"]:
         return "EMA_CROSS_DOWN"
-    if strategy.family == "macd" and signal["macd"] < signal["macd_signal"]:
-        return "MACD_CROSS_DOWN"
-    if strategy.family == "momentum" and signal["roc12"] <= 0:
+    if strategy.family == "volatility_breakout" and close < signal["sma20"]:
+        return "VOLATILITY_BREAKOUT_FAILED"
+    if strategy.family == "momentum_daily" and signal["roc12"] <= 0:
         return "MOMENTUM_LOST"
-    if strategy.family == "pullback" and signal["rsi"] >= 68:
-        return "RSI_TARGET"
-    if strategy.family == "mean_reversion" and close >= signal["sma20"]:
-        return "MEAN_REACHED"
+    if strategy.family == "trend_daily" and signal["ema20"] < signal["ema50"]:
+        return "DAILY_TREND_LOST"
+    if strategy.family == "pullback_daily" and (signal["rsi"] >= 68 or signal["ema20"] < signal["ema50"]):
+        return "DAILY_PULLBACK_COMPLETE"
     if strategy.family == "ai_ensemble":
         if signal.get("ai_regime") == "RISK_OFF":
             return "AI_RISK_OFF"
@@ -671,13 +689,19 @@ def mark_equity(state: dict, market: dict) -> tuple[float, float]:
     return equity, drawdown
 
 
-def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
+def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: bool = True) -> dict:
+    previous_signals = state.get("last_signals", {})
+    new_candles = sum(
+        1 for symbol, signal in market.items()
+        if previous_signals.get(symbol) != signal["candle_ts"]
+    )
     for symbol in list(state["positions"]):
         signal = market.get(symbol)
         if not signal:
             continue
         position = state["positions"][symbol]
-        position["holding_cycles"] = int(position.get("holding_cycles", 0)) + 1
+        if previous_signals.get(symbol) != signal["candle_ts"]:
+            position["holding_cycles"] = int(position.get("holding_cycles", 0)) + 1
         position["high_water"] = max(position.get("high_water", signal["high"]), signal["high"])
         position["trailing_stop"] = max(
             position.get("trailing_stop", 0.0),
@@ -691,7 +715,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
     if equity <= INITIAL_CAPITAL * (1 - RISK_STOP):
         state["stopped"] = True
 
-    if strategy.active and not state["stopped"]:
+    if strategy.active and allow_entries and not state["stopped"]:
         candidates = [
             (symbol, signal) for symbol, signal in market.items()
             if signal["entry_ok"] and state["last_signals"].get(symbol) != signal["candle_ts"]
@@ -701,6 +725,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
             buy(strategy, state, symbol, signal)
 
     state["last_signals"] = {symbol: signal["candle_ts"] for symbol, signal in market.items()}
+    state["unique_market_candles"] = int(state.get("unique_market_candles", 0)) + new_candles
     state["cycles"] = int(state.get("cycles", 0)) + 1
     state["last_cycle"] = now_iso()
     equity, drawdown = mark_equity(state, market)
@@ -710,6 +735,8 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
     realized = sum(trade["pnl"] for trade in state["trades"])
     if not strategy.active:
         strategy_status = "RETIRING" if state["positions"] else "RETIRED"
+    elif not allow_entries:
+        strategy_status = "REPLAY_ONLY"
     else:
         strategy_status = "STOP_RISK" if state["stopped"] else "ACTIVE"
     summary = {
@@ -719,6 +746,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
         "interval_minutes": strategy.interval,
         "status": strategy_status,
         "active": strategy.active,
+        "forward_enabled": bool(strategy.active and allow_entries and not state["stopped"]),
         "retired_reason": strategy.retired_reason or None,
         "initial_capital": INITIAL_CAPITAL,
         "trade_size": TRADE_EUR,
@@ -730,6 +758,8 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
         "win_rate": wins / len(state["trades"]) * 100 if state["trades"] else 0.0,
         "max_drawdown_pct": state["max_drawdown_pct"],
         "cycles": state["cycles"],
+        "new_candles": new_candles,
+        "unique_market_candles": state["unique_market_candles"],
         "passes": sum(1 for signal in market.values() if signal["entry_ok"]) if strategy.active else 0,
         "positions": [
             {"symbol": symbol, "entry_price": pos["entry_price"], "qty": pos["qty"], "entry_ts": pos["entry_ts"]}
@@ -767,22 +797,147 @@ def run_strategy(strategy: Strategy, state: dict, market: dict) -> dict:
     return summary
 
 
+def replay_strategy(
+    strategy: Strategy,
+    candles_by_symbol: dict[str, list[dict]],
+    peer_weights: dict[str, float],
+) -> dict:
+    """Cost-aware walk-forward evidence, separate from the forward PAPER account."""
+    evaluated_candles = 0
+    technical_setups = 0
+    actionable_setups = 0
+    trades: list[dict] = []
+    events: list[dict] = []
+    unrealized_pnl = 0.0
+    open_positions = 0
+    required_edge_pct = (FEE * 2 + SLIPPAGE * 2) * 100 * MIN_EDGE_COST_MULTIPLE
+
+    for symbol, candles in list(candles_by_symbol.items())[:5]:
+        if len(candles) < 220:
+            continue
+        position = None
+        last_signal = None
+        start = max(210, len(candles) - 240)
+        for end in range(start, len(candles) + 1):
+            sample = candles[:end]
+            signal = (
+                evaluate_ai(sample, peer_weights)
+                if strategy.family == "ai_ensemble"
+                else evaluate(strategy, sample)
+            )
+            last_signal = signal
+            evaluated_candles += 1
+            technical_ok = bool(signal["entry_ok"])
+            if technical_ok:
+                technical_setups += 1
+            actionable = technical_ok and signal["atr_pct"] >= required_edge_pct
+            if actionable:
+                actionable_setups += 1
+
+            sold_this_candle = False
+            if position is not None:
+                position["holding_cycles"] += 1
+                position["high_water"] = max(position["high_water"], signal["high"])
+                position["trailing_stop"] = max(
+                    position["trailing_stop"],
+                    position["high_water"] - strategy.atr_mult * signal["atr"],
+                )
+                reason = exit_reason(strategy, position, signal)
+                if reason:
+                    exit_price = signal["close"] * (1 - SLIPPAGE)
+                    gross = position["qty"] * exit_price
+                    exit_fee = gross * FEE
+                    pnl = gross - exit_fee - position["cost_total"]
+                    event_time = datetime.fromtimestamp(signal["candle_ts"], tz=timezone.utc).isoformat()
+                    trade = {
+                        "symbol": symbol,
+                        "entry_ts": position["entry_ts"],
+                        "exit_ts": event_time,
+                        "pnl": pnl,
+                        "fees": position["entry_fee"] + exit_fee,
+                        "reason": reason,
+                    }
+                    trades.append(trade)
+                    events.append({"ts": event_time, "side": "SELL", **trade})
+                    position = None
+                    sold_this_candle = True
+
+            if position is None and actionable and not sold_this_candle:
+                entry_price = signal["close"] * (1 + SLIPPAGE)
+                entry_fee = TRADE_EUR * FEE
+                event_time = datetime.fromtimestamp(signal["candle_ts"], tz=timezone.utc).isoformat()
+                position = {
+                    "entry_price": entry_price,
+                    "qty": TRADE_EUR / entry_price,
+                    "entry_fee": entry_fee,
+                    "cost_total": TRADE_EUR + entry_fee,
+                    "entry_ts": event_time,
+                    "high_water": signal["high"],
+                    "trailing_stop": signal["high"] - strategy.atr_mult * signal["atr"],
+                    "holding_cycles": 0,
+                }
+                if strategy.family == "ai_ensemble":
+                    position["agent_entry"] = {
+                        "confidence": signal.get("ai_confidence", 0.0),
+                        "regime": signal.get("ai_regime"),
+                        "votes": signal.get("ai_votes", []),
+                    }
+                events.append({
+                    "ts": event_time,
+                    "side": "BUY",
+                    "symbol": symbol,
+                    "price": entry_price,
+                    "qty": position["qty"],
+                })
+
+        if position is not None and last_signal is not None:
+            open_positions += 1
+            exit_price = last_signal["close"] * (1 - SLIPPAGE)
+            gross = position["qty"] * exit_price
+            unrealized_pnl += gross * (1 - FEE) - position["cost_total"]
+
+    realized_pnl = sum(float(trade["pnl"]) for trade in trades)
+    fees = sum(float(trade["fees"]) for trade in trades)
+    wins = sum(1 for trade in trades if trade["pnl"] > 0)
+    net_pnl = realized_pnl + unrealized_pnl
+    return {
+        "mode": "COST_AWARE_WALK_FORWARD",
+        "symbols": min(5, len(candles_by_symbol)),
+        "evaluated_candles": evaluated_candles,
+        "technical_setups": technical_setups,
+        "actionable_setups": actionable_setups,
+        "required_edge_pct": required_edge_pct,
+        "closed_trades": len(trades),
+        "open_positions": open_positions,
+        "realized_pnl": realized_pnl,
+        "unrealized_pnl": unrealized_pnl,
+        "net_pnl": net_pnl,
+        "fees": fees,
+        "win_rate": wins / len(trades) * 100 if trades else 0.0,
+        "events": sorted(events, key=lambda event: event["ts"], reverse=True)[:12],
+        "eligible": actionable_setups > 0 and net_pnl > 0,
+        "note": "Replay sugli asset oggi execution-safe; capitale €100 per asset, fee e slippage inclusi.",
+    }
+
+
 def render_status(summaries: list[dict]) -> None:
     lines = [
         "# ATLAS — laboratorio PAPER netto dei costi",
         "",
         f"Aggiornato: {now_iso()}",
         "",
-        "Solo i modelli attivi usano un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni. I modelli pensionati restano visibili come evidenza.",
+        "Ogni modello viene ricalcolato nel replay; solo quelli con PnL netto positivo possono usare il conto forward isolato da **€1.000**, size **€100**, massimo 2 posizioni.",
         "",
-        "| Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Strategia | TF | Forward | Candele nuove | Pos | Equity | Replay chiusi | Replay PnL |",
+        "|---|---:|:---:|---:|---:|---:|---:|---:|",
     ]
     for item in summaries:
         lines.append(
-            f"| {item['name']} | {item['interval_minutes']}m | {item['cycles']} | "
-            f"{item['open_positions']} | {item['closed_trades']} | €{item['equity']:.2f} | "
-            f"€{item['realized_pnl']:+.2f} | {item['max_drawdown_pct']:.2f}% |"
+            f"| {item['name']} | {item['interval_minutes']}m | "
+            f"{'SI' if item['forward_enabled'] else 'NO'} | {item['new_candles']} | "
+            f"{item['open_positions']} | €{item['equity']:.2f} | "
+            f"{item.get('walk_forward', {}).get('closed_trades', 0)} | "
+            f"€{item.get('walk_forward', {}).get('net_pnl', 0.0):+.2f} |"
         )
     lines += ["", "PAPER ONLY — nessun ordine reale e nessuna API privata."]
     STATUS_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -865,7 +1020,19 @@ def main() -> None:
             if signal["technical_entry_ok"] and signal["liquidity_ok"] and not signal["cost_edge_ok"]:
                 signal["entry_block_reason"] = "EDGE_BELOW_COST"
             profile_market[symbol] = signal
-        summary = run_strategy(strategy, states[strategy.id], profile_market)
+        replay_candles = {
+            symbol: candles_by_interval[strategy.interval][symbol]
+            for symbol in symbols
+            if symbol in candles_by_interval.get(strategy.interval, {})
+        }
+        replay = replay_strategy(strategy, replay_candles, ai_weights)
+        summary = run_strategy(
+            strategy,
+            states[strategy.id],
+            profile_market,
+            allow_entries=replay["eligible"],
+        )
+        summary["walk_forward"] = replay
         summaries.append(summary)
         if strategy.id == "baseline_breakout":
             baseline_market = profile_market
@@ -907,9 +1074,11 @@ def main() -> None:
         "strategy_count": len(summaries),
         "active_strategy_count": sum(1 for strategy in STRATEGIES if strategy.active),
         "active_capital": sum(INITIAL_CAPITAL for strategy in STRATEGIES if strategy.active),
+        "forward_strategy_count": sum(1 for summary in summaries if summary["forward_enabled"]),
+        "forward_capital": sum(INITIAL_CAPITAL for summary in summaries if summary["forward_enabled"]),
         "test_plan_id": TEST_PLAN_ID,
         "evaluation_policy": {
-            "mode": "staged_with_early_stop",
+            "mode": "cost_aware_forward_plus_walk_forward",
             "checkpoints_hours": [24, 72, 168, 336, 720],
             "labels": ["technical", "signal_quality", "continue_or_stop", "stability", "final"],
             "wait_full_30_days_for_failed_models": False,
@@ -939,7 +1108,7 @@ def main() -> None:
     log_event(
         STRATEGIES[0],
         "MULTI_CYCLE",
-        "Ten strategies plus adaptive AI agent PAPER cycle completed",
+        "Cost-aware regime strategies plus adaptive AI PAPER cycle completed",
         {"strategies": len(summaries), "ai_agents": 2, "scout": scout_report},
     )
 
