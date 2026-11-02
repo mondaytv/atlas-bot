@@ -636,13 +636,14 @@ def build_ai_learning_report(states: dict[str, dict], weights: dict[str, float])
             "top_error": next(iter(replay.get("error_reasons", {})), None),
         })
     ranked = sorted(models, key=lambda item: (item["weight"], item["replay_net_pnl"]), reverse=True)
+    evidenced = [item for item in ranked if item["replay_closed_trades"] > 0]
     return {
         "version": AI_LEARNING_VERSION,
         "method": "previous_cycle_replay_errors_plus_closed_forward_trades",
         "lookahead": False,
         "replay_evidence_weight": AI_REPLAY_EVIDENCE_WEIGHT,
         "minimum_trust_weight": AI_MIN_TRUST_WEIGHT,
-        "preferred_model": ranked[0] if ranked else None,
+        "preferred_model": evidenced[0] if evidenced else None,
         "penalized_models": sum(1 for item in models if item["status"] in {"PENALIZED", "VETOED"}),
         "models": ranked,
     }
