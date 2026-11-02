@@ -1,0 +1,306 @@
+"""Independent €200 S&P 500 UCITS ETF demo sleeve for ATLAS.
+
+The instrument is provisional until a real broker and its fees are verified.
+This module contains no authenticated broker API and cannot place real orders.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+
+SYMBOL = "SP5A.MI"
+TICKER = "SP5A"
+ISIN = "IE000XZSV718"
+NAME = "State Street SPDR S&P 500 UCITS ETF (Acc)"
+DATA_URL = f"https://query1.finance.yahoo.com/v8/finance/chart/{SYMBOL}"
+STATE_FILE = Path("sp500_demo/state.json")
+DASHBOARD_FILE = Path("dashboard/sp500.json")
+
+INITIAL_CAPITAL = 200.0
+RISK_PER_TRADE_EUR = 2.0
+MAX_EXPOSURE_PCT = 0.35
+COMMISSION_PER_ORDER_EUR = 1.0
+HALF_SPREAD_PCT = 0.0005
+ATR_MULTIPLIER = 2.0
+HARD_STOP_PCT = 0.05
+BROKER_VERIFIED = False
+REAL_TRADING_ENABLED = False
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def blank_state() -> dict:
+    return {
+        "version": "sp500-demo-v1",
+        "mode": "DEMO_ONLY",
+        "started_at": now_iso(),
+        "initial_capital": INITIAL_CAPITAL,
+        "cash": INITIAL_CAPITAL,
+        "position": None,
+        "trades": [],
+        "cycles": 0,
+        "last_candle_ts": None,
+        "max_equity": INITIAL_CAPITAL,
+        "max_drawdown_pct": 0.0,
+    }
+
+
+def load_state() -> dict:
+    if not STATE_FILE.exists():
+        return blank_state()
+    state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    state["version"] = "sp500-demo-v1"
+    state["mode"] = "DEMO_ONLY"
+    state["initial_capital"] = INITIAL_CAPITAL
+    state.setdefault("cash", INITIAL_CAPITAL)
+    state.setdefault("position", None)
+    state.setdefault("trades", [])
+    state.setdefault("cycles", 0)
+    state.setdefault("last_candle_ts", None)
+    state.setdefault("max_equity", INITIAL_CAPITAL)
+    state.setdefault("max_drawdown_pct", 0.0)
+    return state
+
+
+def fetch_daily_bars() -> list[dict]:
+    response = requests.get(
+        DATA_URL,
+        params={"range": "2y", "interval": "1d", "events": "history"},
+        headers={"Accept": "application/json", "User-Agent": "ATLAS-SP500-Demo/1.0"},
+        timeout=20,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    error = payload.get("chart", {}).get("error")
+    results = payload.get("chart", {}).get("result") or []
+    if error or not results:
+        raise RuntimeError(f"SP5A market data unavailable: {error}")
+    result = results[0]
+    quote = result["indicators"]["quote"][0]
+    bars = []
+    for index, ts in enumerate(result.get("timestamp") or []):
+        values = {
+            "open": quote["open"][index],
+            "high": quote["high"][index],
+            "low": quote["low"][index],
+            "close": quote["close"][index],
+            "volume": quote["volume"][index],
+        }
+        if any(values[key] is None for key in ("open", "high", "low", "close")):
+            continue
+        bars.append({"ts": int(ts), **{key: float(value or 0.0) for key, value in values.items()}})
+    if len(bars) < 220:
+        raise RuntimeError(f"Insufficient SP5A daily history: {len(bars)} bars")
+    return bars
+
+
+def sma(values: list[float], length: int) -> float:
+    return sum(values[-length:]) / length
+
+
+def atr(bars: list[dict], length: int = 14) -> float:
+    ranges = []
+    for index in range(len(bars) - length, len(bars)):
+        current, previous = bars[index], bars[index - 1]
+        ranges.append(max(
+            current["high"] - current["low"],
+            abs(current["high"] - previous["close"]),
+            abs(current["low"] - previous["close"]),
+        ))
+    return sum(ranges) / length
+
+
+def rsi(values: list[float], length: int = 14) -> float:
+    changes = [values[index] - values[index - 1] for index in range(len(values) - length, len(values))]
+    gains = sum(max(change, 0.0) for change in changes) / length
+    losses = sum(max(-change, 0.0) for change in changes) / length
+    if losses == 0:
+        return 100.0
+    return 100.0 - 100.0 / (1.0 + gains / losses)
+
+
+def analyze(bars: list[dict]) -> dict:
+    closes = [bar["close"] for bar in bars]
+    close = closes[-1]
+    current_atr = atr(bars)
+    avg20, avg50, avg200 = sma(closes, 20), sma(closes, 50), sma(closes, 200)
+    current_rsi = rsi(closes)
+    high20 = max(bar["high"] for bar in bars[-21:-1])
+    risk_on = close > avg200 and avg50 > avg200
+    entry_ok = risk_on and close > high20 and 50 <= current_rsi <= 75
+    return {
+        "candle_ts": bars[-1]["ts"],
+        "close": close,
+        "high": bars[-1]["high"],
+        "low": bars[-1]["low"],
+        "sma20": avg20,
+        "sma50": avg50,
+        "sma200": avg200,
+        "atr": current_atr,
+        "atr_pct": current_atr / close * 100,
+        "rsi": current_rsi,
+        "high20": high20,
+        "regime": "RISK_ON" if risk_on else "RISK_OFF",
+        "entry_ok": entry_ok,
+    }
+
+
+def liquidation_equity(state: dict, close: float) -> float:
+    equity = float(state["cash"])
+    position = state.get("position")
+    if position:
+        sell_price = close * (1 - HALF_SPREAD_PCT)
+        equity += position["qty"] * sell_price - COMMISSION_PER_ORDER_EUR
+    return equity
+
+
+def buy(state: dict, signal: dict) -> bool:
+    entry_price = signal["close"] * (1 + HALF_SPREAD_PCT)
+    stop_distance = max(ATR_MULTIPLIER * signal["atr"], entry_price * HARD_STOP_PCT)
+    risk_quantity = math.floor(RISK_PER_TRADE_EUR / stop_distance)
+    exposure_quantity = math.floor((INITIAL_CAPITAL * MAX_EXPOSURE_PCT) / entry_price)
+    affordable_quantity = math.floor((state["cash"] - COMMISSION_PER_ORDER_EUR) / entry_price)
+    quantity = max(0, min(risk_quantity, exposure_quantity, affordable_quantity))
+    if quantity < 1:
+        return False
+    notional = quantity * entry_price
+    state["cash"] -= notional + COMMISSION_PER_ORDER_EUR
+    state["position"] = {
+        "symbol": TICKER,
+        "qty": quantity,
+        "entry_price": entry_price,
+        "entry_notional": notional,
+        "entry_commission": COMMISSION_PER_ORDER_EUR,
+        "entry_ts": now_iso(),
+        "entry_candle_ts": signal["candle_ts"],
+        "high_water": signal["high"],
+        "trailing_stop": signal["high"] - ATR_MULTIPLIER * signal["atr"],
+        "risk_eur": quantity * stop_distance,
+    }
+    return True
+
+
+def sell(state: dict, signal: dict, reason: str) -> None:
+    position = state["position"]
+    exit_price = signal["close"] * (1 - HALF_SPREAD_PCT)
+    gross = position["qty"] * exit_price
+    net = gross - COMMISSION_PER_ORDER_EUR
+    cost = position["entry_notional"] + position["entry_commission"]
+    pnl = net - cost
+    state["cash"] += net
+    state["trades"].append({
+        "symbol": TICKER,
+        "entry_ts": position["entry_ts"],
+        "exit_ts": now_iso(),
+        "entry_price": position["entry_price"],
+        "exit_price": exit_price,
+        "qty": position["qty"],
+        "pnl": pnl,
+        "reason": reason,
+        "costs": position["entry_commission"] + COMMISSION_PER_ORDER_EUR,
+    })
+    state["position"] = None
+
+
+def run_cycle(state: dict, signal: dict) -> str:
+    position = state.get("position")
+    if position:
+        position["high_water"] = max(position["high_water"], signal["high"])
+        position["trailing_stop"] = max(
+            position["trailing_stop"],
+            position["high_water"] - ATR_MULTIPLIER * signal["atr"],
+        )
+        if signal["close"] <= position["trailing_stop"]:
+            sell(state, signal, "ATR_TRAILING_STOP")
+            decision = "SELL"
+        elif signal["close"] < signal["sma50"]:
+            sell(state, signal, "SMA50_EXIT")
+            decision = "SELL"
+        else:
+            decision = "HOLD"
+    else:
+        fresh_candle = state.get("last_candle_ts") != signal["candle_ts"]
+        if fresh_candle and signal["entry_ok"] and buy(state, signal):
+            decision = "BUY"
+        else:
+            decision = "WAIT"
+    state["last_candle_ts"] = signal["candle_ts"]
+    state["cycles"] = int(state.get("cycles", 0)) + 1
+    state["last_cycle"] = now_iso()
+    return decision
+
+
+def write_outputs(state: dict, signal: dict, decision: str) -> None:
+    equity = liquidation_equity(state, signal["close"])
+    state["max_equity"] = max(float(state.get("max_equity", INITIAL_CAPITAL)), equity)
+    drawdown = (state["max_equity"] - equity) / state["max_equity"] * 100 if state["max_equity"] else 0.0
+    state["max_drawdown_pct"] = max(float(state.get("max_drawdown_pct", 0.0)), drawdown)
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    realized = sum(float(trade["pnl"]) for trade in state["trades"])
+    payload = {
+        "generated_at": now_iso(),
+        "mode": "DEMO_ONLY",
+        "paper_only": True,
+        "real_trading_enabled": REAL_TRADING_ENABLED,
+        "broker_verified": BROKER_VERIFIED,
+        "capital": INITIAL_CAPITAL,
+        "cash": state["cash"],
+        "equity_liquidation": equity,
+        "realized_pnl": realized,
+        "max_drawdown_pct": state["max_drawdown_pct"],
+        "cycles": state["cycles"],
+        "decision": decision,
+        "instrument": {
+            "status": "PROVISIONAL_DEMO",
+            "name": NAME,
+            "ticker": TICKER,
+            "data_symbol": SYMBOL,
+            "isin": ISIN,
+            "venue": "Borsa Italiana",
+            "currency": "EUR",
+            "ucits": True,
+            "leverage": False,
+            "minimum_quantity": 1,
+        },
+        "risk_policy": {
+            "risk_per_trade_eur": RISK_PER_TRADE_EUR,
+            "max_exposure_pct": MAX_EXPOSURE_PCT * 100,
+            "commission_per_order_eur": COMMISSION_PER_ORDER_EUR,
+            "simulated_full_spread_pct": HALF_SPREAD_PCT * 2 * 100,
+            "futures": False,
+            "cfd": False,
+            "options": False,
+        },
+        "goal_policy": {
+            "daily_profit_target_eur": None,
+            "rejected_target_note": "€30 al giorno su €200 richiederebbero il 15% giornaliero; nessun segnale viene forzato.",
+        },
+        "signal": signal,
+        "position": state.get("position"),
+        "trades": state["trades"][-10:][::-1],
+        "data_source": "Yahoo Finance public chart feed; demo use only",
+    }
+    DASHBOARD_FILE.parent.mkdir(parents=True, exist_ok=True)
+    DASHBOARD_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    state = load_state()
+    signal = analyze(fetch_daily_bars())
+    decision = run_cycle(state, signal)
+    write_outputs(state, signal, decision)
+
+
+if __name__ == "__main__":
+    main()
+
