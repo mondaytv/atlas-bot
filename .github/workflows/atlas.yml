@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/atlas.yml"
       - "atlas_multi_runner.py"
+      - "atlas_sp500_runner.py"
   schedule:
     # Low-cost daily catch-up; the public heartbeat supplies the active cadence.
     - cron: "17 12 * * *"
@@ -140,7 +141,7 @@ jobs:
         if: steps.due.outputs.run == 'true'
         run: pip install -r requirements.txt
 
-      - name: Run active PAPER models and AI agents with retry
+      - name: Run active crypto PAPER models and AI agents with retry
         if: steps.due.outputs.run == 'true'
         shell: bash
         run: |
@@ -155,6 +156,23 @@ jobs:
             sleep 20
           done
 
+      - name: Run S&P 500 UCITS demo sleeve with retry
+        if: steps.due.outputs.run == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python atlas_sp500_runner.py; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::warning::S&P 500 demo feed unavailable; crypto models were not interrupted"
+              exit 1
+            fi
+            echo "S&P 500 demo attempt $attempt failed; retrying in 20 seconds"
+            sleep 20
+          done
+
       - name: Commit updated paper state
         if: steps.due.outputs.run == 'true'
         shell: bash
@@ -162,6 +180,12 @@ jobs:
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add state.json strategy_states
+          if [ -d sp500_demo ]; then
+            git add sp500_demo
+          fi
+          if [ -f dashboard/sp500.json ]; then
+            git add dashboard/sp500.json
+          fi
           git add pilot_archive
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if git diff --cached --quiet; then
@@ -177,14 +201,23 @@ jobs:
         run: |
           rm -rf /tmp/atlas-dashboard
           cp dashboard/strategies.json /tmp/atlas-dashboard-strategies.json
+          if [ -f dashboard/sp500.json ]; then
+            cp dashboard/sp500.json /tmp/atlas-dashboard-sp500.json
+          fi
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" /tmp/atlas-dashboard
           cd /tmp/atlas-dashboard
           git fetch origin data
           git checkout -B data origin/data
           cp /tmp/atlas-dashboard-strategies.json strategies.json
+          if [ -f /tmp/atlas-dashboard-sp500.json ]; then
+            cp /tmp/atlas-dashboard-sp500.json sp500.json
+          fi
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add strategies.json
+          if [ -f sp500.json ]; then
+            git add sp500.json
+          fi
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
           else
