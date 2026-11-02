@@ -27,6 +27,9 @@ RISK_STOP = 0.10
 MIN_EDGE_COST_MULTIPLE = 1.5
 MIN_REPLAY_TRADES = 10
 REPLAY_CORE_SYMBOLS = ("BTC", "ETH", "XRP", "SOL", "LINK")
+AI_LEARNING_VERSION = "delayed-replay-error-learning-v2"
+AI_REPLAY_EVIDENCE_WEIGHT = 0.35
+AI_MIN_TRUST_WEIGHT = 0.85
 MIN_VOLUME_EUR_24H = 500000.0
 MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
@@ -98,6 +101,7 @@ def blank_state(strategy: Strategy) -> dict:
         "last_cycle": None,
         "last_signals": {},
         "forward_enabled_last_cycle": False,
+        "replay_learning": {},
         "unique_market_candles": 0,
         "stopped": False,
     }
@@ -152,6 +156,7 @@ def load_state(strategy: Strategy) -> dict:
     state.setdefault("cycles", 0)
     state.setdefault("last_signals", {})
     state.setdefault("forward_enabled_last_cycle", False)
+    state.setdefault("replay_learning", {})
     state.setdefault("unique_market_candles", 0)
     state.setdefault("max_equity", INITIAL_CAPITAL)
     state.setdefault("max_drawdown_pct", 0.0)
@@ -513,26 +518,134 @@ def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
     return signal
 
 
-def learn_ai_weights(states: dict[str, dict]) -> dict[str, float]:
-    """Build bounded online weights from closed PAPER trades only.
+def build_replay_learning_feedback(trades: list[dict], net_pnl: float) -> dict:
+    """Compress replay mistakes into delayed, auditable learning evidence."""
+    closed = len(trades)
+    wins = sum(1 for trade in trades if float(trade.get("pnl", 0.0)) > 0)
+    gross_profit = sum(max(0.0, float(trade.get("pnl", 0.0))) for trade in trades)
+    gross_loss = abs(sum(min(0.0, float(trade.get("pnl", 0.0))) for trade in trades))
+    loss_streak = 0
+    max_loss_streak = 0
+    stop_losses = 0
+    error_reasons: dict[str, int] = {}
+    for trade in trades:
+        pnl = float(trade.get("pnl", 0.0))
+        reason = str(trade.get("reason") or "UNKNOWN")
+        if pnl <= 0:
+            loss_streak += 1
+            max_loss_streak = max(max_loss_streak, loss_streak)
+            error_reasons[reason] = error_reasons.get(reason, 0) + 1
+            if "STOP" in reason or "FAILED" in reason or "LOST" in reason:
+                stop_losses += 1
+        else:
+            loss_streak = 0
+    profit_factor = (
+        gross_profit / gross_loss
+        if gross_loss > 1e-9
+        else (3.0 if gross_profit > 0 else 1.0)
+    )
+    return {
+        "version": AI_LEARNING_VERSION,
+        "updated_at": now_iso(),
+        "closed_trades": closed,
+        "wins": wins,
+        "losses": closed - wins,
+        "win_rate": wins / closed * 100 if closed else 0.0,
+        "net_pnl": float(net_pnl),
+        "average_trade_return_pct": float(net_pnl) / (TRADE_EUR * closed) * 100 if closed else 0.0,
+        "profit_factor": min(3.0, float(profit_factor)),
+        "max_consecutive_losses": max_loss_streak,
+        "stop_loss_rate": stop_losses / closed if closed else 0.0,
+        "error_reasons": dict(sorted(error_reasons.items(), key=lambda item: (-item[1], item[0]))),
+        "used_after_next_cycle": True,
+    }
 
-    A beta prior prevents a strategy with one lucky trade from dominating the
-    agent.  Until enough trades exist every peer stays close to weight 1.0.
+
+def learn_ai_weights(states: dict[str, dict]) -> dict[str, float]:
+    """Learn bounded weights from forward trades plus prior-cycle replay errors.
+
+    Replay evidence is intentionally delayed by one cycle and discounted. This
+    prevents the agent from using the same replay result both to choose and to
+    grade itself, while allowing losing families to lose influence before they
+    qualify for a forward account.
     """
     weights = {}
     for strategy_id in AI_PEER_IDS:
-        trades = states.get(strategy_id, {}).get("trades", [])
-        sample_count = len(trades)
-        wins = sum(1 for trade in trades if float(trade.get("pnl", 0.0)) > 0)
-        posterior_win_rate = (wins + 2.0) / (sample_count + 4.0)
-        average_return = (
-            sum(float(trade.get("pnl", 0.0)) / TRADE_EUR for trade in trades) / sample_count
-            if sample_count else 0.0
+        state = states.get(strategy_id, {})
+        trades = state.get("trades", [])
+        replay = state.get("replay_learning", {})
+        forward_count = len(trades)
+        forward_wins = sum(1 for trade in trades if float(trade.get("pnl", 0.0)) > 0)
+        forward_return_sum = sum(float(trade.get("pnl", 0.0)) / TRADE_EUR for trade in trades)
+        replay_count = int(replay.get("closed_trades", 0))
+        replay_wins = int(replay.get("wins", 0))
+        effective_count = forward_count + AI_REPLAY_EVIDENCE_WEIGHT * replay_count
+        effective_wins = forward_wins + AI_REPLAY_EVIDENCE_WEIGHT * replay_wins
+        posterior_win_rate = (effective_wins + 2.0) / (effective_count + 4.0)
+        replay_return_sum = (
+            float(replay.get("average_trade_return_pct", 0.0)) / 100
+            * replay_count
+            * AI_REPLAY_EVIDENCE_WEIGHT
         )
-        evidence = min(sample_count / 20.0, 1.0)
-        learned_edge = (posterior_win_rate - 0.5) * 1.2 + max(-0.25, min(0.25, average_return * 4.0))
-        weights[strategy_id] = round(max(0.65, min(1.35, 1.0 + evidence * learned_edge)), 4)
+        average_return = (
+            (forward_return_sum + replay_return_sum) / effective_count
+            if effective_count else 0.0
+        )
+        evidence = min(effective_count / 20.0, 1.0)
+        profit_factor = float(replay.get("profit_factor", 1.0))
+        quality_adjustment = max(-0.15, min(0.15, (profit_factor - 1.0) * 0.08))
+        error_penalty = (
+            min(float(replay.get("max_consecutive_losses", 0)) / 5.0, 1.0) * 0.12
+            + min(float(replay.get("stop_loss_rate", 0.0)), 1.0) * 0.10
+        )
+        learned_edge = (
+            (posterior_win_rate - 0.5) * 1.2
+            + max(-0.25, min(0.25, average_return * 4.0))
+            + quality_adjustment
+            - error_penalty
+        )
+        weights[strategy_id] = round(
+            max(0.55, min(1.45, 1.0 + evidence * learned_edge)),
+            4,
+        )
     return weights
+
+
+def build_ai_learning_report(states: dict[str, dict], weights: dict[str, float]) -> dict:
+    names = {strategy.id: strategy.name for strategy in STRATEGIES}
+    models = []
+    for strategy_id in AI_PEER_IDS:
+        replay = states.get(strategy_id, {}).get("replay_learning", {})
+        weight = float(weights.get(strategy_id, 1.0))
+        if weight >= 1.04:
+            status = "PREFERRED"
+        elif weight < AI_MIN_TRUST_WEIGHT:
+            status = "VETOED"
+        elif weight <= 0.92:
+            status = "PENALIZED"
+        else:
+            status = "NEUTRAL"
+        models.append({
+            "id": strategy_id,
+            "name": names.get(strategy_id, strategy_id),
+            "weight": round(weight, 4),
+            "status": status,
+            "replay_closed_trades": int(replay.get("closed_trades", 0)),
+            "replay_net_pnl": float(replay.get("net_pnl", 0.0)),
+            "max_consecutive_losses": int(replay.get("max_consecutive_losses", 0)),
+            "top_error": next(iter(replay.get("error_reasons", {})), None),
+        })
+    ranked = sorted(models, key=lambda item: (item["weight"], item["replay_net_pnl"]), reverse=True)
+    return {
+        "version": AI_LEARNING_VERSION,
+        "method": "previous_cycle_replay_errors_plus_closed_forward_trades",
+        "lookahead": False,
+        "replay_evidence_weight": AI_REPLAY_EVIDENCE_WEIGHT,
+        "minimum_trust_weight": AI_MIN_TRUST_WEIGHT,
+        "preferred_model": ranked[0] if ranked else None,
+        "penalized_models": sum(1 for item in models if item["status"] in {"PENALIZED", "VETOED"}),
+        "models": ranked,
+    }
 
 
 def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
@@ -550,27 +663,34 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
 
     if close < signal["sma100"] and signal["ema20"] < signal["ema50"]:
         regime = "RISK_OFF"
-        active_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
+        regime_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
         threshold, minimum_votes = 1.0, 3
     elif signal["adx"] >= 18 and signal["ema20"] > signal["ema50"]:
         regime = "TREND"
-        active_models = ("baseline_breakout", "ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
+        regime_models = ("baseline_breakout", "ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
         threshold, minimum_votes = 0.40, 2
     elif signal["adx"] < 15:
         regime = "RANGE"
-        active_models = ("ema_trend", "mean_reversion")
+        regime_models = ("ema_trend", "mean_reversion")
         threshold, minimum_votes = 1.0, 2
     else:
         regime = "TRANSITION"
-        active_models = ("ema_trend", "momentum_12", "rsi_pullback", "mean_reversion")
+        regime_models = ("ema_trend", "momentum_12", "rsi_pullback", "mean_reversion")
         threshold, minimum_votes = 0.50, 2
 
+    vetoed_models = [
+        model for model in regime_models
+        if peer_weights.get(model, 1.0) < AI_MIN_TRUST_WEIGHT
+    ]
+    active_models = tuple(model for model in regime_models if model not in vetoed_models)
+    learning_veto = len(active_models) < minimum_votes
     total_weight = sum(peer_weights.get(model, 1.0) for model in active_models)
     positive_models = [model for model in active_models if votes.get(model, False)]
     positive_weight = sum(peer_weights.get(model, 1.0) for model in positive_models)
     confidence = positive_weight / total_weight if total_weight else 0.0
     entry = (
         regime != "RISK_OFF"
+        and not learning_veto
         and len(positive_models) >= minimum_votes
         and confidence >= threshold
         and signal["rsi"] < 82
@@ -582,6 +702,8 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
         "ai_regime": regime,
         "ai_votes": positive_models,
         "ai_models_considered": list(active_models),
+        "ai_error_vetoed_models": vetoed_models,
+        "ai_learning_veto": learning_veto,
         "ai_model_weights": peer_weights,
         "ai_threshold": threshold,
     })
@@ -911,6 +1033,7 @@ def replay_strategy(
     fees = sum(float(trade["fees"]) for trade in trades)
     wins = sum(1 for trade in trades if trade["pnl"] > 0)
     net_pnl = realized_pnl + unrealized_pnl
+    learning_feedback = build_replay_learning_feedback(trades, net_pnl)
     return {
         "mode": "COST_AWARE_WALK_FORWARD",
         "symbols": min(5, len(candles_by_symbol)),
@@ -927,6 +1050,7 @@ def replay_strategy(
         "fees": fees,
         "win_rate": wins / len(trades) * 100 if trades else 0.0,
         "events": sorted(events, key=lambda event: event["ts"], reverse=True)[:12],
+        "learning_feedback": learning_feedback,
         "eligible": len(trades) >= MIN_REPLAY_TRADES and net_pnl > 0,
         "minimum_trades_for_forward": MIN_REPLAY_TRADES,
         "note": "Replay sul paniere stabile BTC/ETH/XRP/SOL/LINK; capitale €100 per asset, fee e slippage inclusi.",
@@ -1018,6 +1142,7 @@ def build_chart_series(
 def main() -> None:
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
     ai_weights = learn_ai_weights(states)
+    ai_learning_report = build_ai_learning_report(states, ai_weights)
     aggregate_positions = {}
     for state in states.values():
         aggregate_positions.update(state.get("positions", {}))
@@ -1097,6 +1222,7 @@ def main() -> None:
             for symbol in replay_symbols[:5]
         }
         replay = replay_strategy(strategy, replay_candles, ai_weights)
+        states[strategy.id]["replay_learning"] = replay["learning_feedback"]
         summary = run_strategy(
             strategy,
             states[strategy.id],
@@ -1104,6 +1230,8 @@ def main() -> None:
             allow_entries=replay["eligible"],
         )
         summary["walk_forward"] = replay
+        if strategy.family == "ai_ensemble":
+            summary["agent"]["learning"] = ai_learning_report
         summary["charts"] = build_chart_series(
             strategy,
             states[strategy.id],
@@ -1168,6 +1296,7 @@ def main() -> None:
             "scout": scout_report,
             "trader": "ATLAS AI Portfolio Trader",
             "handoff": "ranked execution-safe shortlist",
+            "learning": ai_learning_report,
             "real_orders": False,
         },
         "execution_policy": {
