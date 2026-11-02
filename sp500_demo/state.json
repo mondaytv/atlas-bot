@@ -1,0 +1,14 @@
+{
+  "version": "sp500-demo-v1",
+  "mode": "DEMO_ONLY",
+  "started_at": "2026-11-02T01:17:38.477420+00:00",
+  "initial_capital": 200.0,
+  "cash": 200.0,
+  "position": null,
+  "trades": [],
+  "cycles": 1,
+  "last_candle_ts": 1793347200,
+  "max_equity": 200.0,
+  "max_drawdown_pct": 0.0,
+  "last_cycle": "2026-11-02T01:17:38.596731+00:00"
+}
