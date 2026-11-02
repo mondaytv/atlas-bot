@@ -73,7 +73,7 @@ def load_state() -> dict:
 def fetch_daily_bars() -> list[dict]:
     response = requests.get(
         DATA_URL,
-        params={"range": "2y", "interval": "1d", "events": "history"},
+        params={"range": "5y", "interval": "1d", "events": "history"},
         headers={"Accept": "application/json", "User-Agent": "ATLAS-SP500-Demo/1.0"},
         timeout=20,
     )
@@ -133,9 +133,12 @@ def analyze(bars: list[dict]) -> dict:
     current_atr = atr(bars)
     avg20, avg50, avg200 = sma(closes, 20), sma(closes, 50), sma(closes, 200)
     current_rsi = rsi(closes)
-    high20 = max(bar["high"] for bar in bars[-21:-1])
+    high10 = max(bar["high"] for bar in bars[-11:-1])
+    previous_sma20 = sum(closes[-21:-1]) / 20
+    trend_reentry = close > avg20 and closes[-2] <= previous_sma20
     risk_on = close > avg200 and avg50 > avg200
-    entry_ok = risk_on and close > high20 and 50 <= current_rsi <= 75
+    breakout = close > high10
+    entry_ok = risk_on and 45 <= current_rsi <= 75 and (breakout or trend_reentry)
     return {
         "candle_ts": bars[-1]["ts"],
         "close": close,
@@ -147,7 +150,9 @@ def analyze(bars: list[dict]) -> dict:
         "atr": current_atr,
         "atr_pct": current_atr / close * 100,
         "rsi": current_rsi,
-        "high20": high20,
+        "high10": high10,
+        "trend_reentry": trend_reentry,
+        "breakout": breakout,
         "regime": "RISK_ON" if risk_on else "RISK_OFF",
         "entry_ok": entry_ok,
     }
@@ -238,7 +243,75 @@ def run_cycle(state: dict, signal: dict) -> str:
     return decision
 
 
-def write_outputs(state: dict, signal: dict, decision: str) -> None:
+def candle_iso(timestamp: int) -> str:
+    return datetime.fromtimestamp(timestamp, tz=timezone.utc).isoformat()
+
+
+def run_historical_replay(bars: list[dict]) -> dict:
+    """Walk forward one completed daily candle at a time with no look-ahead."""
+    replay = blank_state()
+    replay["started_at"] = candle_iso(bars[200]["ts"])
+    equity_curve = []
+    events = []
+    replay_max_equity = INITIAL_CAPITAL
+    replay_max_drawdown = 0.0
+
+    for index in range(200, len(bars)):
+        signal = analyze(bars[: index + 1])
+        decision = run_cycle(replay, signal)
+        candle_time = candle_iso(signal["candle_ts"])
+        if decision == "BUY":
+            replay["position"]["entry_ts"] = candle_time
+            events.append({
+                "ts": candle_time,
+                "side": "BUY",
+                "price": replay["position"]["entry_price"],
+                "qty": replay["position"]["qty"],
+            })
+        elif decision == "SELL":
+            replay["trades"][-1]["exit_ts"] = candle_time
+            events.append({
+                "ts": candle_time,
+                "side": "SELL",
+                "price": replay["trades"][-1]["exit_price"],
+                "qty": replay["trades"][-1]["qty"],
+                "pnl": replay["trades"][-1]["pnl"],
+                "reason": replay["trades"][-1]["reason"],
+            })
+        equity = liquidation_equity(replay, signal["close"])
+        replay_max_equity = max(replay_max_equity, equity)
+        drawdown = (
+            (replay_max_equity - equity) / replay_max_equity * 100
+            if replay_max_equity else 0.0
+        )
+        replay_max_drawdown = max(replay_max_drawdown, drawdown)
+        equity_curve.append({"ts": candle_time, "equity": equity})
+
+    final_close = bars[-1]["close"]
+    final_equity = liquidation_equity(replay, final_close)
+    realized = sum(float(trade["pnl"]) for trade in replay["trades"])
+    wins = sum(1 for trade in replay["trades"] if trade["pnl"] > 0)
+    closed = len(replay["trades"])
+    return {
+        "mode": "HISTORICAL_WALK_FORWARD",
+        "uses_future_data": False,
+        "from": candle_iso(bars[200]["ts"]),
+        "to": candle_iso(bars[-1]["ts"]),
+        "initial_capital": INITIAL_CAPITAL,
+        "equity_liquidation": final_equity,
+        "realized_pnl": realized,
+        "return_pct": (final_equity / INITIAL_CAPITAL - 1) * 100,
+        "closed_trades": closed,
+        "open_position": replay.get("position"),
+        "win_rate": wins / closed * 100 if closed else 0.0,
+        "max_drawdown_pct": replay_max_drawdown,
+        "events": events[-20:][::-1],
+        "equity_curve": equity_curve[-180:],
+        "note": "Replay storico separato dal conto forward; ogni decisione usa solo candele già disponibili.",
+    }
+
+
+def write_outputs(state: dict, signal: dict, decision: str, replay: dict) -> None:
     equity = liquidation_equity(state, signal["close"])
     state["max_equity"] = max(float(state.get("max_equity", INITIAL_CAPITAL)), equity)
     drawdown = (state["max_equity"] - equity) / state["max_equity"] * 100 if state["max_equity"] else 0.0
@@ -288,6 +361,7 @@ def write_outputs(state: dict, signal: dict, decision: str) -> None:
         "signal": signal,
         "position": state.get("position"),
         "trades": state["trades"][-10:][::-1],
+        "historical_replay": replay,
         "data_source": "Yahoo Finance public chart feed; demo use only",
     }
     DASHBOARD_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -296,9 +370,10 @@ def write_outputs(state: dict, signal: dict, decision: str) -> None:
 
 def main() -> None:
     state = load_state()
-    signal = analyze(fetch_daily_bars())
+    bars = fetch_daily_bars()
+    signal = analyze(bars)
     decision = run_cycle(state, signal)
-    write_outputs(state, signal, decision)
+    write_outputs(state, signal, decision, run_historical_replay(bars))
 
 
 if __name__ == "__main__":
