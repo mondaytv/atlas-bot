@@ -8,10 +8,10 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 8,
+  "cycles": 9,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-02T10:59:45.931956+00:00",
+  "last_cycle": "2026-11-02T11:00:25.360581+00:00",
   "last_signals": {
     "BTC": 1793491200,
     "ETH": 1793491200,
@@ -25,10 +25,10 @@
     "PEPE": 1793491200,
     "TRX": 1793491200,
     "AVAX": 1793491200,
-    "LTC": 1793491200,
     "ADA": 1793491200,
-    "UNI": 1793491200,
-    "AAVE": 1793491200
+    "AAVE": 1793491200,
+    "LTC": 1793491200,
+    "UNI": 1793491200
   },
   "unique_market_candles": 16,
   "stopped": false,
