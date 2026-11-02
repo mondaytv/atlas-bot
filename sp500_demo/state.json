@@ -6,9 +6,9 @@
   "cash": 200.0,
   "position": null,
   "trades": [],
-  "cycles": 27,
+  "cycles": 28,
   "last_candle_ts": 1793347200,
   "max_equity": 200.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-02T05:28:28.427490+00:00"
+  "last_cycle": "2026-11-02T05:38:28.027814+00:00"
 }
