@@ -965,6 +965,56 @@ def include_managed_positions(selected: list[str], positions: dict, universe: di
     return result
 
 
+def build_chart_series(
+    strategy: Strategy,
+    state: dict,
+    profile_market: dict[str, dict],
+    interval_candles: dict[str, list[dict]],
+    universe: dict[str, dict],
+    forward_enabled: bool,
+) -> list[dict]:
+    """Embed a small fallback chart; the browser refreshes it from Kraken."""
+    if not forward_enabled:
+        return []
+    selected = list(state.get("positions", {}))
+    ranked = sorted(
+        profile_market,
+        key=lambda symbol: (
+            bool(profile_market[symbol].get("entry_ok")),
+            float(profile_market[symbol].get("score", 0.0)),
+        ),
+        reverse=True,
+    )
+    for symbol in ranked:
+        if symbol not in selected:
+            selected.append(symbol)
+        if len(selected) >= 2:
+            break
+
+    charts = []
+    for symbol in selected[:2]:
+        candles = interval_candles.get(symbol) or []
+        info = universe.get(symbol)
+        if not candles or not info:
+            continue
+        charts.append({
+            "symbol": symbol,
+            "pair": info["pair"],
+            "interval_minutes": strategy.interval,
+            "candles": [
+                {
+                    "ts": int(candle["ts"]),
+                    "open": float(candle["open"]),
+                    "high": float(candle["high"]),
+                    "low": float(candle["low"]),
+                    "close": float(candle["close"]),
+                }
+                for candle in candles[-60:]
+            ],
+        })
+    return charts
+
+
 def main() -> None:
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
     ai_weights = learn_ai_weights(states)
@@ -1054,6 +1104,14 @@ def main() -> None:
             allow_entries=replay["eligible"],
         )
         summary["walk_forward"] = replay
+        summary["charts"] = build_chart_series(
+            strategy,
+            states[strategy.id],
+            profile_market,
+            interval_candles,
+            universe,
+            summary["forward_enabled"],
+        )
         summaries.append(summary)
         if strategy.id == "baseline_breakout":
             baseline_market = profile_market
