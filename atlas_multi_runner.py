@@ -96,6 +96,7 @@ def blank_state(strategy: Strategy) -> dict:
         "max_drawdown_pct": 0.0,
         "last_cycle": None,
         "last_signals": {},
+        "forward_enabled_last_cycle": False,
         "unique_market_candles": 0,
         "stopped": False,
     }
@@ -149,6 +150,7 @@ def load_state(strategy: Strategy) -> dict:
     state.setdefault("trades", [])
     state.setdefault("cycles", 0)
     state.setdefault("last_signals", {})
+    state.setdefault("forward_enabled_last_cycle", False)
     state.setdefault("unique_market_candles", 0)
     state.setdefault("max_equity", INITIAL_CAPITAL)
     state.setdefault("max_drawdown_pct", 0.0)
@@ -692,6 +694,8 @@ def mark_equity(state: dict, market: dict) -> tuple[float, float]:
 
 def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: bool = True) -> dict:
     previous_signals = state.get("last_signals", {})
+    was_forward_enabled = bool(state.get("forward_enabled_last_cycle", False))
+    newly_enabled = bool(strategy.active and allow_entries and not was_forward_enabled)
     new_candles = sum(
         1 for symbol, signal in market.items()
         if previous_signals.get(symbol) != signal["candle_ts"]
@@ -719,13 +723,17 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
     if strategy.active and allow_entries and not state["stopped"]:
         candidates = [
             (symbol, signal) for symbol, signal in market.items()
-            if signal["entry_ok"] and state["last_signals"].get(symbol) != signal["candle_ts"]
+            if signal["entry_ok"] and (
+                newly_enabled
+                or state["last_signals"].get(symbol) != signal["candle_ts"]
+            )
         ]
         candidates.sort(key=lambda item: (item[1]["score"], item[1].get("quote_volume_eur", 0.0)), reverse=True)
         for symbol, signal in candidates:
             buy(strategy, state, symbol, signal)
 
     state["last_signals"] = {symbol: signal["candle_ts"] for symbol, signal in market.items()}
+    state["forward_enabled_last_cycle"] = bool(strategy.active and allow_entries)
     state["unique_market_candles"] = int(state.get("unique_market_candles", 0)) + new_candles
     state["cycles"] = int(state.get("cycles", 0)) + 1
     state["last_cycle"] = now_iso()
@@ -748,6 +756,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
         "status": strategy_status,
         "active": strategy.active,
         "forward_enabled": bool(strategy.active and allow_entries and not state["stopped"]),
+        "newly_forward_enabled": newly_enabled,
         "retired_reason": strategy.retired_reason or None,
         "initial_capital": INITIAL_CAPITAL,
         "trade_size": TRADE_EUR,
