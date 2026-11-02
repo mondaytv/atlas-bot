@@ -25,6 +25,7 @@ FEE = 0.0080  # Conservative Kraken Spot tier-1 taker fee per side.
 SLIPPAGE = 0.0005
 RISK_STOP = 0.10
 MIN_EDGE_COST_MULTIPLE = 1.5
+MIN_REPLAY_TRADES = 10
 MIN_VOLUME_EUR_24H = 500000.0
 MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
@@ -915,7 +916,8 @@ def replay_strategy(
         "fees": fees,
         "win_rate": wins / len(trades) * 100 if trades else 0.0,
         "events": sorted(events, key=lambda event: event["ts"], reverse=True)[:12],
-        "eligible": actionable_setups > 0 and net_pnl > 0,
+        "eligible": len(trades) >= MIN_REPLAY_TRADES and net_pnl > 0,
+        "minimum_trades_for_forward": MIN_REPLAY_TRADES,
         "note": "Replay sugli asset oggi execution-safe; capitale €100 per asset, fee e slippage inclusi.",
     }
 
@@ -1082,6 +1084,8 @@ def main() -> None:
             "checkpoints_hours": [24, 72, 168, 336, 720],
             "labels": ["technical", "signal_quality", "continue_or_stop", "stability", "final"],
             "wait_full_30_days_for_failed_models": False,
+            "minimum_replay_trades_for_forward": MIN_REPLAY_TRADES,
+            "forward_requires_positive_net_pnl": True,
         },
         "ai_pipeline": {
             "scout": scout_report,
