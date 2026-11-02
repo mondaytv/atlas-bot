@@ -290,6 +290,7 @@ def run_historical_replay(bars: list[dict]) -> dict:
     final_close = bars[-1]["close"]
     final_equity = liquidation_equity(replay, final_close)
     realized = sum(float(trade["pnl"]) for trade in replay["trades"])
+    commission_costs = sum(float(trade["costs"]) for trade in replay["trades"])
     wins = sum(1 for trade in replay["trades"] if trade["pnl"] > 0)
     closed = len(replay["trades"])
     return {
@@ -300,6 +301,8 @@ def run_historical_replay(bars: list[dict]) -> dict:
         "initial_capital": INITIAL_CAPITAL,
         "equity_liquidation": final_equity,
         "realized_pnl": realized,
+        "commission_costs": commission_costs,
+        "pnl_before_commissions": realized + commission_costs,
         "return_pct": (final_equity / INITIAL_CAPITAL - 1) * 100,
         "closed_trades": closed,
         "open_position": replay.get("position"),
