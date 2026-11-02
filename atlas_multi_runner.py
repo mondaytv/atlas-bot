@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import statistics
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -26,10 +27,21 @@ SLIPPAGE = 0.0005
 RISK_STOP = 0.10
 MIN_EDGE_COST_MULTIPLE = 1.5
 MIN_REPLAY_TRADES = 10
+MIN_REPLAY_PROFIT_FACTOR = float(os.environ.get("ATLAS_MIN_PROFIT_FACTOR", "1.15"))
+MAX_REPLAY_DRAWDOWN_PCT = float(os.environ.get("ATLAS_MAX_REPLAY_DRAWDOWN_PCT", "12"))
+MAX_SINGLE_TRADE_PROFIT_SHARE = float(os.environ.get("ATLAS_MAX_SINGLE_TRADE_SHARE", "0.50"))
+MAX_SINGLE_ASSET_CONTRIBUTION_SHARE = float(os.environ.get("ATLAS_MAX_SINGLE_ASSET_SHARE", "0.65"))
+MIN_BUY_HOLD_EXCESS_EUR = float(os.environ.get("ATLAS_MIN_BUY_HOLD_EXCESS_EUR", "0"))
 REPLAY_CORE_SYMBOLS = ("BTC", "ETH", "XRP", "SOL", "LINK")
 AI_LEARNING_VERSION = "delayed-replay-error-learning-v2"
 AI_REPLAY_EVIDENCE_WEIGHT = 0.35
 AI_MIN_TRUST_WEIGHT = 0.90
+AI_REGIME_THRESHOLDS = {
+    "TREND": 0.40,
+    "RANGE": 1.00,
+    "TRANSITION": 0.50,
+    "RISK_OFF": None,
+}
 MIN_VOLUME_EUR_24H = 500000.0
 MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
@@ -37,7 +49,7 @@ MIN_BOOK_DEPTH_MULTIPLE = 20.0
 LATENCY_BUFFER = 0.0002
 SCOUT_SHORTLIST_SIZE = 25
 SCOUT_BOOK_WORKERS = 6
-TEST_PLAN_ID = "cost-aware-regime-replay-v2-2026-11"
+TEST_PLAN_ID = "candle-close-robust-gates-v3-2026-11"
 PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
@@ -76,6 +88,13 @@ AI_PEER_IDS = tuple(
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def completed_candles(candles: list[dict], interval_minutes: int, now_epoch: float | None = None) -> list[dict]:
+    """Drop Kraken's still-forming last candle before any signal evaluation."""
+    cutoff = datetime.now(timezone.utc).timestamp() if now_epoch is None else now_epoch
+    interval_seconds = interval_minutes * 60
+    return [row for row in candles if float(row["ts"]) + interval_seconds <= cutoff]
 
 
 def state_path(strategy: Strategy) -> Path:
@@ -665,19 +684,22 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
     if close < signal["sma100"] and signal["ema20"] < signal["ema50"]:
         regime = "RISK_OFF"
         regime_models = ("ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
-        threshold, minimum_votes = 1.0, 3
+        minimum_votes = 3
     elif signal["adx"] >= 18 and signal["ema20"] > signal["ema50"]:
         regime = "TREND"
         regime_models = ("baseline_breakout", "ema_trend", "macd_trend", "momentum_12", "rsi_pullback")
-        threshold, minimum_votes = 0.40, 2
+        minimum_votes = 2
     elif signal["adx"] < 15:
         regime = "RANGE"
         regime_models = ("ema_trend", "mean_reversion")
-        threshold, minimum_votes = 1.0, 2
+        minimum_votes = 2
     else:
         regime = "TRANSITION"
         regime_models = ("ema_trend", "momentum_12", "rsi_pullback", "mean_reversion")
-        threshold, minimum_votes = 0.50, 2
+        minimum_votes = 2
+
+    configured_threshold = AI_REGIME_THRESHOLDS[regime]
+    threshold = configured_threshold if configured_threshold is not None else 1.0
 
     vetoed_models = [
         model for model in regime_models
@@ -706,7 +728,7 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
         "ai_error_vetoed_models": vetoed_models,
         "ai_learning_veto": learning_veto,
         "ai_model_weights": peer_weights,
-        "ai_threshold": threshold,
+        "ai_threshold": configured_threshold,
     })
     return signal
 
@@ -749,6 +771,7 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
     fee = notional * FEE
     quantity = notional / entry
     state["cash"] -= notional + fee
+    trailing_distance = strategy.atr_mult * signal["atr"]
     state["positions"][symbol] = {
         "symbol": symbol,
         "pair": signal.get("pair"),
@@ -759,8 +782,11 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
         "cost_total": notional + fee,
         "entry_ts": now_iso(),
         "entry_candle_ts": signal["candle_ts"],
-        "high_water": signal["high"],
-        "trailing_stop": signal["high"] - strategy.atr_mult * signal["atr"],
+        # Entry occurs after the candle closes: using that candle's earlier high
+        # would give the paper engine information unavailable after entry.
+        "high_water": entry,
+        "trailing_distance": trailing_distance,
+        "trailing_stop": entry - trailing_distance,
         "holding_cycles": 0,
     }
     if strategy.family == "ai_ensemble":
@@ -816,7 +842,13 @@ def mark_equity(state: dict, market: dict) -> tuple[float, float]:
     return equity, drawdown
 
 
-def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: bool = True) -> dict:
+def run_strategy(
+    strategy: Strategy,
+    state: dict,
+    market: dict,
+    allow_entries: bool = True,
+    validated_assets: set[str] | None = None,
+) -> dict:
     previous_signals = state.get("last_signals", {})
     was_forward_enabled = bool(state.get("forward_enabled_last_cycle", False))
     newly_enabled = bool(strategy.active and allow_entries and not was_forward_enabled)
@@ -832,9 +864,14 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
         if previous_signals.get(symbol) != signal["candle_ts"]:
             position["holding_cycles"] = int(position.get("holding_cycles", 0)) + 1
         position["high_water"] = max(position.get("high_water", signal["high"]), signal["high"])
+        trailing_distance = float(position.get(
+            "trailing_distance",
+            max(position["high_water"] - position.get("trailing_stop", 0.0), strategy.atr_mult * signal["atr"]),
+        ))
+        position["trailing_distance"] = trailing_distance
         position["trailing_stop"] = max(
             position.get("trailing_stop", 0.0),
-            position["high_water"] - strategy.atr_mult * signal["atr"],
+            position["high_water"] - trailing_distance,
         )
         reason = exit_reason(strategy, position, signal)
         if reason:
@@ -848,6 +885,8 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
         candidates = [
             (symbol, signal) for symbol, signal in market.items()
             if signal["entry_ok"] and (
+                validated_assets is None or symbol in validated_assets
+            ) and (
                 newly_enabled
                 or state["last_signals"].get(symbol) != signal["candle_ts"]
             )
@@ -880,6 +919,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
         "status": strategy_status,
         "active": strategy.active,
         "forward_enabled": bool(strategy.active and allow_entries and not state["stopped"]),
+        "forward_validated_assets": sorted(validated_assets or []),
         "newly_forward_enabled": newly_enabled,
         "retired_reason": strategy.retired_reason or None,
         "initial_capital": INITIAL_CAPITAL,
@@ -894,7 +934,10 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
         "cycles": state["cycles"],
         "new_candles": new_candles,
         "unique_market_candles": state["unique_market_candles"],
-        "passes": sum(1 for signal in market.values() if signal["entry_ok"]) if strategy.active else 0,
+        "passes": sum(
+            1 for symbol, signal in market.items()
+            if signal["entry_ok"] and (validated_assets is None or symbol in validated_assets)
+        ) if strategy.active else 0,
         "positions": [
             {"symbol": symbol, "entry_price": pos["entry_price"], "qty": pos["qty"], "entry_ts": pos["entry_ts"]}
             for symbol, pos in state["positions"].items()
@@ -914,6 +957,7 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
                 "regime": signal.get("ai_regime", "UNKNOWN"),
                 "votes": signal.get("ai_votes", []),
                 "decision": "ENTER" if signal.get("entry_ok") else "WAIT",
+                "threshold": signal.get("ai_threshold"),
             }
             for symbol, signal in ranked[:5]
         ]
@@ -931,6 +975,51 @@ def run_strategy(strategy: Strategy, state: dict, market: dict, allow_entries: b
     return summary
 
 
+def replay_buy_hold_pnl(candles: list[dict]) -> float:
+    """Cost-aware €100 buy-and-hold benchmark over the identical replay window."""
+    if len(candles) < 220:
+        return 0.0
+    start = max(210, len(candles) - 240)
+    entry_price = float(candles[start - 1]["close"]) * (1 + SLIPPAGE)
+    exit_price = float(candles[-1]["close"]) * (1 - SLIPPAGE)
+    entry_fee = TRADE_EUR * FEE
+    quantity = TRADE_EUR / entry_price
+    return quantity * exit_price * (1 - FEE) - (TRADE_EUR + entry_fee)
+
+
+def replay_risk_metrics(trades: list[dict], asset_contributions: dict[str, float]) -> dict:
+    ordered = sorted(trades, key=lambda trade: trade["exit_ts"])
+    equity = INITIAL_CAPITAL
+    peak = equity
+    max_drawdown_pct = 0.0
+    for trade in ordered:
+        equity += float(trade["pnl"])
+        peak = max(peak, equity)
+        max_drawdown_pct = max(
+            max_drawdown_pct,
+            (peak - equity) / peak * 100 if peak else 0.0,
+        )
+    gross_profit = sum(max(0.0, float(trade["pnl"])) for trade in trades)
+    gross_loss = abs(sum(min(0.0, float(trade["pnl"])) for trade in trades))
+    profit_factor = gross_profit / gross_loss if gross_loss > 1e-9 else (99.0 if gross_profit > 0 else 0.0)
+    single_trade_share = (
+        max((max(0.0, float(trade["pnl"])) for trade in trades), default=0.0) / gross_profit
+        if gross_profit > 1e-9 else 1.0
+    )
+    absolute_asset_pnl = sum(abs(value) for value in asset_contributions.values())
+    single_asset_share = (
+        max((abs(value) for value in asset_contributions.values()), default=0.0) / absolute_asset_pnl
+        if absolute_asset_pnl > 1e-9 else 1.0
+    )
+    return {
+        "profit_factor": profit_factor,
+        "max_drawdown_pct": max_drawdown_pct,
+        "max_single_trade_profit_share": single_trade_share,
+        "max_single_asset_contribution_share": single_asset_share,
+        "asset_contributions": asset_contributions,
+    }
+
+
 def replay_strategy(
     strategy: Strategy,
     candles_by_symbol: dict[str, list[dict]],
@@ -943,12 +1032,15 @@ def replay_strategy(
     trades: list[dict] = []
     events: list[dict] = []
     unrealized_pnl = 0.0
+    unrealized_by_asset: dict[str, float] = {}
+    buy_hold_by_asset: dict[str, float] = {}
     open_positions = 0
     required_edge_pct = (FEE * 2 + SLIPPAGE * 2) * 100 * MIN_EDGE_COST_MULTIPLE
 
     for symbol, candles in list(candles_by_symbol.items())[:5]:
         if len(candles) < 220:
             continue
+        buy_hold_by_asset[symbol] = replay_buy_hold_pnl(candles)
         position = None
         last_signal = None
         start = max(210, len(candles) - 240)
@@ -1028,12 +1120,31 @@ def replay_strategy(
             open_positions += 1
             exit_price = last_signal["close"] * (1 - SLIPPAGE)
             gross = position["qty"] * exit_price
-            unrealized_pnl += gross * (1 - FEE) - position["cost_total"]
+            asset_unrealized = gross * (1 - FEE) - position["cost_total"]
+            unrealized_pnl += asset_unrealized
+            unrealized_by_asset[symbol] = asset_unrealized
 
     realized_pnl = sum(float(trade["pnl"]) for trade in trades)
     fees = sum(float(trade["fees"]) for trade in trades)
     wins = sum(1 for trade in trades if trade["pnl"] > 0)
     net_pnl = realized_pnl + unrealized_pnl
+    asset_contributions = {
+        symbol: sum(float(trade["pnl"]) for trade in trades if trade["symbol"] == symbol)
+        + unrealized_by_asset.get(symbol, 0.0)
+        for symbol in candles_by_symbol
+    }
+    risk_metrics = replay_risk_metrics(trades, asset_contributions)
+    buy_hold_net_pnl = sum(buy_hold_by_asset.values())
+    buy_hold_excess_eur = net_pnl - buy_hold_net_pnl
+    promotion_gates = {
+        "minimum_closed_trades": len(trades) >= MIN_REPLAY_TRADES,
+        "positive_net_pnl": net_pnl > 0,
+        "minimum_profit_factor": risk_metrics["profit_factor"] >= MIN_REPLAY_PROFIT_FACTOR,
+        "maximum_drawdown": risk_metrics["max_drawdown_pct"] <= MAX_REPLAY_DRAWDOWN_PCT,
+        "single_trade_independence": risk_metrics["max_single_trade_profit_share"] <= MAX_SINGLE_TRADE_PROFIT_SHARE,
+        "single_asset_independence": risk_metrics["max_single_asset_contribution_share"] <= MAX_SINGLE_ASSET_CONTRIBUTION_SHARE,
+        "beats_buy_hold": buy_hold_excess_eur >= MIN_BUY_HOLD_EXCESS_EUR,
+    }
     learning_feedback = build_replay_learning_feedback(trades, net_pnl)
     return {
         "mode": "COST_AWARE_WALK_FORWARD",
@@ -1050,11 +1161,29 @@ def replay_strategy(
         "net_pnl": net_pnl,
         "fees": fees,
         "win_rate": wins / len(trades) * 100 if trades else 0.0,
+        "profit_factor": risk_metrics["profit_factor"],
+        "max_drawdown_pct": risk_metrics["max_drawdown_pct"],
+        "max_single_trade_profit_share": risk_metrics["max_single_trade_profit_share"],
+        "max_single_asset_contribution_share": risk_metrics["max_single_asset_contribution_share"],
+        "asset_contributions": risk_metrics["asset_contributions"],
+        "buy_hold_net_pnl": buy_hold_net_pnl,
+        "buy_hold_by_asset": buy_hold_by_asset,
+        "buy_hold_excess_eur": buy_hold_excess_eur,
         "events": sorted(events, key=lambda event: event["ts"], reverse=True)[:12],
         "learning_feedback": learning_feedback,
-        "eligible": len(trades) >= MIN_REPLAY_TRADES and net_pnl > 0,
+        "eligible": all(promotion_gates.values()),
+        "promotion_gates": promotion_gates,
+        "promotion_thresholds": {
+            "minimum_closed_trades": MIN_REPLAY_TRADES,
+            "minimum_profit_factor": MIN_REPLAY_PROFIT_FACTOR,
+            "maximum_drawdown_pct": MAX_REPLAY_DRAWDOWN_PCT,
+            "maximum_single_trade_profit_share": MAX_SINGLE_TRADE_PROFIT_SHARE,
+            "maximum_single_asset_contribution_share": MAX_SINGLE_ASSET_CONTRIBUTION_SHARE,
+            "minimum_buy_hold_excess_eur": MIN_BUY_HOLD_EXCESS_EUR,
+        },
+        "validated_assets": list(candles_by_symbol)[:5],
         "minimum_trades_for_forward": MIN_REPLAY_TRADES,
-        "note": "Replay sul paniere stabile BTC/ETH/XRP/SOL/LINK; capitale €100 per asset, fee e slippage inclusi.",
+        "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi.",
     }
 
 
@@ -1140,8 +1269,94 @@ def build_chart_series(
     return charts
 
 
+def run_stop_only_cycle(states: dict[str, dict]) -> None:
+    """Manage existing PAPER stops from public books without rescanning signals."""
+    books: dict[str, dict] = {}
+    for state in states.values():
+        for symbol in state.get("positions", {}):
+            if symbol in books:
+                continue
+            try:
+                books[symbol] = get_book_metrics(symbol)
+            except Exception as exc:
+                books[symbol] = {"book_ok": False, "book_error": str(exc)}
+
+    state_summaries: dict[str, dict] = {}
+    for strategy in STRATEGIES:
+        state = states[strategy.id]
+        market: dict[str, dict] = {}
+        for symbol in list(state.get("positions", {})):
+            book = books.get(symbol, {})
+            if not book.get("book_ok"):
+                continue
+            position = state["positions"][symbol]
+            mark = float(book["mark_price"])
+            sell_price = float(book["sell_price"])
+            distance = float(position.get(
+                "trailing_distance",
+                max(position.get("high_water", position["entry_price"]) - position.get("trailing_stop", 0.0), position["entry_price"] * 0.01),
+            ))
+            position["trailing_distance"] = distance
+            position["high_water"] = max(float(position.get("high_water", position["entry_price"])), mark)
+            position["trailing_stop"] = max(
+                float(position.get("trailing_stop", 0.0)),
+                position["high_water"] - distance,
+            )
+            signal = {
+                "close": mark,
+                "high": mark,
+                "low": mark,
+                "sell_price": sell_price,
+                "mark_price": mark,
+                "candle_ts": None,
+            }
+            market[symbol] = signal
+            if sell_price <= position["entry_price"] * 0.94:
+                sell(strategy, state, symbol, signal, "INTRABAR_HARD_STOP_6PCT")
+            elif sell_price <= position["trailing_stop"]:
+                sell(strategy, state, symbol, signal, "INTRABAR_TRAILING_STOP")
+
+        equity, _ = mark_equity(state, market)
+        state["last_stop_check"] = now_iso()
+        if strategy.id == "baseline_breakout":
+            scheduler = state.setdefault("scheduler", {})
+            scheduler["last_check_at"] = state["last_stop_check"]
+            scheduler["last_mode"] = "STOP_ONLY"
+            scheduler["stop_checks"] = int(scheduler.get("stop_checks", 0)) + 1
+        save_state(strategy, state)
+        state_summaries[strategy.id] = {
+            "cash": state["cash"],
+            "equity": equity,
+            "realized_pnl": sum(float(trade["pnl"]) for trade in state.get("trades", [])),
+            "open_positions": len(state.get("positions", {})),
+            "closed_trades": len(state.get("trades", [])),
+            "positions": [
+                {"symbol": symbol, "entry_price": pos["entry_price"], "qty": pos["qty"], "entry_ts": pos["entry_ts"]}
+                for symbol, pos in state.get("positions", {}).items()
+            ],
+            "trades": state.get("trades", [])[-10:][::-1],
+        }
+
+    if SUMMARY_FILE.exists():
+        payload = json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
+        payload["generated_at"] = now_iso()
+        payload["cycle_mode"] = "STOP_ONLY"
+        payload["stale_after_minutes"] = 75
+        for summary in payload.get("strategies", []):
+            summary.update(state_summaries.get(summary.get("id"), {}))
+        SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        render_status(payload.get("strategies", []))
+    log_event(STRATEGIES[0], "STOP_CHECK", "Frequent PAPER stop-only check completed", {"books": len(books)})
+
+
 def main() -> None:
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
+    cycle_mode = os.environ.get("ATLAS_CYCLE_MODE", "SIGNAL").upper()
+    if cycle_mode == "STOP_ONLY":
+        run_stop_only_cycle(states)
+        return
+    if cycle_mode != "SIGNAL":
+        raise ValueError(f"Unsupported ATLAS_CYCLE_MODE: {cycle_mode}")
     ai_weights = learn_ai_weights(states)
     ai_learning_report = build_ai_learning_report(states, ai_weights)
     aggregate_positions = {}
@@ -1166,7 +1381,9 @@ def main() -> None:
         for symbol in interval_symbols:
             info = universe[symbol]
             try:
-                candles_by_interval[interval][symbol] = market_api.get_ohlc(info["pair"])
+                candles = completed_candles(market_api.get_ohlc(info["pair"]), interval)
+                if candles:
+                    candles_by_interval[interval][symbol] = candles
             except Exception as exc:
                 log_event(STRATEGIES[0], "SCAN_ERROR", f"{symbol} {interval}m scan failed", {"error": str(exc)})
 
@@ -1229,6 +1446,7 @@ def main() -> None:
             states[strategy.id],
             profile_market,
             allow_entries=replay["eligible"],
+            validated_assets=set(replay["validated_assets"]),
         )
         summary["walk_forward"] = replay
         if strategy.family == "ai_ensemble":
@@ -1285,6 +1503,8 @@ def main() -> None:
         "forward_strategy_count": sum(1 for summary in summaries if summary["forward_enabled"]),
         "forward_capital": sum(INITIAL_CAPITAL for summary in summaries if summary["forward_enabled"]),
         "test_plan_id": TEST_PLAN_ID,
+        "cycle_mode": "SIGNAL",
+        "stale_after_minutes": 75,
         "evaluation_policy": {
             "mode": "cost_aware_forward_plus_walk_forward",
             "checkpoints_hours": [24, 72, 168, 336, 720],
@@ -1292,12 +1512,19 @@ def main() -> None:
             "wait_full_30_days_for_failed_models": False,
             "minimum_replay_trades_for_forward": MIN_REPLAY_TRADES,
             "forward_requires_positive_net_pnl": True,
+            "minimum_profit_factor": MIN_REPLAY_PROFIT_FACTOR,
+            "maximum_replay_drawdown_pct": MAX_REPLAY_DRAWDOWN_PCT,
+            "maximum_single_trade_profit_share": MAX_SINGLE_TRADE_PROFIT_SHARE,
+            "maximum_single_asset_contribution_share": MAX_SINGLE_ASSET_CONTRIBUTION_SHARE,
+            "minimum_buy_hold_excess_eur": MIN_BUY_HOLD_EXCESS_EUR,
+            "forward_assets_must_be_replay_validated": True,
         },
         "ai_pipeline": {
             "scout": scout_report,
             "trader": "ATLAS AI Portfolio Trader",
             "handoff": "ranked execution-safe shortlist",
             "learning": ai_learning_report,
+            "regime_thresholds": AI_REGIME_THRESHOLDS,
             "real_orders": False,
         },
         "execution_policy": {
@@ -1315,6 +1542,17 @@ def main() -> None:
     }
     SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    baseline_state = states["baseline_breakout"]
+    scheduler = baseline_state.setdefault("scheduler", {})
+    latest_4h = max(
+        (int(row[-1]["ts"]) for row in candles_by_interval.get(240, {}).values() if row),
+        default=None,
+    )
+    scheduler["last_signal_bucket_4h"] = latest_4h
+    scheduler["last_signal_cycle_at"] = now_iso()
+    scheduler["last_check_at"] = scheduler["last_signal_cycle_at"]
+    scheduler["last_mode"] = "SIGNAL"
+    save_state(STRATEGIES[0], baseline_state)
     render_status(summaries)
     log_event(
         STRATEGIES[0],

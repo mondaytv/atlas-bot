@@ -26,11 +26,13 @@ INITIAL_CAPITAL = 200.0
 RISK_PER_TRADE_EUR = 2.0
 MAX_EXPOSURE_PCT = 0.35
 COMMISSION_PER_ORDER_EUR = 1.0
+ROUND_TRIP_COMMISSION_EUR = COMMISSION_PER_ORDER_EUR * 2
 HALF_SPREAD_PCT = 0.0005
 ATR_MULTIPLIER = 2.0
 HARD_STOP_PCT = 0.05
 BROKER_VERIFIED = False
 REAL_TRADING_ENABLED = False
+TEST_PLAN_ID = "sp500-cost-audit-trailing-fix-v2-2026-11"
 
 
 def now_iso() -> str:
@@ -39,7 +41,8 @@ def now_iso() -> str:
 
 def blank_state() -> dict:
     return {
-        "version": "sp500-demo-v1",
+        "version": "sp500-demo-v2-cost-audit",
+        "test_plan_id": TEST_PLAN_ID,
         "mode": "DEMO_ONLY",
         "started_at": now_iso(),
         "initial_capital": INITIAL_CAPITAL,
@@ -57,7 +60,8 @@ def load_state() -> dict:
     if not STATE_FILE.exists():
         return blank_state()
     state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    state["version"] = "sp500-demo-v1"
+    state["version"] = "sp500-demo-v2-cost-audit"
+    state["test_plan_id"] = TEST_PLAN_ID
     state["mode"] = "DEMO_ONLY"
     state["initial_capital"] = INITIAL_CAPITAL
     state.setdefault("cash", INITIAL_CAPITAL)
@@ -142,6 +146,7 @@ def analyze(bars: list[dict]) -> dict:
     return {
         "candle_ts": bars[-1]["ts"],
         "close": close,
+        "open": bars[-1]["open"],
         "high": bars[-1]["high"],
         "low": bars[-1]["low"],
         "sma20": avg20,
@@ -167,7 +172,21 @@ def liquidation_equity(state: dict, close: float) -> float:
     return equity
 
 
-def buy(state: dict, signal: dict) -> bool:
+def cost_viability() -> dict:
+    ratio = ROUND_TRIP_COMMISSION_EUR / RISK_PER_TRADE_EUR
+    return {
+        "structurally_unfavorable": ROUND_TRIP_COMMISSION_EUR >= RISK_PER_TRADE_EUR,
+        "round_trip_commission_eur": ROUND_TRIP_COMMISSION_EUR,
+        "risk_budget_eur": RISK_PER_TRADE_EUR,
+        "commission_to_risk_ratio": ratio,
+        "forward_entries_allowed": ROUND_TRIP_COMMISSION_EUR < RISK_PER_TRADE_EUR,
+        "reason": "Le sole commissioni round-trip consumano il 100% del budget di rischio; il forward resta bloccato, il replay di ricerca continua.",
+    }
+
+
+def buy(state: dict, signal: dict, research_override: bool = False) -> bool:
+    if cost_viability()["structurally_unfavorable"] and not research_override:
+        return False
     entry_price = signal["close"] * (1 + HALF_SPREAD_PCT)
     stop_distance = max(ATR_MULTIPLIER * signal["atr"], entry_price * HARD_STOP_PCT)
     risk_quantity = math.floor(RISK_PER_TRADE_EUR / stop_distance)
@@ -186,16 +205,21 @@ def buy(state: dict, signal: dict) -> bool:
         "entry_commission": COMMISSION_PER_ORDER_EUR,
         "entry_ts": now_iso(),
         "entry_candle_ts": signal["candle_ts"],
-        "high_water": signal["high"],
-        "trailing_stop": signal["high"] - ATR_MULTIPLIER * signal["atr"],
-        "risk_eur": quantity * stop_distance,
+        # The trade is entered at the close. The earlier daily high cannot be
+        # used to ratchet a stop on the same candle without look-ahead.
+        "high_water": entry_price,
+        "trailing_distance": stop_distance,
+        "trailing_stop": entry_price - stop_distance,
+        "market_risk_eur": quantity * stop_distance,
+        "risk_eur": quantity * stop_distance + ROUND_TRIP_COMMISSION_EUR,
+        "research_cost_override": research_override,
     }
     return True
 
 
-def sell(state: dict, signal: dict, reason: str) -> None:
+def sell(state: dict, signal: dict, reason: str, execution_price: float | None = None) -> None:
     position = state["position"]
-    exit_price = signal["close"] * (1 - HALF_SPREAD_PCT)
+    exit_price = (execution_price if execution_price is not None else signal["close"]) * (1 - HALF_SPREAD_PCT)
     gross = position["qty"] * exit_price
     net = gross - COMMISSION_PER_ORDER_EUR
     cost = position["entry_notional"] + position["entry_commission"]
@@ -215,25 +239,32 @@ def sell(state: dict, signal: dict, reason: str) -> None:
     state["position"] = None
 
 
-def run_cycle(state: dict, signal: dict) -> str:
+def run_cycle(state: dict, signal: dict, research_override: bool = False) -> str:
+    fresh_candle = state.get("last_candle_ts") != signal["candle_ts"]
+    if not fresh_candle:
+        state["last_cycle"] = now_iso()
+        return "WAIT_NO_NEW_CANDLE"
     position = state.get("position")
     if position:
-        position["high_water"] = max(position["high_water"], signal["high"])
-        position["trailing_stop"] = max(
-            position["trailing_stop"],
-            position["high_water"] - ATR_MULTIPLIER * signal["atr"],
-        )
-        if signal["close"] <= position["trailing_stop"]:
-            sell(state, signal, "ATR_TRAILING_STOP")
+        # Test the stop carried into this candle before using this candle's
+        # high. This avoids assuming the intraday high occurred before the low.
+        existing_stop = float(position["trailing_stop"])
+        if signal["low"] <= existing_stop:
+            stop_fill = min(existing_stop, float(signal["open"]))
+            sell(state, signal, "ATR_TRAILING_STOP", stop_fill)
             decision = "SELL"
         elif signal["close"] < signal["sma50"]:
             sell(state, signal, "SMA50_EXIT")
             decision = "SELL"
         else:
+            position["high_water"] = max(position["high_water"], signal["high"])
+            position["trailing_stop"] = max(
+                existing_stop,
+                position["high_water"] - float(position.get("trailing_distance", ATR_MULTIPLIER * signal["atr"])),
+            )
             decision = "HOLD"
     else:
-        fresh_candle = state.get("last_candle_ts") != signal["candle_ts"]
-        if fresh_candle and signal["entry_ok"] and buy(state, signal):
+        if signal["entry_ok"] and buy(state, signal, research_override=research_override):
             decision = "BUY"
         else:
             decision = "WAIT"
@@ -247,6 +278,31 @@ def candle_iso(timestamp: int) -> str:
     return datetime.fromtimestamp(timestamp, tz=timezone.utc).isoformat()
 
 
+def completed_daily_bars(bars: list[dict], now_epoch: float | None = None) -> list[dict]:
+    cutoff = datetime.now(timezone.utc).timestamp() if now_epoch is None else now_epoch
+    return [bar for bar in bars if float(bar["ts"]) + 86400 <= cutoff]
+
+
+def buy_and_hold_benchmark(bars: list[dict], start_index: int) -> dict:
+    entry_price = float(bars[start_index]["close"]) * (1 + HALF_SPREAD_PCT)
+    budget = INITIAL_CAPITAL * MAX_EXPOSURE_PCT
+    quantity = max(0, math.floor((budget - COMMISSION_PER_ORDER_EUR) / entry_price))
+    entry_cost = quantity * entry_price + COMMISSION_PER_ORDER_EUR if quantity else 0.0
+    exit_price = float(bars[-1]["close"]) * (1 - HALF_SPREAD_PCT)
+    exit_value = quantity * exit_price - COMMISSION_PER_ORDER_EUR if quantity else 0.0
+    pnl = exit_value - entry_cost
+    return {
+        "mode": "BUY_AND_HOLD_SAME_WINDOW",
+        "quantity": quantity,
+        "entry_price": entry_price,
+        "exit_price": exit_price,
+        "costs": ROUND_TRIP_COMMISSION_EUR if quantity else 0.0,
+        "pnl": pnl,
+        "equity_liquidation": INITIAL_CAPITAL + pnl,
+        "return_pct": pnl / INITIAL_CAPITAL * 100,
+    }
+
+
 def run_historical_replay(bars: list[dict]) -> dict:
     """Walk forward one completed daily candle at a time with no look-ahead."""
     replay = blank_state()
@@ -258,7 +314,7 @@ def run_historical_replay(bars: list[dict]) -> dict:
 
     for index in range(200, len(bars)):
         signal = analyze(bars[: index + 1])
-        decision = run_cycle(replay, signal)
+        decision = run_cycle(replay, signal, research_override=True)
         candle_time = candle_iso(signal["candle_ts"])
         if decision == "BUY":
             replay["position"]["entry_ts"] = candle_time
@@ -293,6 +349,7 @@ def run_historical_replay(bars: list[dict]) -> dict:
     commission_costs = sum(float(trade["costs"]) for trade in replay["trades"])
     wins = sum(1 for trade in replay["trades"] if trade["pnl"] > 0)
     closed = len(replay["trades"])
+    benchmark = buy_and_hold_benchmark(bars, 200)
     return {
         "mode": "HISTORICAL_WALK_FORWARD",
         "uses_future_data": False,
@@ -308,6 +365,8 @@ def run_historical_replay(bars: list[dict]) -> dict:
         "open_position": replay.get("position"),
         "win_rate": wins / closed * 100 if closed else 0.0,
         "max_drawdown_pct": replay_max_drawdown,
+        "buy_hold_benchmark": benchmark,
+        "strategy_vs_buy_hold_eur": final_equity - benchmark["equity_liquidation"],
         "events": events[-20:][::-1],
         "equity_curve": equity_curve[-180:],
         "note": "Replay storico separato dal conto forward; ogni decisione usa solo candele già disponibili.",
@@ -356,6 +415,7 @@ def write_outputs(state: dict, signal: dict, decision: str, replay: dict) -> Non
             "futures": False,
             "cfd": False,
             "options": False,
+            "cost_viability": cost_viability(),
         },
         "goal_policy": {
             "daily_profit_target_eur": None,
@@ -373,7 +433,9 @@ def write_outputs(state: dict, signal: dict, decision: str, replay: dict) -> Non
 
 def main() -> None:
     state = load_state()
-    bars = fetch_daily_bars()
+    bars = completed_daily_bars(fetch_daily_bars())
+    if len(bars) < 220:
+        raise RuntimeError(f"Insufficient completed SP5A daily history: {len(bars)} bars")
     signal = analyze(bars)
     decision = run_cycle(state, signal)
     write_outputs(state, signal, decision, run_historical_replay(bars))
