@@ -1,17 +1,17 @@
 # ATLAS — laboratorio PAPER netto dei costi
 
-Aggiornato: 2026-11-02T09:39:35.018890+00:00
+Aggiornato: 2026-11-02T09:49:29.803730+00:00
 
-Solo i modelli attivi usano un conto isolato da **€1.000**, size **€100**, massimo 2 posizioni. I modelli pensionati restano visibili come evidenza.
+Ogni modello viene ricalcolato nel replay; solo quelli con PnL netto positivo possono usare il conto forward isolato da **€1.000**, size **€100**, massimo 2 posizioni.
 
-| Strategia | TF | Cicli | Pos | Chiusi | Equity | PnL | DD |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline Breakout | 240m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| EMA Trend | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| MACD Trend | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| Momentum 12 | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| RSI Pullback | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| Mean Reversion | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
-| ATLAS AI Portfolio Trader | 60m | 62 | 0 | 0 | €1000.00 | €+0.00 | 0.00% |
+| Strategia | TF | Forward | Candele nuove | Pos | Equity | Replay chiusi | Replay PnL |
+|---|---:|:---:|---:|---:|---:|---:|---:|
+| Donchian Trend 4H | 240m | NO | 16 | 0 | €1000.00 | 2 | €-1.52 |
+| Trend Pullback 4H | 240m | NO | 16 | 0 | €1000.00 | 1 | €+1.80 |
+| Volatility Breakout 4H | 240m | NO | 16 | 0 | €1000.00 | 2 | €-7.31 |
+| Momentum Daily | 1440m | NO | 16 | 0 | €1000.00 | 17 | €-33.30 |
+| Trend Daily | 1440m | SI | 16 | 2 | €996.66 | 13 | €+23.95 |
+| Daily Pullback | 1440m | NO | 16 | 0 | €1000.00 | 8 | €+13.75 |
+| ATLAS Regime Portfolio AI | 240m | NO | 16 | 0 | €1000.00 | 5 | €-11.20 |
 
 PAPER ONLY — nessun ordine reale e nessuna API privata.
