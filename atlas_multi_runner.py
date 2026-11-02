@@ -26,6 +26,7 @@ SLIPPAGE = 0.0005
 RISK_STOP = 0.10
 MIN_EDGE_COST_MULTIPLE = 1.5
 MIN_REPLAY_TRADES = 10
+REPLAY_CORE_SYMBOLS = ("BTC", "ETH", "XRP", "SOL", "LINK")
 MIN_VOLUME_EUR_24H = 500000.0
 MAX_SPREAD_PCT = 0.25
 MAX_EXECUTION_IMPACT_PCT = 0.35
@@ -913,6 +914,7 @@ def replay_strategy(
     return {
         "mode": "COST_AWARE_WALK_FORWARD",
         "symbols": min(5, len(candles_by_symbol)),
+        "universe": list(candles_by_symbol)[:5],
         "evaluated_candles": evaluated_candles,
         "technical_setups": technical_setups,
         "actionable_setups": actionable_setups,
@@ -927,7 +929,7 @@ def replay_strategy(
         "events": sorted(events, key=lambda event: event["ts"], reverse=True)[:12],
         "eligible": len(trades) >= MIN_REPLAY_TRADES and net_pnl > 0,
         "minimum_trades_for_forward": MIN_REPLAY_TRADES,
-        "note": "Replay sugli asset oggi execution-safe; capitale €100 per asset, fee e slippage inclusi.",
+        "note": "Replay sul paniere stabile BTC/ETH/XRP/SOL/LINK; capitale €100 per asset, fee e slippage inclusi.",
     }
 
 
@@ -1031,10 +1033,18 @@ def main() -> None:
             if signal["technical_entry_ok"] and signal["liquidity_ok"] and not signal["cost_edge_ok"]:
                 signal["entry_block_reason"] = "EDGE_BELOW_COST"
             profile_market[symbol] = signal
+        interval_candles = candles_by_interval.get(strategy.interval, {})
+        replay_symbols = [
+            symbol for symbol in REPLAY_CORE_SYMBOLS
+            if symbol in interval_candles
+        ]
+        replay_symbols.extend(
+            symbol for symbol in symbols
+            if symbol in interval_candles and symbol not in replay_symbols
+        )
         replay_candles = {
-            symbol: candles_by_interval[strategy.interval][symbol]
-            for symbol in symbols
-            if symbol in candles_by_interval.get(strategy.interval, {})
+            symbol: interval_candles[symbol]
+            for symbol in replay_symbols[:5]
         }
         replay = replay_strategy(strategy, replay_candles, ai_weights)
         summary = run_strategy(
