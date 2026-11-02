@@ -1,6 +1,6 @@
-"""ATLAS thirty-day multi-strategy + adaptive agent forward PAPER test.
+"""ATLAS staged multi-strategy + adaptive agent forward PAPER test.
 
-Eleven isolated EUR accounts share the same public Kraken market reads.  No API
+Seven isolated EUR accounts share the same public Kraken market reads.  No API
 key, authenticated endpoint, or real-order code exists in this module.
 """
 
@@ -55,16 +55,12 @@ class Strategy:
 
 STRATEGIES = (
     Strategy("baseline_breakout", "Baseline Breakout", "breakout_strict", 240, "4h · Donchian 40 + SMA200 + ADX18"),
-    Strategy("fast_breakout", "Fast Breakout", "breakout_fast", 60, "Pensionata · duplicava il breakout", active=False, retired_reason="DUPLICATE_SIGNAL"),
-    Strategy("donchian_trend", "Donchian Trend", "donchian", 60, "Pensionata · duplicava il breakout", atr_mult=2.5, active=False, retired_reason="DUPLICATE_SIGNAL"),
     Strategy("ema_trend", "EMA Trend", "ema", 60, "1h · EMA20 sopra EMA50", max_hold=72),
     Strategy("macd_trend", "MACD Trend", "macd", 60, "1h · MACD positivo + SMA100", max_hold=72),
     Strategy("momentum_12", "Momentum 12", "momentum", 60, "1h · ROC 12h + SMA50", max_hold=48),
     Strategy("rsi_pullback", "RSI Pullback", "pullback", 60, "1h · trend rialzista + RSI 38–52", max_hold=48),
-    Strategy("bollinger_breakout", "Bollinger Breakout", "bollinger_breakout", 60, "Pensionata · risultato correlato ai breakout", atr_mult=2.2, max_hold=48, active=False, retired_reason="DUPLICATE_SIGNAL"),
     Strategy("mean_reversion", "Mean Reversion", "mean_reversion", 60, "1h · RSI basso + banda inferiore", atr_mult=1.5, max_hold=24),
     Strategy("ai_ensemble", "ATLAS AI Portfolio Trader", "ai_ensemble", 60, "IA · riceve la shortlist, valuta regime, consenso e risultati paper", atr_mult=1.8, max_hold=48),
-    Strategy("sprint_momentum", "Sprint Momentum", "sprint", 15, "Pensionata · turnover incompatibile con le fee", universe_size=10, atr_mult=1.2, active=False, retired_reason="FEE_DRAG"),
 )
 
 AI_PEER_IDS = tuple(
@@ -80,8 +76,6 @@ def now_iso() -> str:
 def state_path(strategy: Strategy) -> Path:
     if strategy.id == "baseline_breakout":
         return Path("state.json")
-    if strategy.id == "fast_breakout":
-        return Path("state_test.json")
     return Path("strategy_states") / f"{strategy.id}.json"
 
 
@@ -476,12 +470,6 @@ def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
     if family == "breakout_strict":
         entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"]
         score = (close / signal["high40"] - 1) * 100
-    elif family == "breakout_fast":
-        entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 15 and signal["atr_pct"] >= 0.7 and close > signal["high20"]
-        score = (close / signal["high20"] - 1) * 100
-    elif family == "donchian":
-        entry = close > signal["sma100"] and signal["adx"] >= 12 and close > signal["high20"]
-        score = (close / signal["high20"] - 1) * 100
     elif family == "ema":
         entry = close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 14
         score = (signal["ema20"] / signal["ema50"] - 1) * 100
@@ -494,17 +482,9 @@ def evaluate(strategy: Strategy, candles: list[dict]) -> dict:
     elif family == "pullback":
         entry = close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01
         score = 52 - signal["rsi"]
-    elif family == "bollinger_breakout":
-        entry = close > signal["upper20"] and signal["adx"] >= 12 and signal["rsi"] < 80
-        score = (close / signal["upper20"] - 1) * 100
     elif family == "mean_reversion":
         entry = close > signal["sma200"] and signal["slope200"] >= 0 and close < signal["lower20"] and signal["rsi"] < 38
         score = 42 - signal["rsi"]
-    elif family == "sprint":
-        # Ranking happens across the universe; two strongest are selected even
-        # in a weak market so the execution lifecycle is continuously tested.
-        entry = True
-        score = signal["roc3"]
 
     signal["entry_ok"] = bool(entry)
     signal["score"] = float(score)
@@ -539,13 +519,10 @@ def evaluate_ai(candles: list[dict], peer_weights: dict[str, float]) -> dict:
     close = signal["close"]
     votes = {
         "baseline_breakout": close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 18 and signal["atr_pct"] >= 1 and close > signal["high40"],
-        "fast_breakout": close > signal["sma200"] and signal["slope200"] >= 0 and signal["adx"] >= 15 and signal["atr_pct"] >= 0.7 and close > signal["high20"],
-        "donchian_trend": close > signal["sma100"] and signal["adx"] >= 12 and close > signal["high20"],
         "ema_trend": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and close > signal["ema20"] and signal["adx"] >= 14,
         "macd_trend": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["macd"] > signal["macd_signal"] and 50 <= signal["rsi"] <= 72,
         "momentum_12": close > signal["sma200"] and signal["slope200"] >= 0 and signal["ema20"] > signal["ema50"] and signal["roc12"] > 1.5 and signal["rsi"] < 75,
         "rsi_pullback": close > signal["sma100"] and 38 <= signal["rsi"] <= 52 and close <= signal["ema20"] * 1.01,
-        "bollinger_breakout": close > signal["upper20"] and signal["adx"] >= 12 and signal["rsi"] < 80,
         "mean_reversion": close > signal["sma200"] and signal["slope200"] >= 0 and close < signal["lower20"] and signal["rsi"] < 38,
     }
 
@@ -595,13 +572,9 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
         return "ATR_TRAILING_STOP"
     if close <= position["entry_price"] * 0.94:
         return "HARD_STOP_6PCT"
-    if strategy.family == "sprint":
-        entry_time = datetime.fromisoformat(position["entry_ts"].replace("Z", "+00:00"))
-        if (datetime.now(timezone.utc) - entry_time).total_seconds() >= 8 * 60:
-            return "NEXT_CYCLE_EXIT"
     if strategy.max_hold and position.get("holding_cycles", 0) >= strategy.max_hold:
         return "TIME_EXIT"
-    if strategy.family in {"breakout_strict", "breakout_fast", "donchian", "bollinger_breakout"} and close < signal["low10"]:
+    if strategy.family == "breakout_strict" and close < signal["low10"]:
         return "DONCHIAN_10_EXIT"
     if strategy.family == "ema" and signal["ema20"] < signal["ema50"]:
         return "EMA_CROSS_DOWN"
@@ -935,6 +908,12 @@ def main() -> None:
         "active_strategy_count": sum(1 for strategy in STRATEGIES if strategy.active),
         "active_capital": sum(INITIAL_CAPITAL for strategy in STRATEGIES if strategy.active),
         "test_plan_id": TEST_PLAN_ID,
+        "evaluation_policy": {
+            "mode": "staged_with_early_stop",
+            "checkpoints_hours": [24, 72, 168, 336, 720],
+            "labels": ["technical", "signal_quality", "continue_or_stop", "stability", "final"],
+            "wait_full_30_days_for_failed_models": False,
+        },
         "ai_pipeline": {
             "scout": scout_report,
             "trader": "ATLAS AI Portfolio Trader",
