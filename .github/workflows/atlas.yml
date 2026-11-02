@@ -140,7 +140,7 @@ jobs:
         if: steps.due.outputs.run == 'true'
         run: pip install -r requirements.txt
 
-      - name: Run 10 strategies plus the isolated PAPER AI agent with retry
+      - name: Run active PAPER models and AI agents with retry
         if: steps.due.outputs.run == 'true'
         shell: bash
         run: |
@@ -161,7 +161,7 @@ jobs:
         run: |
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
-          git add state.json state_test.json strategy_states
+          git add state.json strategy_states
           git add pilot_archive
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if git diff --cached --quiet; then
