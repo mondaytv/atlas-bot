@@ -1,14 +1,15 @@
 {
-  "version": "sp500-demo-v1",
+  "version": "sp500-demo-v2-cost-audit",
   "mode": "DEMO_ONLY",
   "started_at": "2026-11-02T01:17:38.477420+00:00",
   "initial_capital": 200.0,
   "cash": 200.0,
   "position": null,
   "trades": [],
-  "cycles": 106,
-  "last_candle_ts": 1793606400,
+  "cycles": 107,
+  "last_candle_ts": 1793347200,
   "max_equity": 200.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-02T18:01:49.215046+00:00"
+  "last_cycle": "2026-11-02T18:08:42.201296+00:00",
+  "test_plan_id": "sp500-cost-audit-trailing-fix-v2-2026-11"
 }
