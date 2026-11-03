@@ -49,7 +49,7 @@
   "trades": [],
   "cycles": 1,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.17107207839540023,
+  "max_drawdown_pct": 0.18765011268106946,
   "last_cycle": "2026-11-03T07:25:34.430249+00:00",
   "last_signals": {
     "BTC": 1793577600,
@@ -101,5 +101,6 @@
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
-  "retired_reason": null
+  "retired_reason": null,
+  "last_stop_check": "2026-11-03T07:56:10.130403+00:00"
 }
