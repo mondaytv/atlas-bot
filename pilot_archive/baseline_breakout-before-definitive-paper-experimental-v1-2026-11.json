@@ -1,0 +1,99 @@
+{
+  "version": "multi-paper-v4-cost-aware-replay",
+  "test_plan_id": "candle-close-robust-gates-v3-2026-11",
+  "strategy_id": "baseline_breakout",
+  "strategy_name": "Donchian Trend 4H",
+  "started_at": "2026-11-02T18:08:09.484437+00:00",
+  "initial_capital": 1000.0,
+  "cash": 1000.0,
+  "positions": {},
+  "trades": [],
+  "cycles": 6,
+  "max_equity": 1000.0,
+  "max_drawdown_pct": 0.0,
+  "last_cycle": "2026-11-03T07:17:34.290056+00:00",
+  "last_signals": {
+    "BTC": 1793664000,
+    "ETH": 1793664000,
+    "SOL": 1793664000,
+    "XRP": 1793664000,
+    "LINK": 1793664000,
+    "HYPE": 1793664000,
+    "TRX": 1793664000,
+    "NEAR": 1793664000,
+    "SUI": 1793664000,
+    "DOT": 1793664000,
+    "LTC": 1793664000,
+    "PEPE": 1793664000,
+    "UNI": 1793664000,
+    "ENA": 1793664000,
+    "ADA": 1793664000
+  },
+  "forward_enabled_last_cycle": false,
+  "replay_learning": {
+    "version": "delayed-replay-error-learning-v2",
+    "updated_at": "2026-11-03T07:17:34.289981+00:00",
+    "closed_trades": 2,
+    "wins": 1,
+    "losses": 1,
+    "win_rate": 50.0,
+    "net_pnl": -1.5245650888212907,
+    "average_trade_return_pct": -0.7622825444106454,
+    "profit_factor": 0.6565061075442307,
+    "max_consecutive_losses": 1,
+    "stop_loss_rate": 0.5,
+    "error_reasons": {
+      "ATR_TRAILING_STOP": 1
+    },
+    "used_after_next_cycle": true
+  },
+  "unique_market_candles": 70,
+  "stopped": false,
+  "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-candle-close-robust-gates-v3-2026-11.json",
+  "active": true,
+  "retired_reason": null,
+  "scheduler": {
+    "last_signal_bucket_4h": 1793664000,
+    "last_signal_cycle_at": "2026-11-03T07:17:44.449956+00:00",
+    "last_check_at": "2026-11-03T07:17:44.449956+00:00",
+    "last_mode": "SIGNAL",
+    "stop_checks": 28,
+    "last_check_bucket_30m": 996494
+  },
+  "last_stop_check": "2026-11-03T07:11:43.721511+00:00",
+  "demotion": {
+    "locked": false,
+    "recovery_passes": 0,
+    "loss_streak": 0,
+    "profit_factor": 0.0,
+    "minimum_trades": 5,
+    "recovery_required": 6
+  },
+  "global_risk": {
+    "version": "global-24h-circuit-and-auto-demotion-v1",
+    "locked": false,
+    "locked_at": null,
+    "lock_reason": null,
+    "history": [
+      {
+        "ts": "2026-11-03T07:08:07.230271+00:00",
+        "equity": 7000.0
+      },
+      {
+        "ts": "2026-11-03T07:11:43.721477+00:00",
+        "equity": 7000.0
+      },
+      {
+        "ts": "2026-11-03T07:17:25.028129+00:00",
+        "equity": 7000.0
+      }
+    ],
+    "last_unlock_nonce": 0,
+    "manual_stop_last": false,
+    "equity": 7000.0,
+    "peak_equity_24h": 7000.0,
+    "drawdown_24h_pct": 0.0,
+    "threshold_pct": 7.0,
+    "updated_at": "2026-11-03T07:17:25.028129+00:00"
+  }
+}
