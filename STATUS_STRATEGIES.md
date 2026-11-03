@@ -1,6 +1,6 @@
 # ATLAS — laboratorio PAPER netto dei costi
 
-Aggiornato: 2026-11-03T02:11:16.919515+00:00
+Aggiornato: 2026-11-03T02:41:16.101084+00:00
 
 Ogni modello viene ricalcolato nel replay; solo quelli con PnL netto positivo possono usare il conto forward isolato da **€1.000**, size **€100**, massimo 2 posizioni.
 

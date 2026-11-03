@@ -56,9 +56,9 @@
   "scheduler": {
     "last_signal_bucket_4h": 1793649600,
     "last_signal_cycle_at": "2026-11-03T00:11:15.082860+00:00",
-    "last_check_at": "2026-11-03T02:11:16.911142+00:00",
+    "last_check_at": "2026-11-03T02:41:16.098432+00:00",
     "last_mode": "STOP_ONLY",
-    "stop_checks": 18
+    "stop_checks": 19
   },
-  "last_stop_check": "2026-11-03T02:11:16.911142+00:00"
+  "last_stop_check": "2026-11-03T02:41:16.098432+00:00"
 }
