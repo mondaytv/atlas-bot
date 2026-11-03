@@ -48,7 +48,7 @@
   },
   "trades": [],
   "cycles": 3,
-  "max_equity": 1002.2011892161971,
+  "max_equity": 1003.1442749711343,
   "max_drawdown_pct": 0.21606960002792447,
   "last_cycle": "2026-11-03T12:26:40.629984+00:00",
   "last_signals": {
@@ -108,5 +108,5 @@
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-03T15:26:27.707211+00:00"
+  "last_stop_check": "2026-11-03T15:56:30.074516+00:00"
 }
