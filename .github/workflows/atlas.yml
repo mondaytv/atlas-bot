@@ -67,6 +67,12 @@ jobs:
           test_until = datetime.fromisoformat(os.environ["TEST_UNTIL"])
           end_test = now >= test_until
           force_signal = os.environ.get("FORCE_SIGNAL", "false").lower() == "true"
+          expected = int(os.environ["STOP_CHECK_MINUTES"])
+          check_bucket = int(now.timestamp() // (expected * 60))
+          duplicate_check = (
+              not force_signal
+              and scheduler.get("last_check_bucket_30m") == check_bucket
+          )
           completed_4h_start = int(now.timestamp() // 14400 * 14400 - 14400)
           signal_due = force_signal or scheduler.get("last_signal_bucket_4h") != completed_4h_start
           cycle_mode = "SIGNAL" if signal_due else "STOP_ONLY"
@@ -76,12 +82,11 @@ jobs:
           signal_budget_stop = signal_due and signal_cycles >= int(os.environ["MAX_SIGNAL_CYCLES"])
           stop_budget_stop = not signal_due and stop_checks >= int(os.environ["MAX_STOP_CHECKS"])
           budget_stop = signal_budget_stop or stop_budget_stop
-          due = not end_test and not budget_stop
+          due = not end_test and not budget_stop and not duplicate_check
 
           last_raw = scheduler.get("last_check_at") or state.get("last_cycle")
           last = datetime.fromisoformat(last_raw.replace("Z", "+00:00")) if last_raw else None
           gap_minutes = (now - last).total_seconds() / 60 if last else None
-          expected = int(os.environ["STOP_CHECK_MINUTES"])
           stale = gap_minutes is None or gap_minutes > 75
           missed = max(0, math.floor(gap_minutes / expected) - 1) if gap_minutes is not None else 0
 
@@ -93,6 +98,7 @@ jobs:
               output.write(f"missed_checks={missed}\n")
               output.write(f"end_test={'true' if end_test else 'false'}\n")
               output.write(f"budget_stop={'true' if budget_stop else 'false'}\n")
+              output.write(f"duplicate_check={'true' if duplicate_check else 'false'}\n")
 
           gap_label = "never" if gap_minutes is None else f"{gap_minutes:.1f} minutes"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
@@ -104,6 +110,7 @@ jobs:
               summary.write(f"- Estimated missed stop checks: {missed}\n")
               summary.write(f"- Signal cycles: {signal_cycles}/{os.environ['MAX_SIGNAL_CYCLES']}\n")
               summary.write(f"- Stop checks: {stop_checks}/{os.environ['MAX_STOP_CHECKS']}\n")
+              summary.write(f"- Duplicate 30-minute bucket: **{'yes' if duplicate_check else 'no'}**\n")
               summary.write(f"- Run due: **{'yes' if due else 'no'}**\n")
 
       - name: Set up Python

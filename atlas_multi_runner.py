@@ -64,6 +64,7 @@ STATUS_FILE = Path("STATUS_STRATEGIES.md")
 FAILURES_FILE = Path("failures.jsonl")
 NOTIFICATION_FILE = Path("dashboard/notifications.json")
 CONTROL_FILE = Path("atlas_control.json")
+CHECK_BUCKET_SECONDS = int(os.environ.get("STOP_CHECK_MINUTES", "30")) * 60
 
 
 @dataclass(frozen=True)
@@ -1576,6 +1577,7 @@ def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
         if strategy.id == "baseline_breakout":
             scheduler = state.setdefault("scheduler", {})
             scheduler["last_check_at"] = state["last_stop_check"]
+            scheduler["last_check_bucket_30m"] = int(datetime.now(timezone.utc).timestamp() // CHECK_BUCKET_SECONDS)
             scheduler["last_mode"] = "STOP_ONLY"
             scheduler["stop_checks"] = int(scheduler.get("stop_checks", 0)) + 1
         save_state(strategy, state)
@@ -1822,6 +1824,7 @@ def main() -> None:
     scheduler["last_signal_bucket_4h"] = latest_4h
     scheduler["last_signal_cycle_at"] = now_iso()
     scheduler["last_check_at"] = scheduler["last_signal_cycle_at"]
+    scheduler["last_check_bucket_30m"] = int(datetime.now(timezone.utc).timestamp() // CHECK_BUCKET_SECONDS)
     scheduler["last_mode"] = "SIGNAL"
     save_state(STRATEGIES[0], baseline_state)
     render_status(summaries)
