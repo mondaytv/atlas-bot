@@ -25,6 +25,13 @@ MAX_POSITIONS = 2
 FEE = 0.0080  # Conservative Kraken Spot tier-1 taker fee per side.
 SLIPPAGE = 0.0005
 RISK_STOP = 0.10
+RISK_POLICY_VERSION = "global-24h-circuit-and-auto-demotion-v1"
+GLOBAL_DRAWDOWN_24H_PCT = float(os.environ.get("ATLAS_GLOBAL_DRAWDOWN_24H_PCT", "7"))
+AUTO_DEMOTION_MIN_TRADES = int(os.environ.get("ATLAS_DEMOTION_MIN_TRADES", "5"))
+AUTO_DEMOTION_MAX_LOSS_STREAK = int(os.environ.get("ATLAS_DEMOTION_MAX_LOSS_STREAK", "3"))
+AUTO_DEMOTION_MIN_PROFIT_FACTOR = float(os.environ.get("ATLAS_DEMOTION_MIN_PROFIT_FACTOR", "0.75"))
+AUTO_DEMOTION_MAX_DRAWDOWN_PCT = float(os.environ.get("ATLAS_DEMOTION_MAX_DRAWDOWN_PCT", "5"))
+AUTO_DEMOTION_RECOVERY_CYCLES = int(os.environ.get("ATLAS_DEMOTION_RECOVERY_CYCLES", "6"))
 MIN_EDGE_COST_MULTIPLE = 1.5
 MIN_REPLAY_TRADES = 10
 MIN_REPLAY_PROFIT_FACTOR = float(os.environ.get("ATLAS_MIN_PROFIT_FACTOR", "1.15"))
@@ -54,6 +61,9 @@ PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
 STATUS_FILE = Path("STATUS_STRATEGIES.md")
+FAILURES_FILE = Path("failures.jsonl")
+NOTIFICATION_FILE = Path("dashboard/notifications.json")
+CONTROL_FILE = Path("atlas_control.json")
 
 
 @dataclass(frozen=True)
@@ -121,6 +131,7 @@ def blank_state(strategy: Strategy) -> dict:
         "last_signals": {},
         "forward_enabled_last_cycle": False,
         "replay_learning": {},
+        "demotion": {"locked": False, "recovery_passes": 0},
         "unique_market_candles": 0,
         "stopped": False,
     }
@@ -176,6 +187,7 @@ def load_state(strategy: Strategy) -> dict:
     state.setdefault("last_signals", {})
     state.setdefault("forward_enabled_last_cycle", False)
     state.setdefault("replay_learning", {})
+    state.setdefault("demotion", {"locked": False, "recovery_passes": 0})
     state.setdefault("unique_market_candles", 0)
     state.setdefault("max_equity", INITIAL_CAPITAL)
     state.setdefault("max_drawdown_pct", 0.0)
@@ -195,6 +207,221 @@ def log_event(strategy: Strategy, kind: str, message: str, data: dict | None = N
         row["data"] = data
     with EVENTS_FILE.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def load_control() -> dict:
+    control = {"paper_entries_enabled": True, "risk_unlock_nonce": 0}
+    if CONTROL_FILE.exists():
+        loaded = json.loads(CONTROL_FILE.read_text(encoding="utf-8"))
+        control["paper_entries_enabled"] = bool(loaded.get("paper_entries_enabled", True))
+        control["risk_unlock_nonce"] = max(0, int(loaded.get("risk_unlock_nonce", 0)))
+    return control
+
+
+def reset_notifications() -> None:
+    NOTIFICATION_FILE.parent.mkdir(parents=True, exist_ok=True)
+    NOTIFICATION_FILE.write_text("[]\n", encoding="utf-8")
+
+
+def queue_notification(kind: str, title: str, message: str, priority: str = "default") -> None:
+    NOTIFICATION_FILE.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    if NOTIFICATION_FILE.exists():
+        try:
+            rows = json.loads(NOTIFICATION_FILE.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            rows = []
+    rows.append({
+        "ts": now_iso(),
+        "kind": kind,
+        "title": title,
+        "message": message,
+        "priority": priority,
+    })
+    NOTIFICATION_FILE.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def indicator_snapshot(signal: dict) -> dict:
+    keys = (
+        "close", "rsi", "atr", "atr_pct", "adx", "slope200", "sma20", "sma50",
+        "sma100", "sma200", "ema20", "ema50", "roc3", "roc12", "score",
+        "ai_regime", "ai_confidence", "spread_pct", "buy_impact_pct", "sell_impact_pct",
+        "estimated_roundtrip_cost_pct", "required_edge_pct",
+    )
+    return {key: signal[key] for key in keys if signal.get(key) is not None}
+
+
+def record_failure(strategy: Strategy, symbol: str, position: dict, signal: dict, trade: dict) -> None:
+    row = {
+        "ts": trade["exit_ts"],
+        "test_plan_id": TEST_PLAN_ID,
+        "strategy_id": strategy.id,
+        "strategy_name": strategy.name,
+        "symbol": symbol,
+        "pnl": trade["pnl"],
+        "reason": trade["reason"],
+        "entry_context": position.get("entry_context", {}),
+        "exit_context": indicator_snapshot(signal),
+    }
+    with FAILURES_FILE.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def portfolio_equity(states: dict[str, dict], books: dict[str, dict]) -> float:
+    equity = sum(float(state.get("cash", 0.0)) for state in states.values())
+    for state in states.values():
+        for symbol, position in state.get("positions", {}).items():
+            book = books.get(symbol, {})
+            price = float(book.get("sell_price", position["entry_price"] * (1 - SLIPPAGE)))
+            equity += float(position["qty"]) * price * (1 - FEE)
+    return equity
+
+
+def update_global_risk(states: dict[str, dict], books: dict[str, dict], control: dict) -> dict:
+    baseline = states["baseline_breakout"]
+    risk = baseline.setdefault("global_risk", {})
+    risk.setdefault("version", RISK_POLICY_VERSION)
+    risk.setdefault("locked", False)
+    risk.setdefault("locked_at", None)
+    risk.setdefault("lock_reason", None)
+    risk.setdefault("history", [])
+    risk.setdefault("last_unlock_nonce", 0)
+    risk.setdefault("manual_stop_last", False)
+
+    current_nonce = int(control.get("risk_unlock_nonce", 0))
+    if current_nonce > int(risk.get("last_unlock_nonce", 0)):
+        risk.update({
+            "locked": False,
+            "locked_at": None,
+            "lock_reason": None,
+            "history": [],
+            "last_unlock_nonce": current_nonce,
+        })
+        queue_notification(
+            "GLOBAL_UNLOCK",
+            "ATLAS PAPER risk unlocked",
+            "Circuit breaker manually reset after review. PAPER entries may resume if all other gates pass.",
+        )
+
+    equity = portfolio_equity(states, books)
+    now = datetime.now(timezone.utc)
+    cutoff = now.timestamp() - 24 * 60 * 60
+    history = [
+        row for row in risk.get("history", [])
+        if datetime.fromisoformat(row["ts"].replace("Z", "+00:00")).timestamp() >= cutoff
+    ]
+    history.append({"ts": now.isoformat(), "equity": equity})
+    risk["history"] = history[-200:]
+    peak = max(float(row["equity"]) for row in risk["history"])
+    drawdown = (peak - equity) / peak * 100 if peak else 0.0
+
+    if drawdown >= GLOBAL_DRAWDOWN_24H_PCT and not risk["locked"]:
+        risk.update({
+            "locked": True,
+            "locked_at": now.isoformat(),
+            "lock_reason": f"24H_DRAWDOWN_{drawdown:.2f}PCT",
+        })
+        queue_notification(
+            "CIRCUIT_BREAKER",
+            "ATLAS PAPER emergency stop",
+            f"Global 24h drawdown {drawdown:.2f}% exceeded {GLOBAL_DRAWDOWN_24H_PCT:.2f}%. New entries locked; manual review required.",
+            "high",
+        )
+
+    manual_stop = not bool(control.get("paper_entries_enabled", True))
+    if manual_stop and not risk.get("manual_stop_last", False):
+        queue_notification(
+            "MANUAL_STOP",
+            "ATLAS PAPER manual stop",
+            "New PAPER entries disabled by atlas_control.json. Existing positions remain protected by stop checks.",
+            "high",
+        )
+    risk["manual_stop_last"] = manual_stop
+    risk["version"] = RISK_POLICY_VERSION
+    risk["equity"] = equity
+    risk["peak_equity_24h"] = peak
+    risk["drawdown_24h_pct"] = drawdown
+    risk["threshold_pct"] = GLOBAL_DRAWDOWN_24H_PCT
+    risk["updated_at"] = now.isoformat()
+    entries_allowed = not risk["locked"] and not manual_stop
+    return {
+        "version": RISK_POLICY_VERSION,
+        "status": "LOCKED" if risk["locked"] else ("MANUAL_STOP" if manual_stop else "ARMED"),
+        "locked": bool(risk["locked"]),
+        "manual_stop": manual_stop,
+        "lock_reason": risk.get("lock_reason"),
+        "locked_at": risk.get("locked_at"),
+        "equity": equity,
+        "peak_equity_24h": peak,
+        "drawdown_24h_pct": drawdown,
+        "threshold_pct": GLOBAL_DRAWDOWN_24H_PCT,
+        "history_points": len(risk["history"]),
+        "entries_allowed": entries_allowed,
+    }
+
+
+def update_auto_demotion(strategy: Strategy, state: dict, replay_eligible: bool) -> dict:
+    demotion = state.setdefault("demotion", {"locked": False, "recovery_passes": 0})
+    trades = state.get("trades", [])
+    gross_profit = sum(max(0.0, float(trade["pnl"])) for trade in trades)
+    gross_loss = abs(sum(min(0.0, float(trade["pnl"])) for trade in trades))
+    profit_factor = gross_profit / gross_loss if gross_loss else (999.0 if gross_profit else 0.0)
+    loss_streak = 0
+    for trade in reversed(trades):
+        if float(trade["pnl"]) >= 0:
+            break
+        loss_streak += 1
+
+    reasons = []
+    if len(trades) >= AUTO_DEMOTION_MIN_TRADES:
+        if loss_streak >= AUTO_DEMOTION_MAX_LOSS_STREAK:
+            reasons.append(f"LOSS_STREAK_{loss_streak}")
+        if profit_factor < AUTO_DEMOTION_MIN_PROFIT_FACTOR:
+            reasons.append(f"PROFIT_FACTOR_{profit_factor:.2f}")
+        if float(state.get("max_drawdown_pct", 0.0)) >= AUTO_DEMOTION_MAX_DRAWDOWN_PCT:
+            reasons.append(f"MAX_DRAWDOWN_{float(state.get('max_drawdown_pct', 0.0)):.2f}PCT")
+
+    just_demoted = False
+    fresh_forward_evidence = len(trades) > int(demotion.get("last_evaluated_trade_count", 0))
+    if reasons and fresh_forward_evidence and not demotion.get("locked", False):
+        demotion.update({
+            "locked": True,
+            "demoted_at": now_iso(),
+            "reason": ",".join(reasons),
+            "recovery_passes": 0,
+            "last_evaluated_trade_count": len(trades),
+        })
+        just_demoted = True
+        queue_notification(
+            "AUTO_DEMOTION",
+            f"ATLAS PAPER demoted {strategy.name}",
+            f"Forward entries disabled: {demotion['reason']}. Replay validation continues.",
+            "high",
+        )
+
+    if demotion.get("locked", False) and not just_demoted:
+        if replay_eligible and not state.get("positions"):
+            demotion["recovery_passes"] = int(demotion.get("recovery_passes", 0)) + 1
+        else:
+            demotion["recovery_passes"] = 0
+        if int(demotion["recovery_passes"]) >= AUTO_DEMOTION_RECOVERY_CYCLES:
+            demotion.update({
+                "locked": False,
+                "recovered_at": now_iso(),
+                "reason": None,
+                "recovery_passes": 0,
+            })
+            queue_notification(
+                "AUTO_RECOVERY",
+                f"ATLAS PAPER recovered {strategy.name}",
+                f"Model passed {AUTO_DEMOTION_RECOVERY_CYCLES} consecutive replay checks and may return to forward PAPER.",
+            )
+
+    demotion["loss_streak"] = loss_streak
+    demotion["profit_factor"] = profit_factor
+    demotion["minimum_trades"] = AUTO_DEMOTION_MIN_TRADES
+    demotion["recovery_required"] = AUTO_DEMOTION_RECOVERY_CYCLES
+    return dict(demotion)
 
 
 def _walk_buy(asks: list[dict], quote_amount: float) -> float:
@@ -788,6 +1015,7 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
         "trailing_distance": trailing_distance,
         "trailing_stop": entry - trailing_distance,
         "holding_cycles": 0,
+        "entry_context": indicator_snapshot(signal),
     }
     if strategy.family == "ai_ensemble":
         state["positions"][symbol]["agent_entry"] = {
@@ -796,6 +1024,11 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
             "votes": signal.get("ai_votes", []),
         }
     log_event(strategy, "BUY", f"{symbol} PAPER BUY", {"entry": entry, "notional": notional, "fee": fee})
+    queue_notification(
+        "BUY",
+        f"ATLAS PAPER opened {symbol}",
+        f"{strategy.name}: PAPER buy at €{entry:.4f}, notional €{notional:.2f}.",
+    )
 
 
 def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str) -> None:
@@ -820,8 +1053,16 @@ def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str
     if position.get("agent_entry"):
         trade["agent_entry"] = position["agent_entry"]
     state["trades"].append(trade)
+    if pnl < 0:
+        record_failure(strategy, symbol, position, signal, trade)
     del state["positions"][symbol]
     log_event(strategy, "SELL", f"{symbol} PAPER SELL: {reason}", trade)
+    queue_notification(
+        "SELL",
+        f"ATLAS PAPER closed {symbol}",
+        f"{strategy.name}: {reason}, P&L €{pnl:+.2f} after simulated costs.",
+        "high" if pnl < 0 else "default",
+    )
 
 
 def mark_equity(state: dict, market: dict) -> tuple[float, float]:
@@ -848,10 +1089,19 @@ def run_strategy(
     market: dict,
     allow_entries: bool = True,
     validated_assets: set[str] | None = None,
+    replay_eligible: bool | None = None,
 ) -> dict:
+    demotion = update_auto_demotion(strategy, state, bool(replay_eligible))
+    effective_allow_entries = bool(allow_entries and not demotion.get("locked", False))
     previous_signals = state.get("last_signals", {})
     was_forward_enabled = bool(state.get("forward_enabled_last_cycle", False))
-    newly_enabled = bool(strategy.active and allow_entries and not was_forward_enabled)
+    newly_enabled = bool(strategy.active and effective_allow_entries and not was_forward_enabled)
+    if newly_enabled:
+        queue_notification(
+            "PROMOTION",
+            f"ATLAS PAPER promoted {strategy.name}",
+            "Replay validation passed; forward PAPER entries are now enabled.",
+        )
     new_candles = sum(
         1 for symbol, signal in market.items()
         if previous_signals.get(symbol) != signal["candle_ts"]
@@ -881,7 +1131,7 @@ def run_strategy(
     if equity <= INITIAL_CAPITAL * (1 - RISK_STOP):
         state["stopped"] = True
 
-    if strategy.active and allow_entries and not state["stopped"]:
+    if strategy.active and effective_allow_entries and not state["stopped"]:
         candidates = [
             (symbol, signal) for symbol, signal in market.items()
             if signal["entry_ok"] and (
@@ -896,7 +1146,7 @@ def run_strategy(
             buy(strategy, state, symbol, signal)
 
     state["last_signals"] = {symbol: signal["candle_ts"] for symbol, signal in market.items()}
-    state["forward_enabled_last_cycle"] = bool(strategy.active and allow_entries)
+    state["forward_enabled_last_cycle"] = bool(strategy.active and effective_allow_entries)
     state["unique_market_candles"] = int(state.get("unique_market_candles", 0)) + new_candles
     state["cycles"] = int(state.get("cycles", 0)) + 1
     state["last_cycle"] = now_iso()
@@ -907,7 +1157,9 @@ def run_strategy(
     realized = sum(trade["pnl"] for trade in state["trades"])
     if not strategy.active:
         strategy_status = "RETIRING" if state["positions"] else "RETIRED"
-    elif not allow_entries:
+    elif demotion.get("locked", False):
+        strategy_status = "AUTO_DEMOTED"
+    elif not effective_allow_entries:
         strategy_status = "REPLAY_ONLY"
     else:
         strategy_status = "STOP_RISK" if state["stopped"] else "ACTIVE"
@@ -918,7 +1170,7 @@ def run_strategy(
         "interval_minutes": strategy.interval,
         "status": strategy_status,
         "active": strategy.active,
-        "forward_enabled": bool(strategy.active and allow_entries and not state["stopped"]),
+        "forward_enabled": bool(strategy.active and effective_allow_entries and not state["stopped"]),
         "forward_validated_assets": sorted(validated_assets or []),
         "newly_forward_enabled": newly_enabled,
         "retired_reason": strategy.retired_reason or None,
@@ -943,6 +1195,7 @@ def run_strategy(
             for symbol, pos in state["positions"].items()
         ],
         "trades": state["trades"][-10:][::-1],
+        "demotion": demotion,
     }
     if strategy.family == "ai_ensemble":
         ranked = sorted(
@@ -1269,7 +1522,7 @@ def build_chart_series(
     return charts
 
 
-def run_stop_only_cycle(states: dict[str, dict]) -> None:
+def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
     """Manage existing PAPER stops from public books without rescanning signals."""
     books: dict[str, dict] = {}
     for state in states.values():
@@ -1280,6 +1533,8 @@ def run_stop_only_cycle(states: dict[str, dict]) -> None:
                 books[symbol] = get_book_metrics(symbol)
             except Exception as exc:
                 books[symbol] = {"book_ok": False, "book_error": str(exc)}
+
+    global_risk = update_global_risk(states, books, control)
 
     state_summaries: dict[str, dict] = {}
     for strategy in STRATEGIES:
@@ -1335,6 +1590,7 @@ def run_stop_only_cycle(states: dict[str, dict]) -> None:
                 for symbol, pos in state.get("positions", {}).items()
             ],
             "trades": state.get("trades", [])[-10:][::-1],
+            "demotion": state.get("demotion", {}),
         }
 
     if SUMMARY_FILE.exists():
@@ -1342,6 +1598,7 @@ def run_stop_only_cycle(states: dict[str, dict]) -> None:
         payload["generated_at"] = now_iso()
         payload["cycle_mode"] = "STOP_ONLY"
         payload["stale_after_minutes"] = 75
+        payload["global_risk"] = global_risk
         for summary in payload.get("strategies", []):
             summary.update(state_summaries.get(summary.get("id"), {}))
         SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -1350,10 +1607,12 @@ def run_stop_only_cycle(states: dict[str, dict]) -> None:
 
 
 def main() -> None:
+    reset_notifications()
+    control = load_control()
     states = {strategy.id: load_state(strategy) for strategy in STRATEGIES}
     cycle_mode = os.environ.get("ATLAS_CYCLE_MODE", "SIGNAL").upper()
     if cycle_mode == "STOP_ONLY":
-        run_stop_only_cycle(states)
+        run_stop_only_cycle(states, control)
         return
     if cycle_mode != "SIGNAL":
         raise ValueError(f"Unsupported ATLAS_CYCLE_MODE: {cycle_mode}")
@@ -1364,6 +1623,7 @@ def main() -> None:
         aggregate_positions.update(state.get("positions", {}))
     market_api.MIN_QUOTE_VOLUME_EUR = MIN_VOLUME_EUR_24H
     universe, books, scout_report, scout_rows = run_market_scout(aggregate_positions)
+    global_risk = update_global_risk(states, books, control)
     ranked_symbols = list(universe)
 
     candles_by_interval: dict[int, dict[str, list[dict]]] = {}
@@ -1445,8 +1705,9 @@ def main() -> None:
             strategy,
             states[strategy.id],
             profile_market,
-            allow_entries=replay["eligible"],
+            allow_entries=bool(replay["eligible"] and global_risk["entries_allowed"]),
             validated_assets=set(replay["validated_assets"]),
+            replay_eligible=replay["eligible"],
         )
         summary["walk_forward"] = replay
         if strategy.family == "ai_ensemble":
@@ -1505,6 +1766,7 @@ def main() -> None:
         "test_plan_id": TEST_PLAN_ID,
         "cycle_mode": "SIGNAL",
         "stale_after_minutes": 75,
+        "global_risk": global_risk,
         "evaluation_policy": {
             "mode": "cost_aware_forward_plus_walk_forward",
             "checkpoints_hours": [24, 72, 168, 336, 720],
@@ -1518,6 +1780,15 @@ def main() -> None:
             "maximum_single_asset_contribution_share": MAX_SINGLE_ASSET_CONTRIBUTION_SHARE,
             "minimum_buy_hold_excess_eur": MIN_BUY_HOLD_EXCESS_EUR,
             "forward_assets_must_be_replay_validated": True,
+            "risk_policy_version": RISK_POLICY_VERSION,
+            "global_drawdown_24h_threshold_pct": GLOBAL_DRAWDOWN_24H_PCT,
+            "auto_demotion": {
+                "minimum_forward_trades": AUTO_DEMOTION_MIN_TRADES,
+                "maximum_loss_streak": AUTO_DEMOTION_MAX_LOSS_STREAK,
+                "minimum_profit_factor": AUTO_DEMOTION_MIN_PROFIT_FACTOR,
+                "maximum_drawdown_pct": AUTO_DEMOTION_MAX_DRAWDOWN_PCT,
+                "recovery_replay_passes": AUTO_DEMOTION_RECOVERY_CYCLES,
+            },
         },
         "ai_pipeline": {
             "scout": scout_report,

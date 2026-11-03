@@ -8,6 +8,7 @@ on:
       - ".github/workflows/atlas.yml"
       - "atlas_multi_runner.py"
       - "atlas_sp500_runner.py"
+      - "atlas_control.json"
   schedule:
     # Free fallback if the public relay is interrupted.
     - cron: "17 12 * * *"
@@ -155,12 +156,49 @@ jobs:
           if [ -d sp500_demo ]; then git add sp500_demo; fi
           if [ -f dashboard/sp500.json ]; then git add dashboard/sp500.json; fi
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
+          if [ -f failures.jsonl ]; then git add failures.jsonl; fi
           if git diff --cached --quiet; then
             echo "No state changes"
           else
             git commit -m "ATLAS ${{ steps.due.outputs.cycle_mode }} paper cycle"
             git push origin HEAD:main
           fi
+
+      - name: Send PAPER trade and risk notifications
+        if: steps.due.outputs.run == 'true' && !failure()
+        shell: python
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          import requests
+
+          url = os.environ.get("NTFY_URL", "").strip()
+          if not url:
+              print("::warning::NTFY_URL is not configured; PAPER event notifications skipped")
+              raise SystemExit(0)
+
+          path = Path("dashboard/notifications.json")
+          events = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+          for event in events:
+              try:
+                  response = requests.post(
+                      url,
+                      data=str(event.get("message", "ATLAS PAPER event")).encode("utf-8"),
+                      headers={
+                          "Title": str(event.get("title", "ATLAS PAPER")),
+                          "Priority": str(event.get("priority", "default")),
+                          "Tags": "chart_with_upwards_trend",
+                      },
+                      timeout=15,
+                  )
+                  response.raise_for_status()
+              except requests.RequestException:
+                  print(f"::warning::ntfy delivery failed for {event.get('kind', 'UNKNOWN')}")
+          print(f"Processed {len(events)} PAPER event notification(s)")
 
       - name: Publish cockpit JSON on the data branch
         if: ${{ always() && env.DASHBOARD_TOKEN != '' && steps.due.outputs.run == 'true' && !failure() }}
