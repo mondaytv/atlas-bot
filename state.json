@@ -174,23 +174,27 @@
       {
         "ts": "2026-11-03T19:26:59.032276+00:00",
         "equity": 6998.294882497364
+      },
+      {
+        "ts": "2026-11-03T19:56:52.111160+00:00",
+        "equity": 6996.605185513488
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6998.294882497364,
+    "equity": 6996.605185513488,
     "peak_equity_24h": 7005.3575192953085,
-    "drawdown_24h_pct": 0.1008176496130534,
+    "drawdown_24h_pct": 0.12493771742146036,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-03T19:26:59.032276+00:00"
+    "updated_at": "2026-11-03T19:56:52.111160+00:00"
   },
   "scheduler": {
     "last_signal_bucket_4h": 1793707200,
     "last_signal_cycle_at": "2026-11-03T16:26:59.664922+00:00",
-    "last_check_at": "2026-11-03T19:26:59.032338+00:00",
-    "last_check_bucket_30m": 996518,
+    "last_check_at": "2026-11-03T19:56:52.111222+00:00",
+    "last_check_bucket_30m": 996519,
     "last_mode": "STOP_ONLY",
-    "stop_checks": 21
+    "stop_checks": 22
   },
-  "last_stop_check": "2026-11-03T19:26:59.032338+00:00"
+  "last_stop_check": "2026-11-03T19:56:52.111222+00:00"
 }
