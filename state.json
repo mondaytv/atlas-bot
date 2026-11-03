@@ -8,10 +8,10 @@
   "cash": 1000.0,
   "positions": {},
   "trades": [],
-  "cycles": 5,
+  "cycles": 6,
   "max_equity": 1000.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-11-03T07:08:14.330717+00:00",
+  "last_cycle": "2026-11-03T07:17:34.290056+00:00",
   "last_signals": {
     "BTC": 1793664000,
     "ETH": 1793664000,
@@ -19,13 +19,12 @@
     "XRP": 1793664000,
     "LINK": 1793664000,
     "HYPE": 1793664000,
-    "ZEC": 1793664000,
     "TRX": 1793664000,
     "NEAR": 1793664000,
     "SUI": 1793664000,
-    "PEPE": 1793664000,
-    "LTC": 1793664000,
     "DOT": 1793664000,
+    "LTC": 1793664000,
+    "PEPE": 1793664000,
     "UNI": 1793664000,
     "ENA": 1793664000,
     "ADA": 1793664000
@@ -33,7 +32,7 @@
   "forward_enabled_last_cycle": false,
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-03T07:08:14.330631+00:00",
+    "updated_at": "2026-11-03T07:17:34.289981+00:00",
     "closed_trades": 2,
     "wins": 1,
     "losses": 1,
@@ -55,10 +54,11 @@
   "retired_reason": null,
   "scheduler": {
     "last_signal_bucket_4h": 1793664000,
-    "last_signal_cycle_at": "2026-11-03T07:08:26.480092+00:00",
-    "last_check_at": "2026-11-03T07:11:43.721511+00:00",
-    "last_mode": "STOP_ONLY",
-    "stop_checks": 28
+    "last_signal_cycle_at": "2026-11-03T07:17:44.449956+00:00",
+    "last_check_at": "2026-11-03T07:17:44.449956+00:00",
+    "last_mode": "SIGNAL",
+    "stop_checks": 28,
+    "last_check_bucket_30m": 996494
   },
   "last_stop_check": "2026-11-03T07:11:43.721511+00:00",
   "demotion": {
@@ -82,6 +82,10 @@
       {
         "ts": "2026-11-03T07:11:43.721477+00:00",
         "equity": 7000.0
+      },
+      {
+        "ts": "2026-11-03T07:17:25.028129+00:00",
+        "equity": 7000.0
       }
     ],
     "last_unlock_nonce": 0,
@@ -90,6 +94,6 @@
     "peak_equity_24h": 7000.0,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-03T07:11:43.721477+00:00"
+    "updated_at": "2026-11-03T07:17:25.028129+00:00"
   }
 }
