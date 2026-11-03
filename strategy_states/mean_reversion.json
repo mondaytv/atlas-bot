@@ -54,7 +54,7 @@
   "prior_cohort_archive_file": "pilot_archive/mean_reversion-before-candle-close-robust-gates-v3-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-03T06:41:39.181052+00:00",
+  "last_stop_check": "2026-11-03T07:11:43.722375+00:00",
   "demotion": {
     "locked": false,
     "recovery_passes": 0,
