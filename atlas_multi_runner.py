@@ -22,6 +22,7 @@ import requests
 INITIAL_CAPITAL = 1000.0
 TRADE_EUR = 100.0
 MAX_POSITIONS = 2
+EXPERIMENTAL_MAX_POSITIONS = 1
 FEE = 0.0080  # Conservative Kraken Spot tier-1 taker fee per side.
 SLIPPAGE = 0.0005
 RISK_STOP = 0.10
@@ -56,7 +57,8 @@ MIN_BOOK_DEPTH_MULTIPLE = 20.0
 LATENCY_BUFFER = 0.0002
 SCOUT_SHORTLIST_SIZE = 25
 SCOUT_BOOK_WORKERS = 6
-TEST_PLAN_ID = "candle-close-robust-gates-v3-2026-11"
+TEST_PLAN_ID = "definitive-paper-experimental-v1-2026-11"
+TEST_UNTIL = os.environ.get("TEST_UNTIL", "2026-12-03T08:00:00+00:00")
 PILOT_ARCHIVE_DIR = Path("pilot_archive")
 EVENTS_FILE = Path("events_strategies.jsonl")
 SUMMARY_FILE = Path("dashboard/strategies.json")
@@ -131,6 +133,7 @@ def blank_state(strategy: Strategy) -> dict:
         "last_cycle": None,
         "last_signals": {},
         "forward_enabled_last_cycle": False,
+        "execution_lane_last_cycle": "NONE",
         "replay_learning": {},
         "demotion": {"locked": False, "recovery_passes": 0},
         "unique_market_candles": 0,
@@ -187,6 +190,7 @@ def load_state(strategy: Strategy) -> dict:
     state.setdefault("cycles", 0)
     state.setdefault("last_signals", {})
     state.setdefault("forward_enabled_last_cycle", False)
+    state.setdefault("execution_lane_last_cycle", "NONE")
     state.setdefault("replay_learning", {})
     state.setdefault("demotion", {"locked": False, "recovery_passes": 0})
     state.setdefault("unique_market_candles", 0)
@@ -989,8 +993,15 @@ def exit_reason(strategy: Strategy, position: dict, signal: dict) -> str | None:
     return None
 
 
-def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
-    if symbol in state["positions"] or len(state["positions"]) >= MAX_POSITIONS:
+def buy(
+    strategy: Strategy,
+    state: dict,
+    symbol: str,
+    signal: dict,
+    max_positions: int = MAX_POSITIONS,
+    execution_lane: str = "VALIDATED_FORWARD",
+) -> None:
+    if symbol in state["positions"] or len(state["positions"]) >= max_positions:
         return
     notional = min(TRADE_EUR, max(0.0, state["cash"] / (1 + FEE)))
     if notional < 5:
@@ -1017,6 +1028,7 @@ def buy(strategy: Strategy, state: dict, symbol: str, signal: dict) -> None:
         "trailing_stop": entry - trailing_distance,
         "holding_cycles": 0,
         "entry_context": indicator_snapshot(signal),
+        "execution_lane": execution_lane,
     }
     if strategy.family == "ai_ensemble":
         state["positions"][symbol]["agent_entry"] = {
@@ -1050,6 +1062,7 @@ def sell(strategy: Strategy, state: dict, symbol: str, signal: dict, reason: str
         "pnl": pnl,
         "reason": reason,
         "fees": position["entry_fee"] + fee,
+        "execution_lane": position.get("execution_lane", "VALIDATED_FORWARD"),
     }
     if position.get("agent_entry"):
         trade["agent_entry"] = position["agent_entry"]
@@ -1091,17 +1104,31 @@ def run_strategy(
     allow_entries: bool = True,
     validated_assets: set[str] | None = None,
     replay_eligible: bool | None = None,
+    execution_lane: str = "VALIDATED_FORWARD",
 ) -> dict:
     demotion = update_auto_demotion(strategy, state, bool(replay_eligible))
     effective_allow_entries = bool(allow_entries and not demotion.get("locked", False))
     previous_signals = state.get("last_signals", {})
-    was_forward_enabled = bool(state.get("forward_enabled_last_cycle", False))
-    newly_enabled = bool(strategy.active and effective_allow_entries and not was_forward_enabled)
-    if newly_enabled:
+    previous_lane = state.get("execution_lane_last_cycle")
+    if previous_lane is None and state.get("forward_enabled_last_cycle", False):
+        previous_lane = "VALIDATED_FORWARD"
+    lane_max_positions = MAX_POSITIONS if execution_lane == "VALIDATED_FORWARD" else EXPERIMENTAL_MAX_POSITIONS
+    newly_enabled = bool(
+        strategy.active and effective_allow_entries and previous_lane != execution_lane
+    )
+    newly_forward_enabled = bool(newly_enabled and execution_lane == "VALIDATED_FORWARD")
+    newly_experimental_enabled = bool(newly_enabled and execution_lane == "PAPER_EXPERIMENTAL")
+    if newly_forward_enabled:
         queue_notification(
             "PROMOTION",
             f"ATLAS PAPER promoted {strategy.name}",
             "Replay validation passed; forward PAPER entries are now enabled.",
+        )
+    elif newly_experimental_enabled:
+        queue_notification(
+            "EXPERIMENTAL_START",
+            f"ATLAS PAPER experimental {strategy.name}",
+            "Experimental PAPER collection enabled with one position maximum; model is not validated.",
         )
     new_candles = sum(
         1 for symbol, signal in market.items()
@@ -1144,10 +1171,21 @@ def run_strategy(
         ]
         candidates.sort(key=lambda item: (item[1]["score"], item[1].get("quote_volume_eur", 0.0)), reverse=True)
         for symbol, signal in candidates:
-            buy(strategy, state, symbol, signal)
+            buy(
+                strategy,
+                state,
+                symbol,
+                signal,
+                max_positions=lane_max_positions,
+                execution_lane=execution_lane,
+            )
 
     state["last_signals"] = {symbol: signal["candle_ts"] for symbol, signal in market.items()}
-    state["forward_enabled_last_cycle"] = bool(strategy.active and effective_allow_entries)
+    operational = bool(strategy.active and effective_allow_entries and not state["stopped"])
+    forward_enabled = bool(operational and execution_lane == "VALIDATED_FORWARD")
+    experimental_enabled = bool(operational and execution_lane == "PAPER_EXPERIMENTAL")
+    state["forward_enabled_last_cycle"] = forward_enabled
+    state["execution_lane_last_cycle"] = execution_lane if operational else "NONE"
     state["unique_market_candles"] = int(state.get("unique_market_candles", 0)) + new_candles
     state["cycles"] = int(state.get("cycles", 0)) + 1
     state["last_cycle"] = now_iso()
@@ -1160,10 +1198,12 @@ def run_strategy(
         strategy_status = "RETIRING" if state["positions"] else "RETIRED"
     elif demotion.get("locked", False):
         strategy_status = "AUTO_DEMOTED"
+    elif state["stopped"]:
+        strategy_status = "STOP_RISK"
     elif not effective_allow_entries:
         strategy_status = "REPLAY_ONLY"
     else:
-        strategy_status = "STOP_RISK" if state["stopped"] else "ACTIVE"
+        strategy_status = execution_lane
     summary = {
         "id": strategy.id,
         "name": strategy.name,
@@ -1171,9 +1211,13 @@ def run_strategy(
         "interval_minutes": strategy.interval,
         "status": strategy_status,
         "active": strategy.active,
-        "forward_enabled": bool(strategy.active and effective_allow_entries and not state["stopped"]),
+        "forward_enabled": forward_enabled,
+        "experimental_enabled": experimental_enabled,
+        "execution_lane": strategy_status,
+        "max_positions": lane_max_positions,
         "forward_validated_assets": sorted(validated_assets or []),
-        "newly_forward_enabled": newly_enabled,
+        "newly_forward_enabled": newly_forward_enabled,
+        "newly_experimental_enabled": newly_experimental_enabled,
         "retired_reason": strategy.retired_reason or None,
         "initial_capital": INITIAL_CAPITAL,
         "trade_size": TRADE_EUR,
@@ -1447,15 +1491,15 @@ def render_status(summaries: list[dict]) -> None:
         "",
         f"Aggiornato: {now_iso()}",
         "",
-        "Ogni modello viene ricalcolato nel replay; solo quelli con PnL netto positivo possono usare il conto forward isolato da **€1.000**, size **€100**, massimo 2 posizioni.",
+        "Ogni modello usa un conto PAPER isolato da **€1.000**. I non validati raccolgono dati nella corsia sperimentale con size **€100** e massimo 1 posizione; i validati possono usarne 2.",
         "",
-        "| Strategia | TF | Forward | Candele nuove | Pos | Equity | Replay chiusi | Replay PnL |",
+        "| Strategia | TF | Corsia | Candele nuove | Pos | Equity | Replay chiusi | Replay PnL |",
         "|---|---:|:---:|---:|---:|---:|---:|---:|",
     ]
     for item in summaries:
         lines.append(
             f"| {item['name']} | {item['interval_minutes']}m | "
-            f"{'SI' if item['forward_enabled'] else 'NO'} | {item['new_candles']} | "
+            f"{item.get('execution_lane', item.get('status', 'REPLAY_ONLY'))} | {item['new_candles']} | "
             f"{item['open_positions']} | €{item['equity']:.2f} | "
             f"{item.get('walk_forward', {}).get('closed_trades', 0)} | "
             f"€{item.get('walk_forward', {}).get('net_pnl', 0.0):+.2f} |"
@@ -1703,13 +1747,15 @@ def main() -> None:
         }
         replay = replay_strategy(strategy, replay_candles, ai_weights)
         states[strategy.id]["replay_learning"] = replay["learning_feedback"]
+        execution_lane = "VALIDATED_FORWARD" if replay["eligible"] else "PAPER_EXPERIMENTAL"
         summary = run_strategy(
             strategy,
             states[strategy.id],
             profile_market,
-            allow_entries=bool(replay["eligible"] and global_risk["entries_allowed"]),
-            validated_assets=set(replay["validated_assets"]),
+            allow_entries=bool(global_risk["entries_allowed"]),
+            validated_assets=set(replay["validated_assets"]) if replay["eligible"] else None,
             replay_eligible=replay["eligible"],
+            execution_lane=execution_lane,
         )
         summary["walk_forward"] = replay
         if strategy.family == "ai_ensemble":
@@ -1720,7 +1766,7 @@ def main() -> None:
             profile_market,
             interval_candles,
             universe,
-            summary["forward_enabled"],
+            bool(summary["forward_enabled"] or summary["experimental_enabled"]),
         )
         summaries.append(summary)
         if strategy.id == "baseline_breakout":
@@ -1765,12 +1811,15 @@ def main() -> None:
         "active_capital": sum(INITIAL_CAPITAL for strategy in STRATEGIES if strategy.active),
         "forward_strategy_count": sum(1 for summary in summaries if summary["forward_enabled"]),
         "forward_capital": sum(INITIAL_CAPITAL for summary in summaries if summary["forward_enabled"]),
+        "experimental_strategy_count": sum(1 for summary in summaries if summary["experimental_enabled"]),
+        "experimental_capital": sum(INITIAL_CAPITAL for summary in summaries if summary["experimental_enabled"]),
         "test_plan_id": TEST_PLAN_ID,
+        "test_until": TEST_UNTIL,
         "cycle_mode": "SIGNAL",
         "stale_after_minutes": 75,
         "global_risk": global_risk,
         "evaluation_policy": {
-            "mode": "cost_aware_forward_plus_walk_forward",
+            "mode": "experimental_paper_plus_validated_forward_plus_walk_forward",
             "checkpoints_hours": [24, 72, 168, 336, 720],
             "labels": ["technical", "signal_quality", "continue_or_stop", "stability", "final"],
             "wait_full_30_days_for_failed_models": False,
@@ -1782,6 +1831,13 @@ def main() -> None:
             "maximum_single_asset_contribution_share": MAX_SINGLE_ASSET_CONTRIBUTION_SHARE,
             "minimum_buy_hold_excess_eur": MIN_BUY_HOLD_EXCESS_EUR,
             "forward_assets_must_be_replay_validated": True,
+            "experimental_entries_require_replay_validation": False,
+            "experimental_max_positions_per_strategy": EXPERIMENTAL_MAX_POSITIONS,
+            "experimental_trade_size_eur": TRADE_EUR,
+            "parameter_freeze": True,
+            "parameter_freeze_until": TEST_UNTIL,
+            "minimum_closed_trades_for_preliminary_review": 30,
+            "target_closed_trades_for_model_selection": 50,
             "risk_policy_version": RISK_POLICY_VERSION,
             "global_drawdown_24h_threshold_pct": GLOBAL_DRAWDOWN_24H_PCT,
             "auto_demotion": {

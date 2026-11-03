@@ -34,7 +34,7 @@ jobs:
     env:
       DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
       STOP_CHECK_MINUTES: "30"
-      TEST_UNTIL: "2026-12-01T10:00:00+00:00"
+      TEST_UNTIL: "2026-12-03T08:00:00+00:00"
       MAX_SIGNAL_CYCLES: "240"
       MAX_STOP_CHECKS: "1500"
     steps:
