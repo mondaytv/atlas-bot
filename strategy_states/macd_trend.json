@@ -48,7 +48,7 @@
   },
   "trades": [],
   "cycles": 13,
-  "max_equity": 1001.7826345909493,
+  "max_equity": 1002.0244198846078,
   "max_drawdown_pct": 0.39396173589676664,
   "last_cycle": "2026-11-04T20:28:01.710837+00:00",
   "last_signals": {
@@ -110,5 +110,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T21:57:41.945150+00:00"
+  "last_stop_check": "2026-11-04T22:27:44.209998+00:00"
 }
