@@ -444,4 +444,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from atlas_checkpoint import cli_main
+    raise SystemExit(cli_main(["sp500"]))

@@ -1,2 +1,6 @@
 # Atomic-write leftovers are never paper-account state.
 *.atlas-tmp
+# Unfinished checkpoint attempts and local recovery journals are not published.
+.atlas_checkpoints/staging/
+.atlas_checkpoints/lock
+.atlas_checkpoints/pending.json
