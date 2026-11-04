@@ -13,6 +13,8 @@ from pathlib import Path
 
 import requests
 
+from atlas_storage import atomic_write_text
+
 
 SYMBOL = "SP5A.MI"
 TICKER = "SP5A"
@@ -379,7 +381,7 @@ def write_outputs(state: dict, signal: dict, decision: str, replay: dict) -> Non
     drawdown = (state["max_equity"] - equity) / state["max_equity"] * 100 if state["max_equity"] else 0.0
     state["max_drawdown_pct"] = max(float(state.get("max_drawdown_pct", 0.0)), drawdown)
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     realized = sum(float(trade["pnl"]) for trade in state["trades"])
     payload = {
@@ -428,7 +430,7 @@ def write_outputs(state: dict, signal: dict, decision: str, replay: dict) -> Non
         "data_source": "Yahoo Finance public chart feed; demo use only",
     }
     DASHBOARD_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DASHBOARD_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(DASHBOARD_FILE, json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -443,4 +445,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

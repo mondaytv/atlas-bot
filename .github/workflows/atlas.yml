@@ -169,7 +169,7 @@ jobs:
             echo "No state changes"
           else
             git commit -m "ATLAS ${{ steps.due.outputs.cycle_mode }} paper cycle"
-            git push origin HEAD:main
+            python3 "$GITHUB_WORKSPACE/atlas_safe_push.py" main
           fi
 
       - name: Send PAPER trade and risk notifications
@@ -233,7 +233,7 @@ jobs:
             echo "Dashboard state unchanged"
           else
             git commit -m "Update ATLAS dashboard JSON"
-            git push origin HEAD:data
+            python3 "$GITHUB_WORKSPACE/atlas_safe_push.py" data
           fi
 
       - name: Notify stale data or workflow failure
@@ -283,6 +283,5 @@ jobs:
             echo "Private scheduled fallback already disabled"
           else
             git commit -m "Finish thirty-day ATLAS paper test"
-            git push origin HEAD:main
+            python3 "$GITHUB_WORKSPACE/atlas_safe_push.py" main
           fi
-

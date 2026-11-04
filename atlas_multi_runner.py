@@ -18,6 +18,8 @@ from pathlib import Path
 import atlas_runner as market_api
 import requests
 
+from atlas_storage import atomic_write_text
+
 
 INITIAL_CAPITAL = 1000.0
 TRADE_EUR = 100.0
@@ -149,7 +151,7 @@ def load_state(strategy: Strategy) -> dict:
             PILOT_ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
             archive_path = PILOT_ARCHIVE_DIR / f"{strategy.id}-before-{TEST_PLAN_ID}.json"
             if not archive_path.exists():
-                archive_path.write_text(
+                atomic_write_text(archive_path, 
                     json.dumps(state, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8",
                 )
@@ -203,7 +205,7 @@ def load_state(strategy: Strategy) -> dict:
 def save_state(strategy: Strategy, state: dict) -> None:
     path = state_path(strategy)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(path, json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def log_event(strategy: Strategy, kind: str, message: str, data: dict | None = None) -> None:
@@ -225,7 +227,7 @@ def load_control() -> dict:
 
 def reset_notifications() -> None:
     NOTIFICATION_FILE.parent.mkdir(parents=True, exist_ok=True)
-    NOTIFICATION_FILE.write_text("[]\n", encoding="utf-8")
+    atomic_write_text(NOTIFICATION_FILE, "[]\n", encoding="utf-8")
 
 
 def queue_notification(kind: str, title: str, message: str, priority: str = "default") -> None:
@@ -243,7 +245,7 @@ def queue_notification(kind: str, title: str, message: str, priority: str = "def
         "message": message,
         "priority": priority,
     })
-    NOTIFICATION_FILE.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(NOTIFICATION_FILE, json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def indicator_snapshot(signal: dict) -> dict:
@@ -1505,7 +1507,7 @@ def render_status(summaries: list[dict]) -> None:
             f"€{item.get('walk_forward', {}).get('net_pnl', 0.0):+.2f} |"
         )
     lines += ["", "PAPER ONLY — nessun ordine reale e nessuna API privata."]
-    STATUS_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_text(STATUS_FILE, "\n".join(lines) + "\n", encoding="utf-8")
 
 
 def include_managed_positions(selected: list[str], positions: dict, universe: dict) -> list[str]:
@@ -1661,7 +1663,7 @@ def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
         for summary in payload.get("strategies", []):
             summary.update(state_summaries.get(summary.get("id"), {}))
         observe_payload(payload, states)
-        SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        atomic_write_text(SUMMARY_FILE, json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         render_status(payload.get("strategies", []))
     log_event(STRATEGIES[0], "STOP_CHECK", "Frequent PAPER stop-only check completed", {"books": len(books)})
 
@@ -1885,7 +1887,7 @@ def main() -> None:
     }
     SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
     observe_payload(payload, states)
-    SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(SUMMARY_FILE, json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     baseline_state = states["baseline_breakout"]
     scheduler = baseline_state.setdefault("scheduler", {})
     latest_4h = max(
@@ -1909,4 +1911,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

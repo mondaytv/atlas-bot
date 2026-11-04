@@ -9,6 +9,8 @@ from pathlib import Path
 
 import requests
 
+from atlas_storage import atomic_write_text
+
 VERSION = "paper-observability-v1"
 HISTORY = Path("dashboard/equity_history.json")
 MAX_POINTS = 2000
@@ -222,9 +224,7 @@ def history_document(payload, states, fee, bucket_seconds, bids_provider=fetch_b
         })
     history["points"] = history["points"][-MAX_POINTS:]
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
-    temporary = HISTORY.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
-    temporary.replace(HISTORY)
+    atomic_write_text(HISTORY, json.dumps(history, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
     return warning
 
 
@@ -241,4 +241,3 @@ def enrich_payload(payload, states, fee, bucket_seconds, report):
             report("EQUITY_HISTORY_RECOVERED", warning)
     except Exception as exc:
         report("EQUITY_HISTORY_ERROR", type(exc).__name__)
-
