@@ -17,10 +17,10 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-04T08:27:23.771776+00:00",
       "entry_candle_ts": 1793764800,
-      "high_water": 6.64522878,
+      "high_water": 6.6966,
       "trailing_distance": 0.4067571428571432,
-      "trailing_stop": 6.238471637142857,
-      "holding_cycles": 0,
+      "trailing_stop": 6.289842857142857,
+      "holding_cycles": 1,
       "entry_context": {
         "close": 6.65,
         "rsi": 55.35542747358312,
@@ -47,41 +47,40 @@
     }
   },
   "trades": [],
-  "cycles": 8,
+  "cycles": 9,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 0.22575678160474127,
-  "last_cycle": "2026-11-04T08:27:23.772258+00:00",
+  "max_drawdown_pct": 0.25693015051488144,
+  "last_cycle": "2026-11-04T12:27:39.281692+00:00",
   "last_signals": {
-    "ETH": 1793764800,
-    "BTC": 1793764800,
-    "SOL": 1793764800,
-    "XRP": 1793764800,
-    "TRX": 1793764800,
-    "HYPE": 1793764800,
-    "LINK": 1793764800,
-    "SUI": 1793764800,
-    "ZEC": 1793764800,
-    "PEPE": 1793764800,
-    "ADA": 1793764800,
-    "AVAX": 1793764800,
-    "LTC": 1793764800,
-    "PAXG": 1793764800,
-    "NEAR": 1793764800,
-    "XLM": 1793764800,
-    "ENA": 1793764800,
-    "PUMP": 1793764800,
-    "UNI": 1793764800,
-    "AAVE": 1793764800,
-    "TAO": 1793764800,
-    "ZRO": 1793764800,
-    "ONDO": 1793764800,
-    "XDC": 1793764800
+    "BTC": 1793779200,
+    "ETH": 1793779200,
+    "XRP": 1793779200,
+    "SOL": 1793779200,
+    "ZEC": 1793779200,
+    "TRX": 1793779200,
+    "HYPE": 1793779200,
+    "SUI": 1793779200,
+    "PEPE": 1793779200,
+    "LINK": 1793779200,
+    "ENA": 1793779200,
+    "AAVE": 1793779200,
+    "PAXG": 1793779200,
+    "NEAR": 1793779200,
+    "XLM": 1793779200,
+    "LTC": 1793779200,
+    "PUMP": 1793779200,
+    "ADA": 1793779200,
+    "AVAX": 1793779200,
+    "UNI": 1793779200,
+    "TAO": 1793779200,
+    "ONDO": 1793779200,
+    "ZRO": 1793779200
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-04T08:27:23.771683+00:00",
+    "updated_at": "2026-11-04T12:27:39.281594+00:00",
     "closed_trades": 2,
     "wins": 0,
     "losses": 2,
@@ -104,7 +103,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 164,
+  "unique_market_candles": 187,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
@@ -115,10 +114,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-11-03T12:26:26.226430+00:00",
-        "equity": 7001.047935293571
-      },
       {
         "ts": "2026-11-03T12:56:26.494167+00:00",
         "equity": 7000.608352358576
@@ -302,22 +297,26 @@
       {
         "ts": "2026-11-04T11:57:16.397864+00:00",
         "equity": 6991.6703227260605
+      },
+      {
+        "ts": "2026-11-04T12:27:27.323887+00:00",
+        "equity": 6987.408024387383
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6991.6703227260605,
+    "equity": 6987.408024387383,
     "peak_equity_24h": 7005.3575192953085,
-    "drawdown_24h_pct": 0.19538184213366006,
+    "drawdown_24h_pct": 0.2562252512949678,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-04T11:57:16.397864+00:00"
+    "updated_at": "2026-11-04T12:27:27.323887+00:00"
   },
   "scheduler": {
-    "last_signal_bucket_4h": 1793764800,
-    "last_signal_cycle_at": "2026-11-04T08:27:36.070196+00:00",
-    "last_check_at": "2026-11-04T11:57:16.397925+00:00",
-    "last_check_bucket_30m": 996551,
-    "last_mode": "STOP_ONLY",
+    "last_signal_bucket_4h": 1793779200,
+    "last_signal_cycle_at": "2026-11-04T12:27:48.501362+00:00",
+    "last_check_at": "2026-11-04T12:27:48.501362+00:00",
+    "last_check_bucket_30m": 996552,
+    "last_mode": "SIGNAL",
     "stop_checks": 49
   },
   "last_stop_check": "2026-11-04T11:57:16.397925+00:00"
