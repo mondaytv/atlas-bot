@@ -79,7 +79,7 @@
     }
   ],
   "cycles": 11,
-  "max_equity": 1000.1523820537097,
+  "max_equity": 1000.2118876837969,
   "max_drawdown_pct": 0.5661883550386535,
   "last_cycle": "2026-11-04T16:03:55.863118+00:00",
   "last_signals": {
@@ -141,5 +141,5 @@
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T15:57:27.337303+00:00"
+  "last_stop_check": "2026-11-04T16:57:33.950667+00:00"
 }
