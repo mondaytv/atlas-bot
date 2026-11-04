@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-04T08:27:27.842466+00:00",
       "entry_candle_ts": 1793764800,
-      "high_water": 6.9245,
+      "high_water": 6.94985,
       "trailing_distance": 0.4067571428571432,
-      "trailing_stop": 6.517742857142857,
+      "trailing_stop": 6.543092857142857,
       "holding_cycles": 3,
       "entry_context": {
         "close": 6.65,
@@ -48,7 +48,7 @@
   },
   "trades": [],
   "cycles": 13,
-  "max_equity": 1002.0244198846078,
+  "max_equity": 1002.9243984776699,
   "max_drawdown_pct": 0.39396173589676664,
   "last_cycle": "2026-11-04T20:28:01.710837+00:00",
   "last_signals": {
@@ -110,5 +110,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T22:27:44.209998+00:00"
+  "last_stop_check": "2026-11-04T22:57:50.795663+00:00"
 }
