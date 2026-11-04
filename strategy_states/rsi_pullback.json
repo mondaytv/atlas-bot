@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-03T07:25:34.429823+00:00",
       "entry_candle_ts": 1793577600,
-      "high_water": 4.5315000000000006e-06,
+      "high_water": 4.5915e-06,
       "trailing_distance": 1.0060285714285715e-06,
-      "trailing_stop": 3.5254714285714293e-06,
+      "trailing_stop": 3.5854714285714287e-06,
       "holding_cycles": 1,
       "entry_context": {
         "close": 4.26e-06,
@@ -111,5 +111,5 @@
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T14:57:30.571771+00:00"
+  "last_stop_check": "2026-11-04T15:57:27.336687+00:00"
 }

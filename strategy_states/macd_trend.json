@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-04T08:27:27.842466+00:00",
       "entry_candle_ts": 1793764800,
-      "high_water": 6.6966,
+      "high_water": 6.81115,
       "trailing_distance": 0.4067571428571432,
-      "trailing_stop": 6.289842857142857,
+      "trailing_stop": 6.404392857142857,
       "holding_cycles": 1,
       "entry_context": {
         "close": 6.65,
@@ -110,5 +110,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T14:57:30.571168+00:00"
+  "last_stop_check": "2026-11-04T15:57:27.336008+00:00"
 }
