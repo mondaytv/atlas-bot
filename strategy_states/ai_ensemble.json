@@ -80,7 +80,7 @@
   ],
   "cycles": 8,
   "max_equity": 1000.1523820537097,
-  "max_drawdown_pct": 0.38681697013133287,
+  "max_drawdown_pct": 0.3980090282578344,
   "last_cycle": "2026-11-04T08:27:36.058413+00:00",
   "last_signals": {
     "ETH": 1793764800,
@@ -140,5 +140,5 @@
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T11:27:15.477275+00:00"
+  "last_stop_check": "2026-11-04T11:57:16.399223+00:00"
 }
