@@ -100,10 +100,18 @@ test('send failure survives restart; 429 retry_after honored and success acknowl
   const db = new D1(), e = env(db); await acceptSnapshot(db, normalize(raw(), now), now);
   await deliver(e, now, async () => Response.json({ok: false, parameters: {retry_after: 600}}, {status: 429}));
   let r = db.rows()[0]; assert.equal(r.delivered_at, null); assert.equal(r.next_attempt, now + 600000);
+  assert.equal(r.last_error, 'TELEGRAM_429'); assert.equal(r.last_http_status, 429);
   let count = 0; const send = async () => { count++; return Response.json({ok: true}); };
   await deliver({...e}, now + 599000, send); assert.equal(count, 0);
   await deliver({...e}, now + 600001, send); assert.equal(count, 1);
   await deliver({...e}, now + 700000, send); assert.equal(count, 1); assert.ok(db.rows()[0].delivered_at);
+  assert.equal(db.rows()[0].last_error, null);
+});
+test('runtime failures persist only a safe error category, never credential text', async () => {
+  const db = new D1(), e = env(db); await acceptSnapshot(db, normalize(raw(), now), now);
+  await deliver(e, now, async () => { throw new TypeError('https://api.telegram.org/bot'+e.TELEGRAM_BOT_TOKEN); });
+  assert.equal(db.rows()[0].last_error, 'TYPEERROR');
+  assert.ok(!JSON.stringify(db.rows()).includes(e.TELEGRAM_BOT_TOKEN));
 });
 test('active delivery lease prevents a second sender claiming the same event', async () => {
   const db = new D1(), e = env(db); await acceptSnapshot(db, normalize(raw(), now), now);
@@ -116,6 +124,18 @@ test('disabled integration makes no network call or state mutation', async () =>
   assert.equal(db.rows().length, 0);
   const response = await worker.fetch(new Request('https://x.test/health'), {ENABLED: 'false'}, {});
   assert.equal((await response.json()).enabled, false);
+});
+test('Cloudflare fetch dialect uses manual redirects for both source and Telegram', async () => {
+  const db = new D1(), e = env(db); let sent = 0, source = 0;
+  const cloudflare = async (url, options) => {
+    if (options.redirect === 'error') throw new TypeError('Unsupported redirect mode');
+    assert.equal(options.redirect, 'manual');
+    if (url.startsWith('https://api.telegram.org/')) { sent++; return Response.json({ok: true}); }
+    source++; return Response.json(raw());
+  };
+  await poll(e, now, cloudflare);
+  assert.equal(source, 1); assert.equal(sent, 1);
+  assert.ok(db.rows().find(v => v.kind === 'BASELINE').delivered_at);
 });
 test('source outage keeps valid state and limits warning to one per hour', async () => {
   const db = new D1(); await acceptSnapshot(db, normalize(raw(), now), now);

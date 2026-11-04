@@ -14,7 +14,9 @@ CREATE TABLE IF NOT EXISTS journal (
   attempts INTEGER NOT NULL DEFAULT 0,
   next_attempt INTEGER NOT NULL DEFAULT 0,
   lease_until INTEGER NOT NULL DEFAULT 0,
-  lease_token TEXT
+  lease_token TEXT,
+  last_error TEXT,
+  last_http_status INTEGER
 );
 CREATE INDEX IF NOT EXISTS journal_time ON journal(observed_at DESC);
 CREATE INDEX IF NOT EXISTS journal_pending ON journal(notify, delivered_at, next_attempt);

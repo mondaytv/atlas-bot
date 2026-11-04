@@ -1,7 +1,7 @@
 {
   "name": "atlas-telegram-observer",
   "main": "src/worker.mjs",
-  "compatibility_date": "2026-11-05",
+  "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "vars": {
     "ENABLED": "false",

@@ -155,7 +155,7 @@ async function record(db, event, now) {
   await (await insertEvents(db, [event], now)).run();
 }
 
-export async function deliver(env, now = Date.now(), transport = fetch, limit = 5) {
+export async function deliver(env, now = Date.now(), transport = (...args) => globalThis.fetch(...args), limit = 5) {
   if (!env.TELEGRAM_BOT_TOKEN || !/^-?\d+$/.test(String(env.TELEGRAM_CHAT_ID || ''))) return;
   for (let i = 0; i < limit; i++) {
     const lease = crypto.randomUUID();
@@ -165,32 +165,38 @@ export async function deliver(env, now = Date.now(), transport = fetch, limit = 
       RETURNING id,message,attempts`, lease, now + 120000, now, now).first();
     if (!row) break;
     let retrySeconds = Math.min(3600, 30 * 2 ** Math.min(row.attempts, 7));
+    let failure = 'NETWORK_OR_RUNTIME', httpStatus = null;
     try {
       const response = await transport(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(15000), redirect: 'error',
+        method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(15000), redirect: 'manual',
         body: JSON.stringify({chat_id: String(env.TELEGRAM_CHAT_ID), text: row.message, link_preview_options: {is_disabled: true}})});
+      httpStatus = response.status;
       const body = await response.json();
       if (!response.ok || body.ok !== true) {
+        failure = 'TELEGRAM_' + (Number.isInteger(body.error_code) ? body.error_code : response.status);
+        if (/chat not found/i.test(body.description || '')) failure = 'TELEGRAM_CHAT_NOT_FOUND';
+        if (/blocked by the user/i.test(body.description || '')) failure = 'TELEGRAM_BLOCKED';
         if (Number.isFinite(body.parameters?.retry_after)) retrySeconds = Math.max(retrySeconds, body.parameters.retry_after);
         throw new Error('TELEGRAM_REJECTED');
       }
-      await sql(env.DB, 'UPDATE journal SET delivered_at=?,lease_token=NULL,lease_until=0 WHERE id=? AND lease_token=?',
+      await sql(env.DB, 'UPDATE journal SET delivered_at=?,lease_token=NULL,lease_until=0,last_error=NULL,last_http_status=200 WHERE id=? AND lease_token=?',
         new Date(now).toISOString(), row.id, lease).run();
-    } catch {
+    } catch (error) {
       // Never log a Telegram request URL: it contains the bot credential.
-      await sql(env.DB, 'UPDATE journal SET next_attempt=?,lease_token=NULL,lease_until=0 WHERE id=? AND lease_token=?',
-        now + retrySeconds * 1000, row.id, lease).run();
+      if (failure === 'NETWORK_OR_RUNTIME' && ['TypeError', 'AbortError', 'TimeoutError', 'SyntaxError'].includes(error?.name)) failure = error.name.toUpperCase();
+      await sql(env.DB, 'UPDATE journal SET next_attempt=?,lease_token=NULL,lease_until=0,last_error=?,last_http_status=? WHERE id=? AND lease_token=?',
+        now + retrySeconds * 1000, failure, httpStatus, row.id, lease).run();
       break;
     }
   }
 }
 
-export async function poll(env, now = Date.now(), transport = fetch) {
+export async function poll(env, now = Date.now(), transport = (...args) => globalThis.fetch(...args)) {
   if (env.ENABLED !== 'true') return;
   try {
     const url = new URL(env.SOURCE_URL || DEFAULT_SOURCE);
     if (url.protocol !== 'https:' || url.hostname !== 'raw.githubusercontent.com' || url.pathname !== '/mondaytv/atlas-dashboard/data/strategies.json') throw new Error('INVALID_SOURCE');
-    const response = await transport(url.href, {headers: {'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(15000), redirect: 'error'});
+    const response = await transport(url.href, {headers: {'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(15000), redirect: 'manual'});
     if (!response.ok) throw new Error('SOURCE_HTTP_ERROR');
     const raw = await response.text();
     if (raw.length > 2000000) throw new Error('SOURCE_TOO_LARGE');
