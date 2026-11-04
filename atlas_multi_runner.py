@@ -1567,6 +1567,19 @@ def build_chart_series(
     return charts
 
 
+def observe_payload(payload: dict, states: dict) -> None:
+    """Add optional telemetry without changing trading state or decisions."""
+    try:
+        from atlas_observability import enrich_payload
+        enrich_payload(
+            payload, states, FEE, CHECK_BUCKET_SECONDS,
+            lambda kind, message: log_event(STRATEGIES[0], kind, message),
+        )
+    except Exception:
+        # Telemetry must never prevent position management or state publication.
+        pass
+
+
 def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
     """Manage existing PAPER stops from public books without rescanning signals."""
     books: dict[str, dict] = {}
@@ -1647,6 +1660,7 @@ def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
         payload["global_risk"] = global_risk
         for summary in payload.get("strategies", []):
             summary.update(state_summaries.get(summary.get("id"), {}))
+        observe_payload(payload, states)
         SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         render_status(payload.get("strategies", []))
     log_event(STRATEGIES[0], "STOP_CHECK", "Frequent PAPER stop-only check completed", {"books": len(books)})
@@ -1870,6 +1884,7 @@ def main() -> None:
         "market": market_rows,
     }
     SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    observe_payload(payload, states)
     SUMMARY_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     baseline_state = states["baseline_breakout"]
     scheduler = baseline_state.setdefault("scheduler", {})

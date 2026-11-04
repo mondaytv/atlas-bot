@@ -164,6 +164,7 @@ jobs:
           if [ -f dashboard/sp500.json ]; then git add dashboard/sp500.json; fi
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if [ -f failures.jsonl ]; then git add failures.jsonl; fi
+          if [ -f dashboard/equity_history.json ]; then git add dashboard/equity_history.json; fi
           if git diff --cached --quiet; then
             echo "No state changes"
           else
@@ -214,16 +215,19 @@ jobs:
           dashboard_tmp="$(mktemp -d)"
           trap 'rm -rf "$dashboard_tmp"' EXIT
           cp dashboard/strategies.json "$dashboard_tmp/strategies.json"
+          if [ -f dashboard/equity_history.json ]; then cp dashboard/equity_history.json "$dashboard_tmp/equity_history.json"; fi
           if [ -f dashboard/sp500.json ]; then cp dashboard/sp500.json "$dashboard_tmp/sp500.json"; fi
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" "$dashboard_tmp/repo"
           cd "$dashboard_tmp/repo"
           git fetch origin data
           git checkout -B data origin/data
           cp "$dashboard_tmp/strategies.json" strategies.json
+          if [ -f "$dashboard_tmp/equity_history.json" ]; then cp "$dashboard_tmp/equity_history.json" equity_history.json; fi
           if [ -f "$dashboard_tmp/sp500.json" ]; then cp "$dashboard_tmp/sp500.json" sp500.json; fi
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add strategies.json
+          if [ -f equity_history.json ]; then git add equity_history.json; fi
           if [ -f sp500.json ]; then git add sp500.json; fi
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
