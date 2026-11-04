@@ -17,10 +17,10 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-04T08:27:23.771776+00:00",
       "entry_candle_ts": 1793764800,
-      "high_water": 6.8884,
+      "high_water": 6.9245,
       "trailing_distance": 0.4067571428571432,
-      "trailing_stop": 6.481642857142857,
-      "holding_cycles": 2,
+      "trailing_stop": 6.517742857142857,
+      "holding_cycles": 3,
       "entry_context": {
         "close": 6.65,
         "rsi": 55.35542747358312,
@@ -47,42 +47,42 @@
     }
   },
   "trades": [],
-  "cycles": 12,
+  "cycles": 13,
   "max_equity": 1001.7826345909493,
   "max_drawdown_pct": 0.39396173589676664,
-  "last_cycle": "2026-11-04T18:04:35.361348+00:00",
+  "last_cycle": "2026-11-04T20:27:57.664466+00:00",
   "last_signals": {
-    "BTC": 1793793600,
-    "ETH": 1793793600,
-    "SOL": 1793793600,
-    "XRP": 1793793600,
-    "LINK": 1793793600,
-    "TRX": 1793793600,
-    "HYPE": 1793793600,
-    "NEAR": 1793793600,
-    "ADA": 1793793600,
-    "SUI": 1793793600,
-    "PEPE": 1793793600,
-    "UNI": 1793793600,
-    "PAXG": 1793793600,
-    "AVAX": 1793793600,
-    "HBAR": 1793793600,
-    "ZEC": 1793793600,
-    "PUMP": 1793793600,
-    "ZRO": 1793793600,
-    "XLM": 1793793600,
-    "LTC": 1793793600,
-    "INJ": 1793793600,
-    "AAVE": 1793793600,
-    "TAO": 1793793600,
-    "ENA": 1793793600,
-    "XDC": 1793793600
+    "BTC": 1793808000,
+    "ETH": 1793808000,
+    "XRP": 1793808000,
+    "SOL": 1793808000,
+    "ZEC": 1793808000,
+    "LINK": 1793808000,
+    "HYPE": 1793808000,
+    "TRX": 1793808000,
+    "NEAR": 1793808000,
+    "SUI": 1793808000,
+    "ADA": 1793808000,
+    "PEPE": 1793808000,
+    "AVAX": 1793808000,
+    "UNI": 1793808000,
+    "LTC": 1793808000,
+    "HBAR": 1793808000,
+    "PAXG": 1793808000,
+    "PUMP": 1793808000,
+    "AAVE": 1793808000,
+    "INJ": 1793808000,
+    "XLM": 1793808000,
+    "ARB": 1793808000,
+    "ENA": 1793808000,
+    "ZRO": 1793808000,
+    "TAO": 1793808000
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-04T18:04:35.361245+00:00",
+    "updated_at": "2026-11-04T20:27:57.664361+00:00",
     "closed_trades": 2,
     "wins": 0,
     "losses": 2,
@@ -105,7 +105,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 216,
+  "unique_market_candles": 241,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
@@ -116,14 +116,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-11-03T19:56:52.111160+00:00",
-        "equity": 6996.605185513488
-      },
-      {
-        "ts": "2026-11-03T20:27:00.675918+00:00",
-        "equity": 6996.346687555227
-      },
       {
         "ts": "2026-11-03T20:56:43.223713+00:00",
         "equity": 6996.115211994225
@@ -307,22 +299,26 @@
       {
         "ts": "2026-11-04T19:45:08.398905+00:00",
         "equity": 6992.132829476772
+      },
+      {
+        "ts": "2026-11-04T20:27:44.607807+00:00",
+        "equity": 6993.511357511918
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6992.132829476772,
+    "equity": 6993.511357511918,
     "peak_equity_24h": 7013.218080034387,
-    "drawdown_24h_pct": 0.3006501482912898,
+    "drawdown_24h_pct": 0.28099400728135504,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-04T19:45:08.398905+00:00"
+    "updated_at": "2026-11-04T20:27:44.607807+00:00"
   },
   "scheduler": {
-    "last_signal_bucket_4h": 1793793600,
-    "last_signal_cycle_at": "2026-11-04T18:04:44.878235+00:00",
-    "last_check_at": "2026-11-04T19:45:08.398989+00:00",
-    "last_check_bucket_30m": 996567,
-    "last_mode": "STOP_ONLY",
+    "last_signal_bucket_4h": 1793808000,
+    "last_signal_cycle_at": "2026-11-04T20:28:10.063395+00:00",
+    "last_check_at": "2026-11-04T20:28:10.063395+00:00",
+    "last_check_bucket_30m": 996568,
+    "last_mode": "SIGNAL",
     "stop_checks": 61
   },
   "last_stop_check": "2026-11-04T19:45:08.398989+00:00"
