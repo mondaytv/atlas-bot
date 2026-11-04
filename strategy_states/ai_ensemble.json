@@ -59,7 +59,7 @@
   "trades": [],
   "cycles": 6,
   "max_equity": 1000.1523820537097,
-  "max_drawdown_pct": 0.30322449114102984,
+  "max_drawdown_pct": 0.3537619063312128,
   "last_cycle": "2026-11-04T00:27:11.233863+00:00",
   "last_signals": {
     "BTC": 1793736000,
@@ -116,5 +116,5 @@
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-04T01:56:52.927342+00:00"
+  "last_stop_check": "2026-11-04T02:26:53.795063+00:00"
 }
