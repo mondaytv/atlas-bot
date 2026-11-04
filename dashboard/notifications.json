@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-04T19:45:08.400741+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed HYPE",
+    "message": "Trend Pullback 4H: INTRABAR_TRAILING_STOP, P&L €-3.96 after simulated costs.",
+    "priority": "high"
+  }
+]
