@@ -1,0 +1,18 @@
+{
+  "name": "atlas-telegram-observer",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-05",
+  "workers_dev": true,
+  "vars": {
+    "ENABLED": "false",
+    "SOURCE_URL": "https://raw.githubusercontent.com/mondaytv/atlas-dashboard/data/strategies.json",
+    "DASHBOARD_URL": "https://mondaytv.github.io/atlas-dashboard/",
+    "DAILY_HOUR_ROME": "20"
+  },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "atlas-telegram-journal",
+    "database_id": "REPLACE_WITH_NEW_ATLAS_D1_ID"
+  }]
+}
