@@ -120,7 +120,7 @@ dependency. Wrangler is deployment tooling only.
 
 ## Current verification
 
-- 26 tests passed locally: 17 observer tests cover baseline, stale snapshots, rollback,
+- 27 tests passed locally: 18 observer tests cover baseline, stale snapshots, rollback,
   openings/closings, missing history, malformed/non-paper payload rejection,
   missing fields, owner-only webhook, deduplication, Telegram 429 recovery,
   leases, disabled mode, fetch failures, daily summary and diary commands.
@@ -140,18 +140,24 @@ dependency. Wrangler is deployment tooling only.
 - The dashboard Hello World creation path was rejected by automatic approval
   review because it would publish unrelated placeholder code; no placeholder was
   deployed. Use direct deployment of the tested Atlas source instead.
-- Active corrected Worker version: `107fb38c-b7e7-484f-900c-5072e458c66a`.
+- Active corrected Worker version: `b541a6f9-fd19-4c5f-ab7f-5a3d37d4083c`.
 - Dedicated D1: `atlas-telegram-journal`, ID `4c2da239-fb97-4c78-a279-315bf68729dd`;
   schema imported successfully with two application tables.
 - Health verified at `https://atlas-telegram-observer.offerte-express-qg.workers.dev/health`:
   service matches, `paper_only=true`; `enabled=true` after pairing.
-- Live D1 verification: eight command replies delivered with Telegram HTTP 200;
+- Live D1 verification: nine command replies delivered with Telegram HTTP 200;
   first BASELINE acquired by the scheduled Worker at `2026-11-04T23:45:32.941Z`
   and delivered. Snapshot `2026-11-04T23:27:46.877125+00:00` contains seven models.
+- Native Telegram UI verification: `/stato` returned the seven-account equity,
+  realized PnL, five simulated open positions and real snapshot age. Outbox has
+  zero pending notifications at the verification checkpoint.
 - Early failure records were retained. Delivery retries succeeded after the fix;
   no diary reset or account/state modification. `last_error` and
   `last_http_status` contain only safe categories/status codes, never raw URLs or
   exception text that might expose credentials.
+- Baseline messages now compute snapshot age at the actual observation time;
+  read-only `/stato` was already using the real request time. Historical messages
+  are preserved rather than rewritten.
 - Startup was reported as 1 ms; production polling CPU usage still needs ongoing
   quota monitoring. Only this integration's resources were created; existing TCG
   services/databases, Atlas engines, workflows and checkpointed accounts were not

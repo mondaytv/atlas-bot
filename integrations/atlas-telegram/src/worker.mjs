@@ -71,12 +71,12 @@ export function statusMessage(s, now = Date.now()) {
     `${s.models.length} conti diagnostici indipendenti; non un portafoglio reale.\nUltimo ciclo: ${s.mode}`;
 }
 
-export function changes(previous, next) {
+export function changes(previous, next, observedAt = Date.now()) {
   const events = [];
   const add = (key, kind, at, message, notify = true) => events.push({key, kind, at, message, notify: +notify});
   if (!previous || previous.cohort !== next.cohort) {
     add(`baseline:${next.cohort}:${next.at}`, 'BASELINE', next.at,
-      `${previous ? 'Cambio coorte osservato' : 'Diario Atlas avviato'}. Stato iniziale acquisito senza reinviare operazioni precedenti.\n${statusMessage(next, Date.parse(next.at))}`);
+      `${previous ? 'Cambio coorte osservato' : 'Diario Atlas avviato'}. Stato iniziale acquisito senza reinviare operazioni precedenti.\n${statusMessage(next, observedAt)}`);
     return events;
   }
   add(`cycle:${next.cohort}:${next.at}`, 'CYCLE', next.at,
@@ -144,7 +144,7 @@ export async function acceptSnapshot(db, next, now = Date.now()) {
         OR EXISTS(SELECT 1 FROM observer_state WHERE singleton=1 AND revision=?)
       ON CONFLICT(singleton) DO UPDATE SET revision=excluded.revision,snapshot=excluded.snapshot`,
     revision, JSON.stringify(next), old.revision, old.revision);
-    const events = await insertEvents(db, changes(old.snapshot, next), now, revision);
+    const events = await insertEvents(db, changes(old.snapshot, next, now), now, revision);
     const result = await db.batch([update, events]);
     if (result[0].meta.changes) return true;
   }

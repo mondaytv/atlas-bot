@@ -42,6 +42,10 @@ test('first snapshot is baseline; never announces historical trades as new', asy
   const db = new D1(); await acceptSnapshot(db, nextWithPosition(), now + 1800000);
   assert.deepEqual(db.rows().map(v => v.kind), ['BASELINE']);
 });
+test('baseline freshness uses observation time instead of forcing a zero-minute age', () => {
+  const events = changes(null, normalize(raw(), now), now + 1800000);
+  assert.match(events[0].message, /Età: 30 min/);
+});
 test('same/older snapshot cannot regress state or duplicate journal', async () => {
   const db = new D1(); const s = normalize(raw(), now); await acceptSnapshot(db, s, now);
   assert.equal(await acceptSnapshot(db, s, now), false);
