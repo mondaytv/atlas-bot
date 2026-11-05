@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": "2026-11-05T08:28:31.867313+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened ZRO",
+    "message": "Trend Pullback 4H: PAPER buy at €1.6113, notional €100.00.",
+    "priority": "default"
+  },
+  {
+    "ts": "2026-11-05T08:28:37.377955+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened INJ",
+    "message": "ATLAS Regime Portfolio AI: PAPER buy at €7.3525, notional €100.00.",
+    "priority": "default"
+  }
+]
