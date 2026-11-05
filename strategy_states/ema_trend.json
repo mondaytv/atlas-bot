@@ -74,7 +74,7 @@
   ],
   "cycles": 17,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 1.5019045520725627,
+  "max_drawdown_pct": 1.5326805694327161,
   "last_cycle": "2026-11-05T12:28:37.084480+00:00",
   "last_signals": {
     "BTC": 1793865600,
@@ -130,5 +130,5 @@
   "prior_cohort_archive_file": "pilot_archive/ema_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-05T12:58:28.120859+00:00"
+  "last_stop_check": "2026-11-05T13:28:36.628194+00:00"
 }
