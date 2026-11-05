@@ -5,57 +5,8 @@
   "strategy_name": "ATLAS Regime Portfolio AI",
   "started_at": "2026-11-03T07:25:14.859750+00:00",
   "initial_capital": 1000.0,
-  "cash": 897.7598210237365,
-  "positions": {
-    "INJ": {
-      "symbol": "INJ",
-      "pair": "INJEUR",
-      "qty": 13.600871173881126,
-      "entry_price": 7.3524702,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-05T08:28:37.377713+00:00",
-      "entry_candle_ts": 1793851200,
-      "high_water": 7.628,
-      "trailing_distance": 0.44514285714285723,
-      "trailing_stop": 7.182857142857143,
-      "holding_cycles": 1,
-      "entry_context": {
-        "close": 7.285,
-        "rsi": 79.28130263896688,
-        "atr": 0.22257142857142861,
-        "atr_pct": 3.055201490342191,
-        "adx": 31.2090630291217,
-        "slope200": 0.04749434925186424,
-        "sma20": 6.58895,
-        "sma50": 6.6508199999999995,
-        "sma100": 6.93722,
-        "sma200": 6.9514949999999995,
-        "ema20": 6.730400935447431,
-        "ema50": 6.706854235865302,
-        "roc3": 4.086298042577519,
-        "roc12": 15.469963544143294,
-        "score": 54.97849353540976,
-        "ai_regime": "TREND",
-        "ai_confidence": 0.4998,
-        "spread_pct": 0.10888798148904326,
-        "buy_impact_pct": 0.0744548795426736,
-        "sell_impact_pct": 0.07443310194636954,
-        "estimated_roundtrip_cost_pct": 1.7488879814890432,
-        "required_edge_pct": 2.623331972233565
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL",
-      "agent_entry": {
-        "confidence": 0.4998,
-        "regime": "TREND",
-        "votes": [
-          "baseline_breakout",
-          "macd_trend"
-        ]
-      }
-    }
-  },
+  "cash": 993.561296876029,
+  "positions": {},
   "trades": [
     {
       "symbol": "PEPE",
@@ -96,11 +47,31 @@
           "macd_trend"
         ]
       }
+    },
+    {
+      "symbol": "INJ",
+      "entry_ts": "2026-11-05T08:28:37.377713+00:00",
+      "exit_ts": "2026-11-05T15:28:31.886828+00:00",
+      "entry_price": 7.3524702,
+      "exit_price": 7.1005796000000005,
+      "qty": 13.600871173881126,
+      "pnl": -4.998524147707528,
+      "reason": "INTRABAR_TRAILING_STOP",
+      "fees": 1.572592547195907,
+      "execution_lane": "PAPER_EXPERIMENTAL",
+      "agent_entry": {
+        "confidence": 0.4998,
+        "regime": "TREND",
+        "votes": [
+          "baseline_breakout",
+          "macd_trend"
+        ]
+      }
     }
   ],
   "cycles": 17,
   "max_equity": 1000.3194691376452,
-  "max_drawdown_pct": 0.5661883550386535,
+  "max_drawdown_pct": 0.6756013923674095,
   "last_cycle": "2026-11-05T12:28:47.325693+00:00",
   "last_signals": {
     "BTC": 1793865600,
@@ -158,5 +129,5 @@
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-05T14:58:30.606278+00:00"
+  "last_stop_check": "2026-11-05T15:28:31.887988+00:00"
 }
