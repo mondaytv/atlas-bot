@@ -708,3 +708,5 @@
 {"ts": "2026-11-05T13:28:36.859068+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 5}}
 {"ts": "2026-11-05T13:58:42.550036+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 5}}
 {"ts": "2026-11-05T14:28:31.229231+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 5}}
+{"ts": "2026-11-05T14:58:30.601514+00:00", "strategy": "ema_trend", "kind": "SELL", "message": "ZRO PAPER SELL: INTRABAR_HARD_STOP_6PCT", "data": {"symbol": "ZRO", "entry_ts": "2026-11-05T08:28:31.867070+00:00", "exit_ts": "2026-11-05T14:58:30.601410+00:00", "entry_price": 1.6113222, "exit_price": 1.5086982, "qty": 62.06083426393554, "pnl": -7.917979607058115, "reason": "INTRABAR_HARD_STOP_6PCT", "fees": 1.549048551555983, "execution_lane": "PAPER_EXPERIMENTAL"}}
+{"ts": "2026-11-05T14:58:30.826938+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 5}}

@@ -5,47 +5,8 @@
   "strategy_name": "Trend Pullback 4H",
   "started_at": "2026-11-03T07:25:14.858419+00:00",
   "initial_capital": 1000.0,
-  "cash": 890.0677169405624,
-  "positions": {
-    "ZRO": {
-      "symbol": "ZRO",
-      "pair": "ZROEUR",
-      "qty": 62.06083426393554,
-      "entry_price": 1.6113222,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-05T08:28:31.867070+00:00",
-      "entry_candle_ts": 1793851200,
-      "high_water": 1.618,
-      "trailing_distance": 0.12612857142857142,
-      "trailing_stop": 1.4918714285714287,
-      "holding_cycles": 1,
-      "entry_context": {
-        "close": 1.614,
-        "rsi": 56.2814070351759,
-        "atr": 0.07007142857142856,
-        "atr_pct": 4.341476367498672,
-        "adx": 14.61201820032109,
-        "slope200": 0.01824726217489747,
-        "sma20": 1.60725,
-        "sma50": 1.57432,
-        "sma100": 1.5883500000000002,
-        "sma200": 1.699195,
-        "ema20": 1.616756968852784,
-        "ema50": 1.595222731867125,
-        "roc3": 2.281368821292773,
-        "roc12": 6.044678055190533,
-        "score": 2.567298469533978,
-        "spread_pct": 0.12422360248447216,
-        "buy_impact_pct": 0.08212422360249771,
-        "sell_impact_pct": 0.08209937888198349,
-        "estimated_roundtrip_cost_pct": 1.7642236024844813,
-        "required_edge_pct": 2.646335403726722
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL"
-    }
-  },
+  "cash": 982.9497373335042,
+  "positions": {},
   "trades": [
     {
       "symbol": "UNI",
@@ -70,11 +31,23 @@
       "reason": "INTRABAR_TRAILING_STOP",
       "fees": 1.5809514585372866,
       "execution_lane": "PAPER_EXPERIMENTAL"
+    },
+    {
+      "symbol": "ZRO",
+      "entry_ts": "2026-11-05T08:28:31.867070+00:00",
+      "exit_ts": "2026-11-05T14:58:30.601410+00:00",
+      "entry_price": 1.6113222,
+      "exit_price": 1.5086982,
+      "qty": 62.06083426393554,
+      "pnl": -7.917979607058115,
+      "reason": "INTRABAR_HARD_STOP_6PCT",
+      "fees": 1.549048551555983,
+      "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
   "cycles": 17,
   "max_equity": 1000.0,
-  "max_drawdown_pct": 1.5326805694327161,
+  "max_drawdown_pct": 1.7050262666495768,
   "last_cycle": "2026-11-05T12:28:37.084480+00:00",
   "last_signals": {
     "BTC": 1793865600,
@@ -130,5 +103,5 @@
   "prior_cohort_archive_file": "pilot_archive/ema_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-05T14:28:30.990715+00:00"
+  "last_stop_check": "2026-11-05T14:58:30.602516+00:00"
 }
