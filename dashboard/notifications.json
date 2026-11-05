@@ -1,16 +1,9 @@
 [
   {
-    "ts": "2026-11-05T15:28:31.882580+00:00",
+    "ts": "2026-11-05T15:58:31.023103+00:00",
     "kind": "SELL",
-    "title": "ATLAS PAPER closed HYPE",
-    "message": "Momentum Daily: INTRABAR_HARD_STOP_6PCT, P&L €-7.76 after simulated costs.",
-    "priority": "high"
-  },
-  {
-    "ts": "2026-11-05T15:28:31.887037+00:00",
-    "kind": "SELL",
-    "title": "ATLAS PAPER closed INJ",
-    "message": "ATLAS Regime Portfolio AI: INTRABAR_TRAILING_STOP, P&L €-5.00 after simulated costs.",
+    "title": "ATLAS PAPER closed UNI",
+    "message": "Daily Pullback: INTRABAR_TRAILING_STOP, P&L €-7.32 after simulated costs.",
     "priority": "high"
   }
 ]
