@@ -49,7 +49,7 @@
   "trades": [],
   "cycles": 16,
   "max_equity": 1003.0625412162055,
-  "max_drawdown_pct": 0.6809283464853804,
+  "max_drawdown_pct": 0.6817068764143277,
   "last_cycle": "2026-11-05T08:28:34.011497+00:00",
   "last_signals": {
     "BTC": 1793750400,
@@ -110,5 +110,5 @@
   "prior_cohort_archive_file": "pilot_archive/momentum_12-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-05T10:58:28.091919+00:00"
+  "last_stop_check": "2026-11-05T11:28:19.965925+00:00"
 }
