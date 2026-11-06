@@ -17,10 +17,10 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-06T16:29:46.650582+00:00",
       "entry_candle_ts": 1793966400,
-      "high_water": 1225.5285,
+      "high_water": 1233.932,
       "trailing_distance": 99.67785714285716,
-      "trailing_stop": 1125.8506428571427,
-      "holding_cycles": 0,
+      "trailing_stop": 1134.2541428571428,
+      "holding_cycles": 1,
       "entry_context": {
         "close": 1211.363,
         "rsi": 62.34759619958948,
@@ -60,42 +60,37 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 24,
+  "cycles": 25,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 0.9227510593410218,
-  "last_cycle": "2026-11-06T16:29:46.652371+00:00",
+  "max_drawdown_pct": 1.0036220609948696,
+  "last_cycle": "2026-11-06T20:29:56.681865+00:00",
   "last_signals": {
-    "BTC": 1793966400,
-    "ETH": 1793966400,
-    "SOL": 1793966400,
-    "XRP": 1793966400,
-    "ZEC": 1793966400,
-    "HYPE": 1793966400,
-    "LINK": 1793966400,
-    "NEAR": 1793966400,
-    "SUI": 1793966400,
-    "TRX": 1793966400,
-    "PEPE": 1793966400,
-    "ADA": 1793966400,
-    "AAVE": 1793966400,
-    "UNI": 1793966400,
-    "PAXG": 1793966400,
-    "LTC": 1793966400,
-    "BCH": 1793966400,
-    "ENA": 1793966400,
-    "AVAX": 1793966400,
-    "ARB": 1793966400,
-    "XLM": 1793966400,
-    "XDC": 1793966400,
-    "TAO": 1793966400,
-    "INJ": 1793966400,
-    "TRUMP": 1793966400
+    "BTC": 1793980800,
+    "ETH": 1793980800,
+    "XRP": 1793980800,
+    "SOL": 1793980800,
+    "ZEC": 1793980800,
+    "HYPE": 1793980800,
+    "SUI": 1793980800,
+    "LINK": 1793980800,
+    "PEPE": 1793980800,
+    "LTC": 1793980800,
+    "NEAR": 1793980800,
+    "AVAX": 1793980800,
+    "UNI": 1793980800,
+    "ADA": 1793980800,
+    "AAVE": 1793980800,
+    "INJ": 1793980800,
+    "ENA": 1793980800,
+    "BCH": 1793980800,
+    "ARB": 1793980800,
+    "XDC": 1793980800
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-06T16:29:46.650482+00:00",
+    "updated_at": "2026-11-06T20:29:56.681763+00:00",
     "closed_trades": 1,
     "wins": 0,
     "losses": 1,
@@ -118,7 +113,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 510,
+  "unique_market_candles": 530,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
@@ -129,10 +124,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-11-05T20:28:47.775919+00:00",
-        "equity": 6952.313552812341
-      },
       {
         "ts": "2026-11-05T20:58:46.565446+00:00",
         "equity": 6952.313552812341
@@ -320,22 +311,26 @@
       {
         "ts": "2026-11-06T19:59:39.036905+00:00",
         "equity": 6963.136568518605
+      },
+      {
+        "ts": "2026-11-06T20:29:45.987098+00:00",
+        "equity": 6958.377887654282
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6963.136568518605,
+    "equity": 6958.377887654282,
     "peak_equity_24h": 6970.987626810272,
-    "drawdown_24h_pct": 0.11262476297435897,
+    "drawdown_24h_pct": 0.18088884719136367,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-06T19:59:39.036905+00:00"
+    "updated_at": "2026-11-06T20:29:45.987098+00:00"
   },
   "scheduler": {
-    "last_signal_bucket_4h": 1793966400,
-    "last_signal_cycle_at": "2026-11-06T16:29:59.189862+00:00",
-    "last_check_at": "2026-11-06T19:59:39.037011+00:00",
-    "last_check_bucket_30m": 996663,
-    "last_mode": "STOP_ONLY",
+    "last_signal_bucket_4h": 1793980800,
+    "last_signal_cycle_at": "2026-11-06T20:30:09.132357+00:00",
+    "last_check_at": "2026-11-06T20:30:09.132357+00:00",
+    "last_check_bucket_30m": 996665,
+    "last_mode": "SIGNAL",
     "stop_checks": 145
   },
   "last_stop_check": "2026-11-06T19:59:39.037011+00:00"
