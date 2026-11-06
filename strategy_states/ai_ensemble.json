@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-06T16:29:58.971851+00:00",
       "entry_candle_ts": 1793966400,
-      "high_water": 1213.407633,
+      "high_water": 1225.5285,
       "trailing_distance": 99.67785714285716,
-      "trailing_stop": 1113.7297758571428,
+      "trailing_stop": 1125.8506428571427,
       "holding_cycles": 0,
       "entry_context": {
         "close": 1211.363,
@@ -201,5 +201,5 @@
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-06T15:59:23.063457+00:00"
+  "last_stop_check": "2026-11-06T16:59:28.120801+00:00"
 }
