@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-06T04:29:15.918962+00:00",
       "entry_candle_ts": 1793923200,
-      "high_water": 4.4650000000000004e-06,
+      "high_water": 4.5500000000000005e-06,
       "trailing_distance": 3.481714285714286e-07,
-      "trailing_stop": 4.116828571428572e-06,
+      "trailing_stop": 4.201828571428572e-06,
       "holding_cycles": 1,
       "entry_context": {
         "close": 4.356e-06,
@@ -145,5 +145,5 @@
   "prior_cohort_archive_file": "pilot_archive/ema_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-06T08:59:14.725436+00:00"
+  "last_stop_check": "2026-11-06T09:29:14.096857+00:00"
 }
