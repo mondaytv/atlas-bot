@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": "2026-11-06T16:29:46.650868+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened ZEC",
+    "message": "Donchian Trend 4H: PAPER buy at €1213.4076, notional €100.00.",
+    "priority": "default"
+  },
+  {
+    "ts": "2026-11-06T16:29:58.972172+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened ZEC",
+    "message": "ATLAS Regime Portfolio AI: PAPER buy at €1213.4076, notional €100.00.",
+    "priority": "default"
+  }
+]
