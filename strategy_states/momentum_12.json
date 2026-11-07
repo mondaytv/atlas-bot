@@ -60,23 +60,23 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 30,
+  "cycles": 31,
   "max_equity": 1003.0625412162055,
   "max_drawdown_pct": 1.2492019581167708,
-  "last_cycle": "2026-11-07T16:00:35.277553+00:00",
+  "last_cycle": "2026-11-07T20:00:49.846199+00:00",
   "last_signals": {
     "BTC": 1793923200,
-    "ETH": 1793923200,
     "XRP": 1793923200,
+    "ETH": 1793923200,
     "SOL": 1793923200,
     "ZEC": 1793923200,
     "HYPE": 1793923200,
     "LINK": 1793923200,
     "PAXG": 1793923200,
     "SUI": 1793923200,
-    "ADA": 1793923200,
     "NEAR": 1793923200,
     "XLM": 1793923200,
+    "ADA": 1793923200,
     "PUMP": 1793923200,
     "PEPE": 1793923200
   },
@@ -84,7 +84,7 @@
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-07T16:00:35.277455+00:00",
+    "updated_at": "2026-11-07T20:00:49.846121+00:00",
     "closed_trades": 17,
     "wins": 6,
     "losses": 11,
