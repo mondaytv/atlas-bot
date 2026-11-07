@@ -62,7 +62,7 @@
   ],
   "cycles": 28,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 1.133906669521117,
+  "max_drawdown_pct": 1.3090927027489532,
   "last_cycle": "2026-11-07T08:30:20.195287+00:00",
   "last_signals": {
     "BTC": 1794024000,
@@ -125,10 +125,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-11-06T10:29:19.975844+00:00",
-        "equity": 6964.751126762424
-      },
       {
         "ts": "2026-11-06T10:59:21.642327+00:00",
         "equity": 6961.991714053316
@@ -288,23 +284,27 @@
       {
         "ts": "2026-11-07T10:00:12.830609+00:00",
         "equity": 6951.184749420837
+      },
+      {
+        "ts": "2026-11-07T10:30:17.281258+00:00",
+        "equity": 6947.165701201419
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6951.184749420837,
+    "equity": 6947.165701201419,
     "peak_equity_24h": 6970.987626810272,
-    "drawdown_24h_pct": 0.28407563532709984,
+    "drawdown_24h_pct": 0.341729563788547,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-07T10:00:12.830609+00:00"
+    "updated_at": "2026-11-07T10:30:17.281258+00:00"
   },
   "scheduler": {
     "last_signal_bucket_4h": 1794024000,
     "last_signal_cycle_at": "2026-11-07T08:30:26.953355+00:00",
-    "last_check_at": "2026-11-07T10:00:12.830718+00:00",
-    "last_check_bucket_30m": 996692,
+    "last_check_at": "2026-11-07T10:30:17.281347+00:00",
+    "last_check_bucket_30m": 996693,
     "last_mode": "STOP_ONLY",
-    "stop_checks": 162
+    "stop_checks": 163
   },
-  "last_stop_check": "2026-11-07T10:00:12.830718+00:00"
+  "last_stop_check": "2026-11-07T10:30:17.281347+00:00"
 }
