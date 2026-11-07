@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-07T04:30:30.267296+00:00",
+    "kind": "AUTO_DEMOTION",
+    "title": "ATLAS PAPER demoted ATLAS Regime Portfolio AI",
+    "message": "Forward entries disabled: PROFIT_FACTOR_0.30. Replay validation continues.",
+    "priority": "high"
+  }
+]
