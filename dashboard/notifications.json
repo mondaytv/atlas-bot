@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-08T22:02:10.861064+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed ZEC",
+    "message": "Trend Pullback 4H: INTRABAR_TRAILING_STOP, P&L €-5.75 after simulated costs.",
+    "priority": "high"
+  }
+]
