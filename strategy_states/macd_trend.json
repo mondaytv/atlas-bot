@@ -21,25 +21,24 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 36,
+  "cycles": 37,
   "max_equity": 1002.9243984776699,
   "max_drawdown_pct": 0.6585063172509622,
-  "last_cycle": "2026-11-08T16:02:06.286046+00:00",
+  "last_cycle": "2026-11-08T20:02:19.185041+00:00",
   "last_signals": {
-    "BTC": 1794139200,
-    "ETH": 1794139200,
-    "XRP": 1794139200,
-    "ZEC": 1794139200,
-    "SOL": 1794139200,
-    "NEAR": 1794139200,
-    "PUMP": 1794139200,
-    "PEPE": 1794139200
+    "BTC": 1794153600,
+    "XRP": 1794153600,
+    "ETH": 1794153600,
+    "ZEC": 1794153600,
+    "SOL": 1794153600,
+    "NEAR": 1794153600,
+    "PEPE": 1794153600
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-08T16:02:06.285976+00:00",
+    "updated_at": "2026-11-08T20:02:19.184956+00:00",
     "closed_trades": 3,
     "wins": 0,
     "losses": 3,
@@ -62,7 +61,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 688,
+  "unique_market_candles": 695,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
