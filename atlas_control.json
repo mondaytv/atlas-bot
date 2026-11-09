@@ -1,6 +1,0 @@
-{
-  "paper_entries_enabled": true,
-  "risk_unlock_nonce": 0,
-  "note": "Private PAPER control: false stops new entries; increment risk_unlock_nonce only after reviewing a circuit-breaker event."
-}
-

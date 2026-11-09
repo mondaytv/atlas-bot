@@ -1,5 +1,0 @@
-.dev.vars
-.env
-.wrangler/
-node_modules/
-wrangler.local.jsonc
