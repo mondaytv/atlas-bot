@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-09T12:03:00.650592+00:00",
       "entry_candle_ts": 1794096000,
-      "high_water": 6.16445,
+      "high_water": 6.172750000000001,
       "trailing_distance": 0.9974828571428574,
-      "trailing_stop": 5.166967142857143,
+      "trailing_stop": 5.175267142857143,
       "holding_cycles": 0,
       "entry_context": {
         "close": 6.0885,
@@ -131,5 +131,5 @@
   "prior_cohort_archive_file": "pilot_archive/mean_reversion-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-09T14:32:48.764751+00:00"
+  "last_stop_check": "2026-11-09T15:02:49.355216+00:00"
 }
