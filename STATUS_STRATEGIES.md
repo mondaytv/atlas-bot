@@ -1,17 +1,17 @@
 # ATLAS — laboratorio PAPER netto dei costi
 
-Aggiornato: 2026-11-08T23:32:09.919258+00:00
+Aggiornato: 2026-11-09T00:02:34.139280+00:00
 
 Ogni modello usa un conto PAPER isolato da **€1.000**. I non validati raccolgono dati nella corsia sperimentale con size **€100** e massimo 1 posizione; i validati possono usarne 2.
 
 | Strategia | TF | Corsia | Candele nuove | Pos | Equity | Replay chiusi | Replay PnL |
 |---|---:|:---:|---:|---:|---:|---:|---:|
-| Donchian Trend 4H | 240m | PAPER_EXPERIMENTAL | 7 | 0 | €988.70 | 4 | €-32.66 |
-| Trend Pullback 4H | 240m | PAPER_EXPERIMENTAL | 7 | 0 | €973.98 | 4 | €-16.34 |
-| Volatility Breakout 4H | 240m | PAPER_EXPERIMENTAL | 7 | 0 | €996.32 | 3 | €-24.15 |
-| Momentum Daily | 1440m | PAPER_EXPERIMENTAL | 0 | 1 | €995.79 | 23 | €+101.23 |
-| Trend Daily | 1440m | PAPER_EXPERIMENTAL | 0 | 1 | €1006.41 | 25 | €+45.49 |
-| Daily Pullback | 1440m | PAPER_EXPERIMENTAL | 0 | 0 | €989.98 | 12 | €-44.49 |
-| ATLAS Regime Portfolio AI | 240m | AUTO_DEMOTED | 7 | 0 | €992.76 | 0 | €+0.00 |
+| Donchian Trend 4H | 240m | PAPER_EXPERIMENTAL | 15 | 0 | €988.70 | 0 | €+0.00 |
+| Trend Pullback 4H | 240m | AUTO_DEMOTED | 15 | 0 | €973.98 | 0 | €+0.00 |
+| Volatility Breakout 4H | 240m | PAPER_EXPERIMENTAL | 15 | 0 | €996.32 | 0 | €+0.00 |
+| Momentum Daily | 1440m | PAPER_EXPERIMENTAL | 15 | 1 | €993.67 | 17 | €-33.30 |
+| Trend Daily | 1440m | VALIDATED_FORWARD | 15 | 1 | €1004.23 | 14 | €+16.89 |
+| Daily Pullback | 1440m | PAPER_EXPERIMENTAL | 15 | 0 | €989.98 | 8 | €+13.75 |
+| ATLAS Regime Portfolio AI | 240m | AUTO_DEMOTED | 15 | 0 | €992.76 | 0 | €+0.00 |
 
 PAPER ONLY — nessun ordine reale e nessuna API privata.
