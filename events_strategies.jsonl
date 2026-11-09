@@ -919,3 +919,4 @@
 {"ts": "2026-11-09T12:32:38.245303+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 2}}
 {"ts": "2026-11-09T13:02:40.142503+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 2}}
 {"ts": "2026-11-09T13:32:41.347469+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 2}}
+{"ts": "2026-11-09T14:02:46.830670+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 2}}
