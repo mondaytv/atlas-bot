@@ -1,16 +1,1 @@
-[
-  {
-    "ts": "2026-11-09T00:02:23.778778+00:00",
-    "kind": "AUTO_DEMOTION",
-    "title": "ATLAS PAPER demoted Trend Pullback 4H",
-    "message": "Forward entries disabled: LOSS_STREAK_5,PROFIT_FACTOR_0.00. Replay validation continues.",
-    "priority": "high"
-  },
-  {
-    "ts": "2026-11-09T00:02:29.886975+00:00",
-    "kind": "PROMOTION",
-    "title": "ATLAS PAPER promoted Trend Daily",
-    "message": "Replay validation passed; forward PAPER entries are now enabled.",
-    "priority": "default"
-  }
-]
+[]
