@@ -1,0 +1,43 @@
+{
+  "version": "atlas-research-v1",
+  "paper_only": true,
+  "enabled": true,
+  "original_accounts_writable": false,
+  "auto_transfer_to_original_models": false,
+  "interval_minutes": 240,
+  "symbols": {"BTC": "XBTEUR", "ETH": "ETHEUR", "XRP": "XRPEUR", "SOL": "SOLEUR", "LINK": "LINKEUR"},
+  "initial_capital_eur": 1000.0,
+  "trade_eur": 100.0,
+  "fee_per_side": 0.008,
+  "historical_slippage_per_side": 0.0005,
+  "book_latency_buffer": 0.0002,
+  "max_spread_pct": 0.25,
+  "max_impact_pct": 0.35,
+  "min_depth_multiple": 20,
+  "min_volume_eur_24h": 500000,
+  "candidate_budget": 128,
+  "validation_budget": 12,
+  "shadow_slots": 3,
+  "warmup_bars": 60,
+  "minimum_history_bars": 660,
+  "test_bars": 140,
+  "minimum_new_holdout_bars": 140,
+  "gate": {
+    "minimum_closed_trades": 10,
+    "minimum_profit_factor": 1.15,
+    "maximum_drawdown_pct": 12,
+    "maximum_single_trade_profit_share": 0.5,
+    "maximum_single_asset_profit_share": 0.65,
+    "minimum_net_pnl_eur": 0,
+    "minimum_buy_hold_excess_eur": 0
+  },
+  "forward_gate": {"minimum_days": 28, "minimum_closed_trades": 10},
+  "research_only_kill": {"drawdown_pct": 7, "minimum_trades": 5, "loss_streak": 3, "max_observation_days": 56},
+  "recipe_space": {
+    "families": ["breakout", "trend", "pullback", "reversion"],
+    "fast": [5, 10, 20], "slow": [20, 50], "lookback": [10, 20, 40],
+    "momentum": [3, 6, 12], "rsi": [30, 40, 50],
+    "volume_filter": [false, true], "trend_filter": [false, true],
+    "stop_atr": [1.5, 2.0, 3.0], "target_atr": [3.0, 5.0, 8.0], "max_hold_bars": [12, 24, 42]
+  }
+}

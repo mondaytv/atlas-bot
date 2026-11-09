@@ -1,0 +1,40 @@
+# ATLAS autonomous research — isolated PAPER ONLY
+
+- Separate experiment; cannot read/write original account files, checkpoints or strategy controls.
+- Generates a bounded declarative grammar, not arbitrary Python/LLM-generated executable code. No paid AI service, new dependency, authenticated exchange call or real order.
+- Four entry families: breakout, trend, trend pullback, reversal. Mutates prior positive-validation parents, skips all previously tested recipe IDs, canonicalizes unused parameters and removes equivalent training trade paths.
+- V1: up to 128 recipes/epoch, top 12 by training -> validation -> 3 nominees frozen before holdout. An epoch needs 660+ common closed 4h bars across BTC/ETH/XRP/SOL/LINK EUR. Initial REST history is about 120 days; cache extends it without inventing missing candles.
+- Future epochs require at least 140 new holdout bars and free shadow slots. The previous holdout may enter subsequent training; it is never reused as a new holdout. Historical splits are chronological evidence, not genuine future validation.
+- Every attempt, recipe ID, data hash, policy hash, periods, rejected gate, behavioral duplicate and pre-holdout nomination is retained in `state.json` on **private branch `research-state`**. No deletion of failed accounts/trades. Git history preserves all checkpoints; in-file candle cache capped at 2160 bars/asset.
+- One €1000 diagnostic account per nominee, €100 order, one long-only cash position, no leverage. These balances are NOT part of the original €7000. Exploratory nominees can fail historical gates; label explicitly says NOT VALIDATED. No forced entry.
+- Historical execution: previous completed candle -> next open; explicit 0.05% slippage/side, 0.8% fee/side, stop before target if both touched; double-slippage stress. No historical bid/ask, depth or 24h ticker reconstruction is claimed.
+- Forward execution: observed public depth VWAP + original 0.02% latency buffer, 0.8% fee/side; no double counting fixed historical slippage. Same original spread/depth/volume/impact entry filters. No fallback fill without a fresh order book. Stops execute only at observed check prices, not retroactive candle prices; checks every 4 hours, not continuous execution.
+- Entire future account starts at nomination time. No entry until a candle completes after nomination. Missed runs do not backfill entries. Exit can occur at a fresh observed book even when the entry liquidity filters fail; unavailable book leaves an explicit stale/blocked position. Stops do not guarantee execution or maximum loss.
+- Future eligibility requires 28+ days, 10+ closures, positive net, PF≥1.15, max DD≤12%, single winning trade≤50%, winning asset≤65%, same-period equal-weight €100-notional buy&hold comparison, all historical gates and positive double-slippage holdout. `RESEARCH_QUALIFIED` is a research label, never authority for real trading or transfer to frozen models. Multiple testing is disclosed; no significance/profit certainty claimed.
+- Separate research-only kill: peak drawdown≥7%, or ≥5 closes and ≥3 consecutive losses; stop fresh entries, close at next available observed book, keep all evidence. Retire after 56 days, without resetting or deleting the account. These criteria do not affect original models.
+- Losses preserve entry indicators and reason. Stopped recipes enter permanent failure memory; descendants have new IDs and must repeat validation. An epoch can produce zero qualified strategies.
+- Policy is hashed into state; editing it fails closed pending an explicit migration/new experiment, never silently reinterprets old accounts.
+
+## Cloud operation
+
+`../.github/workflows/atlas-research.yml`: own concurrency, every four hours at minute 43, manual and source-change triggers, timeout 8 minutes. Normal runs aim to finish in a minute, roughly 180 Linux billed minutes/30 days at six one-minute runs/day; actual duration, reruns and shared account quota determine cost. No paid service configured. GitHub schedules may be delayed/dropped; snapshot becomes stale after eight hours. This is not a real-time SLA.
+
+1. Checkout code from `main`, private state from `research-state` (or create orphan on first run).
+2. Run deterministic offline tests, fetch only public market data, run one idempotent 4h bucket.
+3. Atomically replace the complete research `state.json`; commit state + derived reports together.
+4. Push the **existing commit** with parent compare, retries and no force/rebase/merge. On uncertain push, never rerun the engine.
+5. Mirror only `research.json` and `README.md` to **public dashboard branch `research`**, using the existing `DASHBOARD_TOKEN`. Neither original workflow nor branch `data` is touched.
+6. Always upload an independent checkpoint artifact for recovery, retention seven days. Public mirror derives from authoritative private state; mirror failure does not rerun/resimulate private accounts.
+
+Secrets are passed via checkout credential handling, never printed or written into reports. No notifications or Telegram configuration changed.
+
+## Commands
+
+```sh
+python -m unittest discover -s research/tests -v
+python -m py_compile research/atlas_research.py research/publish.py
+python research/atlas_research.py --state-dir /separate/research-state
+python research/atlas_research.py --state-dir /separate/research-state --report-only
+```
+
+Run only one writer per state directory (workflow concurrency provides this in cloud). Never use the original ATLAS root as `--state-dir`. `--report-only` makes no network calls and does not alter state.

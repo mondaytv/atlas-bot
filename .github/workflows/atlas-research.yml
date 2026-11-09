@@ -1,0 +1,105 @@
+name: ATLAS isolated autonomous PAPER research
+
+on:
+  push:
+    branches: [main]
+    paths: ["research/**", ".github/workflows/atlas-research.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "43 */4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-isolated-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout research code only
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: code
+          persist-credentials: false
+
+      - name: Checkout isolated authoritative research checkpoint
+        uses: actions/checkout@v4
+        with:
+          ref: research-state
+          path: lab-state
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate research invariants offline
+        run: |
+          python -m py_compile code/research/atlas_research.py code/research/publish.py
+          python -m unittest discover -s code/research/tests -v
+
+      - name: Generate, verify, select and run isolated future PAPER
+        run: |
+          ATLAS_RESEARCH_SOURCE_COMMIT="$(git -C code rev-parse HEAD)" \
+            python code/research/atlas_research.py --state-dir lab-state
+
+      - name: Commit and safely publish complete research checkpoint
+        working-directory: lab-state
+        run: |
+          set -euo pipefail
+          git config user.name atlas-research
+          git config user.email atlas-research@users.noreply.github.com
+          git add state.json research.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "ATLAS isolated PAPER research checkpoint"
+          fi
+          python ../code/research/publish.py research-state
+
+      - name: Checkout separate public research report branch
+        uses: actions/checkout@v4
+        with:
+          repository: mondaytv/atlas-dashboard
+          ref: research
+          token: ${{ secrets.DASHBOARD_TOKEN }}
+          path: lab-public
+          fetch-depth: 2
+
+      - name: Mirror report without touching original data branch
+        working-directory: lab-public
+        run: |
+          set -euo pipefail
+          cp ../lab-state/research.json research.json
+          cp ../lab-state/README.md README.md
+          git config user.name atlas-research
+          git config user.email atlas-research@users.noreply.github.com
+          git add research.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "ATLAS autonomous research report (separate PAPER experiment)"
+          fi
+          python ../code/research/publish.py research
+
+      - name: Preserve research recovery checkpoint and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            lab-state/state.json
+            lab-state/research.json
+            lab-state/README.md
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Add observable research summary
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f lab-state/README.md ]]; then
+            cat lab-state/README.md >> "$GITHUB_STEP_SUMMARY"
+          fi
