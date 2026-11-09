@@ -5,47 +5,8 @@
   "strategy_name": "Volatility Breakout 4H",
   "started_at": "2026-11-03T07:25:14.858678+00:00",
   "initial_capital": 1000.0,
-  "cash": 895.5200779564433,
-  "positions": {
-    "PEPE": {
-      "symbol": "PEPE",
-      "pair": "PEPEEUR",
-      "qty": 20916318.82828455,
-      "entry_price": 4.780956e-06,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-09T16:03:19.798019+00:00",
-      "entry_candle_ts": 1794225600,
-      "high_water": 4.81e-06,
-      "trailing_distance": 2.7714285714285713e-07,
-      "trailing_stop": 4.532857142857142e-06,
-      "holding_cycles": 1,
-      "entry_context": {
-        "close": 4.753e-06,
-        "rsi": 68.27033218785792,
-        "atr": 1.3857142857142856e-07,
-        "atr_pct": 2.9154518950437316,
-        "adx": 18.53351106976146,
-        "slope200": 0.13121964216691318,
-        "sma20": 4.4787e-06,
-        "sma50": 4.39542e-06,
-        "sma100": 4.29995e-06,
-        "sma200": 4.00236e-06,
-        "ema20": 4.481154727692437e-06,
-        "ema50": 4.412701178150048e-06,
-        "roc3": 4.323968393327471,
-        "roc12": 8.739418897277517,
-        "score": 2.245385632311593,
-        "spread_pct": 0.04184975936388681,
-        "buy_impact_pct": 0.04092906465789081,
-        "sell_impact_pct": 0.04092069470599258,
-        "estimated_roundtrip_cost_pct": 1.6818497593638835,
-        "required_edge_pct": 2.522774639045825
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL"
-    }
-  },
+  "cash": 989.5564307862958,
+  "positions": {},
   "trades": [
     {
       "symbol": "UNI",
@@ -58,11 +19,23 @@
       "reason": "INTRABAR_TRAILING_STOP",
       "fees": 1.5832264351326066,
       "execution_lane": "PAPER_EXPERIMENTAL"
+    },
+    {
+      "symbol": "PEPE",
+      "entry_ts": "2026-11-09T16:03:19.798019+00:00",
+      "exit_ts": "2026-11-09T22:03:25.480253+00:00",
+      "entry_price": 4.780956e-06,
+      "exit_price": 4.5320934e-06,
+      "qty": 20916318.82828455,
+      "pnl": -6.763647170147564,
+      "reason": "INTRABAR_TRAILING_STOP",
+      "fees": 1.5583576841117133,
+      "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
   "cycles": 43,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 1.2975285798704483,
+  "max_drawdown_pct": 1.3328988417935843,
   "last_cycle": "2026-11-09T20:03:16.145689+00:00",
   "last_signals": {
     "BTC": 1794240000,
@@ -120,5 +93,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-09T21:33:45.410964+00:00"
+  "last_stop_check": "2026-11-09T22:03:25.481155+00:00"
 }

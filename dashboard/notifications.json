@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": "2026-11-09T22:03:25.477536+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed PEPE",
+    "message": "Donchian Trend 4H: INTRABAR_TRAILING_STOP, P&L €-6.76 after simulated costs.",
+    "priority": "high"
+  },
+  {
+    "ts": "2026-11-09T22:03:25.480377+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed PEPE",
+    "message": "Volatility Breakout 4H: INTRABAR_TRAILING_STOP, P&L €-6.76 after simulated costs.",
+    "priority": "high"
+  }
+]
