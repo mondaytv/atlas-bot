@@ -1,0 +1,1370 @@
+{
+  "candidates": [
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -33.256914672590746,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.136488045561801,
+        "max_drawdown_pct": 2.435808758265967,
+        "net_pnl_eur": -19.0754823503363,
+        "profit_factor": 0.1938015777128557,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -19.075482350336713,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "7a0fa7b4e3f88d094d5af4994f4ad75aaaeabfbac9dbc8ae29b2cbc555a51d44",
+        "wins": 1
+      },
+      "id": "43e43e34a0f1147b6a7c",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 15.22711980015534,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.41222810741114,
+        "max_drawdown_pct": 0.5366649631971088,
+        "net_pnl_eur": 35.11628531898191,
+        "profit_factor": 10.293610286798069,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 35.11628531898134,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "f14c93ff0c8ad06da420ad0f8b70005587e806667417a7f6441bfda42da425e6",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -34.78648835719972,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.12415277391173,
+        "max_drawdown_pct": 2.5887661267268602,
+        "net_pnl_eur": -20.605056034945278,
+        "profit_factor": 0.1820339425856788,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -20.605056034945548,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "3de1fd71c566742e438d29ea433fb711a06ecceba3fb373ff53cd467e5a01f07",
+        "wins": 1
+      },
+      "id": "8cd50edffbf74724e99c",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 2.5,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 15.02953687280338,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.41063469670669,
+        "max_drawdown_pct": 0.5564232559322924,
+        "net_pnl_eur": 34.91870239162995,
+        "profit_factor": 9.782096608890999,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.91870239162954,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "4d28c7fd99d2cbc03fd0b52e4faa9e8fc71027329dcfc956a18b17a5b5ed8251",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -34.770905359210964,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.124278443250347,
+        "max_drawdown_pct": 2.5872078269279952,
+        "net_pnl_eur": -20.58947303695652,
+        "profit_factor": 0.1821466191540357,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -20.589473036956917,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "323f0bdf431e62afae53aaaef032eec3543c5bd543ef29a950beb205ce9be346",
+        "wins": 1
+      },
+      "id": "d023c0806385e8e73b3d",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 2.75,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.831953945451648,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40904128600224,
+        "max_drawdown_pct": 0.576181548667476,
+        "net_pnl_eur": 34.72111946427822,
+        "profit_factor": 9.319012961687976,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.72111946427772,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "bf2c90125d7eb55044292e5b9d732d701389868d123639adcc23f3b199a13709",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -31.23020576014691,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.539929246468606,
+        "max_drawdown_pct": 2.233137867021584,
+        "net_pnl_eur": -17.048773437892464,
+        "profit_factor": 0.21195696350613155,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -17.048773437892805,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "e599a55cf60a21f3534cc80ea219a358523627f4acc683caaea4191087116714",
+        "wins": 1
+      },
+      "id": "9ba49da448a9bbc0cb50",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.684945621290769,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.407855735000943,
+        "max_drawdown_pct": 0.5366649631971088,
+        "net_pnl_eur": 34.57411114011734,
+        "profit_factor": 8.396642596218413,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.574111140116926,
+        "single_asset_profit_share": 0.4063686857380126,
+        "single_trade_profit_share": 0.4063686857380126,
+        "trade_fingerprint": "c6450834ce9199c914efef82a5ad71fe7e7a75a683ce0dad048665b2ad8227f5",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -29.901814345177662,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.550642080460294,
+        "max_drawdown_pct": 2.233137867021584,
+        "net_pnl_eur": -15.720382022923218,
+        "profit_factor": 0.27051097715228606,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -15.720382022923488,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "ed2d4749d7796a229dd34779d83eb0c2e74d91ced3fb6f4b7e37ba4f5278b86e",
+        "wins": 2
+      },
+      "id": "7946f55e029652b70671",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.639148590463453,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.407486404107175,
+        "max_drawdown_pct": 0.5366649631971088,
+        "net_pnl_eur": 34.52831410929002,
+        "profit_factor": 8.386844968518735,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.52831410928954,
+        "single_asset_profit_share": 0.40684341122854134,
+        "single_trade_profit_share": 0.40684341122854134,
+        "trade_fingerprint": "094b99ca771d1eab306cd7eedcd58110c437e9a8954ec2deac2a8451888fb31c",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -35.98422851377885,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.114493579100609,
+        "max_drawdown_pct": 2.7085401423847855,
+        "net_pnl_eur": -21.802796191524408,
+        "profit_factor": 0.1737716055503088,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -21.80279619152465,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "1bf627cd1fb756920ea5cdd8e2c01f2f78b5dba87ab8f041a66646a932a494ca",
+        "wins": 1
+      },
+      "id": "23d20186cc8a3be3ca0f",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 3.0,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.634371018099916,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40744787529779,
+        "max_drawdown_pct": 0.5959398414026484,
+        "net_pnl_eur": 34.523536536926485,
+        "profit_factor": 8.897792211758906,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.52353653692592,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "155d3d038a68769e5c1bc4ec4336bbe9888a165a0f04e9ecff476ef8042201e6",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -32.89147843990535,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.526531886147975,
+        "max_drawdown_pct": 2.3992651349974303,
+        "net_pnl_eur": -18.710046117650904,
+        "profit_factor": 0.1968417289688012,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -18.710046117651217,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "1bcc5397f8cd42f1566e863a887beeedac8b516291206a27bb3c710455cb2536",
+        "wins": 1
+      },
+      "id": "a29cf882b059570bb1c0",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.5,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.48736269393881,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.406262324296492,
+        "max_drawdown_pct": 0.5564232559322924,
+        "net_pnl_eur": 34.37652821276538,
+        "profit_factor": 8.056110207529752,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.37652821276512,
+        "single_asset_profit_share": 0.4063686857380126,
+        "single_trade_profit_share": 0.4063686857380126,
+        "trade_fingerprint": "85dd95b500ac677d4faf18b8de0608ff7fa67a6f5b389a85270ac163d42424a2",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -31.563087024936102,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.537244720139663,
+        "max_drawdown_pct": 2.3992651349974303,
+        "net_pnl_eur": -17.381654702681658,
+        "profit_factor": 0.2511498965879156,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -17.3816547026819,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "85f43d44b6d330e232bce0af4957970a8d3dce632656de58c95ef4b8807cc378",
+        "wins": 2
+      },
+      "id": "6054f57780fbe299a7c1",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.5,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.441565663111493,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.405892993402723,
+        "max_drawdown_pct": 0.5564232559322924,
+        "net_pnl_eur": 34.33073118193806,
+        "profit_factor": 8.046709930262205,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.330731181937736,
+        "single_asset_profit_share": 0.40684341122854134,
+        "single_trade_profit_share": 0.40684341122854134,
+        "trade_fingerprint": "d56e9d6788455788aac309bdb3c39cb91a88c5afeb77140122ae58a3cfeb4b15",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -37.19755166834651,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.104708714950867,
+        "max_drawdown_pct": 2.8298724578415535,
+        "net_pnl_eur": -23.01611934609207,
+        "profit_factor": 0.16613289524030567,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -23.016119346092424,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "6fe9ccc79c2a1f093e65fb9ef91bfdc92e43f6b296857dc42057b69110a0113f",
+        "wins": 1
+      },
+      "id": "d03b177637254e880e58",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 3.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.436788090747957,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40585446459334,
+        "max_drawdown_pct": 0.615698134137832,
+        "net_pnl_eur": 34.325953609574526,
+        "profit_factor": 8.513003220127189,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.3259536095741,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "69059398fb0495503b7d0876530903746b3edae02d5c9432897080b8b4a01630",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -27.462867424019613,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.957407781437376,
+        "max_drawdown_pct": 1.8564040334088538,
+        "net_pnl_eur": -13.281435101765169,
+        "profit_factor": 0.25664910628748294,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -13.281435101765382,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "1e69bcff10ccdc87ae467c9e92d71b617b6f36429d4162ce3e3c75da01fec6b8",
+        "wins": 1
+      },
+      "id": "b4f72ef1c12046ae1add",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.75,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.289779766587078,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.404668913592044,
+        "max_drawdown_pct": 0.576181548667476,
+        "net_pnl_eur": 34.17894528541365,
+        "profit_factor": 7.742122395994743,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.178945285413306,
+        "single_asset_profit_share": 0.4063686857380126,
+        "single_trade_profit_share": 0.4063686857380126,
+        "trade_fingerprint": "8dedd23eaef806fec194cb6de7e7e16aa9aea78056bad35fc7d524626a1a08c5",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -26.134476009050367,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.968120615429064,
+        "max_drawdown_pct": 1.8564040334088538,
+        "net_pnl_eur": -11.953043686795922,
+        "profit_factor": 0.3278204370217358,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -11.953043686796065,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "5c30733d654373677ff5e424f3f601bd0e1a3fa349191bee8edea63a8c370cb1",
+        "wins": 2
+      },
+      "id": "bc43d7548dd82aecdf6a",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 2.75,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.243982735759761,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.404299582698275,
+        "max_drawdown_pct": 0.576181548667476,
+        "net_pnl_eur": 34.13314825458633,
+        "profit_factor": 7.733088495602762,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.13314825458592,
+        "single_asset_profit_share": 0.40684341122854134,
+        "single_trade_profit_share": 0.40684341122854134,
+        "trade_fingerprint": "4348df29e298556fbbc7d3aae7d83c8daff28f003f638b917ebcba582d350bf8",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -25.658063684244134,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.197769101919436,
+        "max_drawdown_pct": 2.390694545218641,
+        "net_pnl_eur": -11.47663136198969,
+        "profit_factor": 0.48472149520038227,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -11.476631361989888,
+        "single_asset_profit_share": 0.8847793054265923,
+        "single_trade_profit_share": 0.8847793054265923,
+        "trade_fingerprint": "a6f63bf2b77a64b99a46444fc49cde1a6be42c7e7d36d903369f1a8a7a81ebbc",
+        "wins": 2
+      },
+      "id": "3439afa3a6d8bc15f918",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "trend",
+        "fast": 20,
+        "max_hold_bars": 21,
+        "momentum": 6,
+        "slow": 40,
+        "stop_atr": 1.5,
+        "target_atr": 5.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.773364559195631,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 13,
+        "fees_eur": 21.247278468371142,
+        "max_drawdown_pct": 1.1612767762707477,
+        "net_pnl_eur": 34.6625300780222,
+        "profit_factor": 2.9476944520583266,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.66253007802182,
+        "single_asset_profit_share": 0.594943510021065,
+        "single_trade_profit_share": 0.24153337215983928,
+        "trade_fingerprint": "bb5a71f59beee5df7d39d149d0eb6d8be0d5da0f95f6aa5fc051f07b7fbda88e",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -38.4108748229144,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.094923850801127,
+        "max_drawdown_pct": 2.9512047732983437,
+        "net_pnl_eur": -24.229442500659957,
+        "profit_factor": 0.15913747685031762,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -24.22944250066017,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "1e1478ab5766a3579a42f774d97c40487845c25ce806711757b378c38f5515b1",
+        "wins": 1
+      },
+      "id": "8fd54a55ccb08e46f131",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 3.5,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.239205163396225,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.404261053888888,
+        "max_drawdown_pct": 0.6354564268730156,
+        "net_pnl_eur": 34.128370682222794,
+        "profit_factor": 8.16011539150967,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.12837068222228,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "c7a6b8379371055d6ba5975ff9373b09263abf3e2d00b307754275d0c2321660",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -28.974231786697636,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.558122584964163,
+        "max_drawdown_pct": 2.055196700009576,
+        "net_pnl_eur": -14.792799464443192,
+        "profit_factor": 0.23663241560473777,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -14.792799464443675,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "e48a157044a8f26900babdd03df34d22704c493f1f29a41e5fff7fc8a0141509",
+        "wins": 1
+      },
+      "id": "de3aea914c3d7c9c54d6",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 21,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.128433692713504,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.403367735576932,
+        "max_drawdown_pct": 0.5366649631971088,
+        "net_pnl_eur": 34.01759921154007,
+        "profit_factor": 7.974783028145688,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.01759921153959,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "7ecba381cf7f4ba2b5c882f1f0ed49ede132d33e387b18a0d0e36d43d1dcc9af",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -28.62956885871953,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.947998898899474,
+        "max_drawdown_pct": 1.973074176878853,
+        "net_pnl_eur": -14.448136536465086,
+        "profit_factor": 0.2409173682601645,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -14.44813653646527,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "efa6a1e96a5abd616a46a7189a2fb1efc581f2ec4759d5d736572c4fb927a159",
+        "wins": 1
+      },
+      "id": "343d92a5e29ba4155fe8",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 3.0,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.092196839235346,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.403075502887592,
+        "max_drawdown_pct": 0.5959398414026484,
+        "net_pnl_eur": 33.981362358061915,
+        "profit_factor": 7.45169185835738,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.9813623580615,
+        "single_asset_profit_share": 0.4063686857380126,
+        "single_trade_profit_share": 0.4063686857380126,
+        "trade_fingerprint": "f940d2112150dbe6fa272078f99d06c5f407baf6ab833b429f84e3066023f35c",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -27.301177443750284,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.958711732891162,
+        "max_drawdown_pct": 1.973074176878853,
+        "net_pnl_eur": -13.11974512149584,
+        "profit_factor": 0.3076365650533347,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -13.119745121495953,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "fc2cc41927a1813db2c69bfa326d520219d70815cf97f043077a9b8063b6403b",
+        "wins": 2
+      },
+      "id": "766f49a688de8c8d4139",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 3.0,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.04639980840803,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.402706171993824,
+        "max_drawdown_pct": 0.5959398414026484,
+        "net_pnl_eur": 33.9355653272346,
+        "profit_factor": 7.442996847021088,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.935565327234116,
+        "single_asset_profit_share": 0.40684341122854134,
+        "single_trade_profit_share": 0.40684341122854134,
+        "trade_fingerprint": "12a2894f240014036891f20f58092ae7c6fad0ccb3e79e410df44001a1b4ef09",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -29.362130568197962,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.167897594790775,
+        "max_drawdown_pct": 2.582420024655563,
+        "net_pnl_eur": -15.180698245943518,
+        "profit_factor": 0.3584091479143526,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -15.180698245943987,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "3389a4316a17143a93eec9b1012d1f6e800a78558aa13168d809ec65e37ab784",
+        "wins": 1
+      },
+      "id": "caef68029fc060218d4e",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 10,
+        "max_hold_bars": 18,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": true,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.008261629251098,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40239860603288,
+        "max_drawdown_pct": 0.6069943658248866,
+        "net_pnl_eur": 33.89742714807767,
+        "profit_factor": 7.7830140410134,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.897427148077114,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "d3c5b3838ed5324596f70c711e0d9dbcfac8c4c87578f2c0a78f8b4efb8be45d",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -32.09550961075164,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.532950989608892,
+        "max_drawdown_pct": 2.319668252082052,
+        "net_pnl_eur": -17.914077288497197,
+        "profit_factor": 0.20380539633367722,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -17.914077288497396,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "59c2c27fe697fb71684f196e619acee0fabab96e885e8e9871b5cf9328176a2c",
+        "wins": 1
+      },
+      "id": "57dd4a2281f9325fb489",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 3.75,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.041622236044265,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40266764318444,
+        "max_drawdown_pct": 0.6552147196081992,
+        "net_pnl_eur": 33.930787754870835,
+        "profit_factor": 7.8353194532394905,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.930787754870465,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "d1df4e45d451f6d77855691051d1cc2b62c9a8d4a28baa3f5ec8f8d7ea8c8745",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -30.176992786246082,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.548422899483935,
+        "max_drawdown_pct": 2.1754727999644174,
+        "net_pnl_eur": -15.995560463991637,
+        "profit_factor": 0.22280360300865248,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -15.99556046399205,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "997f0872f3cf72b3e5086a7d611a9aae792fa1eda5590b43efa9234778b0c171",
+        "wins": 1
+      },
+      "id": "eaffdebd46db08a9ae8f",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 21,
+        "stop_atr": 2.5,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 13.930850765361544,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.401774324872484,
+        "max_drawdown_pct": 0.5564232559322924,
+        "net_pnl_eur": 33.820016284188114,
+        "profit_factor": 7.664292381602738,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.82001628418779,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "523d93d5ac1e9d31b838b96c4f696f1886e976a841208ebe8aed70ae2e23ff4d",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -30.696181686865238,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.157139118027331,
+        "max_drawdown_pct": 2.3125746011903425,
+        "net_pnl_eur": -16.514749364610793,
+        "profit_factor": 0.26089394546437805,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -16.514749364611077,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "1e162859402e29222066aa589eba8b291e0ec2237d6c03eca72f35bb4062dd6b",
+        "wins": 2
+      },
+      "id": "bebe50f6da7b18e3aa97",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 18,
+        "stop_atr": 2.25,
+        "target_atr": 4.5,
+        "trend_filter": true,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 13.962464598423782,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40202927513911,
+        "max_drawdown_pct": 0.6069943658248866,
+        "net_pnl_eur": 33.85163011725035,
+        "profit_factor": 7.773849867526667,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.85163011724973,
+        "single_asset_profit_share": 0.4105462812848335,
+        "single_trade_profit_share": 0.4105462812848335,
+        "trade_fingerprint": "d622b0ad6c9c40a913bc441d9962533314408174cb7e6adb1aac241d1d92380e",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -29.79627029341922,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.938590016361572,
+        "max_drawdown_pct": 2.0897443203488297,
+        "net_pnl_eur": -15.614837971164775,
+        "profit_factor": 0.2270028474603123,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -15.61483797116506,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "171c9aa11301b49e781c49e9363ecfd1ba160efb37fc08f82e4c88eb234f9535",
+        "wins": 1
+      },
+      "id": "3bf9c92d1277d1757979",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 3.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 13.894613911883386,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.401482092183144,
+        "max_drawdown_pct": 0.615698134137832,
+        "net_pnl_eur": 33.783779430709956,
+        "profit_factor": 7.182263335369452,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.783779430709686,
+        "single_asset_profit_share": 0.4063686857380126,
+        "single_trade_profit_share": 0.4063686857380126,
+        "trade_fingerprint": "c3f4097b157d7d9e9a359d5eacfeb06453e235ac61c8c0f254e7c71a3ffa3e6b",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -28.467878878449973,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 5,
+        "fees_eur": 7.94930285035326,
+        "max_drawdown_pct": 2.0897443203488297,
+        "net_pnl_eur": -14.286446556195529,
+        "profit_factor": 0.28979397839153936,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -14.286446556195742,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 0.7866139882517196,
+        "trade_fingerprint": "adc525144d1d3d25d047d2b7a0fc011ddb693d778a737c05c4a009228580a73a",
+        "wins": 2
+      },
+      "id": "3e5efc52111011a5b3fa",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 12,
+        "max_hold_bars": 36,
+        "stop_atr": 3.25,
+        "target_atr": 4.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 13.84881688105607,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.401112761289372,
+        "max_drawdown_pct": 0.615698134137832,
+        "net_pnl_eur": 33.73798239988264,
+        "profit_factor": 7.173882706874833,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.7379823998823,
+        "single_asset_profit_share": 0.40684341122854134,
+        "single_trade_profit_share": 0.40684341122854134,
+        "trade_fingerprint": "4490047bf6ba7a1b9a6eb43c70fb20bc2a8cd487e16510e560136fd37cb921c3",
+        "wins": 8
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -21.49219351422372,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 6,
+        "fees_eur": 9.61846160329057,
+        "max_drawdown_pct": 1.978049165238449,
+        "net_pnl_eur": -7.310761191969277,
+        "profit_factor": 0.5962423674484755,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -7.31076119196949,
+        "single_asset_profit_share": 0.8847793054265923,
+        "single_trade_profit_share": 0.8847793054265923,
+        "trade_fingerprint": "40d0e7ff6266e360c129a0c6f49026dd5fe77e07c11428a77b62a3af8a150291",
+        "wins": 2
+      },
+      "id": "bd7fe3e1cf3a64395780",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "trend",
+        "fast": 20,
+        "max_hold_bars": 21,
+        "momentum": 6,
+        "slow": 40,
+        "stop_atr": 1.75,
+        "target_atr": 5.5,
+        "trend_filter": false,
+        "volume_filter": true,
+        "volume_ratio": 1.25
+      },
+      "screen": {
+        "buy_hold_excess_eur": 14.370736759143444,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 12,
+        "fees_eur": 19.631128244177177,
+        "max_drawdown_pct": 1.1411441391404598,
+        "net_pnl_eur": 34.25990227797001,
+        "profit_factor": 2.8824819413570597,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 34.25990227796967,
+        "single_asset_profit_share": 0.594943510021065,
+        "single_trade_profit_share": 0.24153337215983928,
+        "trade_fingerprint": "ae95c6f44788ff7ac2fac9cb2725544cd15a5197bf90bdaeb5d70ffc16b6f216",
+        "wins": 7
+      }
+    },
+    {
+      "historical_recheck": {
+        "buy_hold_excess_eur": -30.89170425280694,
+        "buy_hold_pnl_eur": 14.181432322254443,
+        "closed_trades": 7,
+        "fees_eur": 11.155562323140703,
+        "max_drawdown_pct": 2.735377393116456,
+        "net_pnl_eur": -16.710271930552494,
+        "profit_factor": 0.336646538297482,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": -16.71027193055282,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "e6c8808fb0a03ddd79b4fa02bedd2e3460a3f3d8e2c14e9364eade5d2380cd4b",
+        "wins": 1
+      },
+      "id": "19fe2a2f88727d0f384a",
+      "recheck_gates": {
+        "checks": {
+          "beats_buy_hold": false,
+          "drawdown": true,
+          "minimum_closed_trades": false,
+          "positive_net_pnl": false,
+          "profit_factor": false,
+          "single_asset": false,
+          "single_trade": false
+        },
+        "passed": false,
+        "status": "INSUFFICIENT_SAMPLE"
+      },
+      "recipe": {
+        "family": "breakout",
+        "lookback": 10,
+        "max_hold_bars": 18,
+        "stop_atr": 2.5,
+        "target_atr": 4.5,
+        "trend_filter": true,
+        "volume_filter": true,
+        "volume_ratio": 1.5
+      },
+      "screen": {
+        "buy_hold_excess_eur": 13.810678701899366,
+        "buy_hold_pnl_eur": 19.88916551882657,
+        "closed_trades": 10,
+        "fees_eur": 16.40080519532843,
+        "max_drawdown_pct": 0.6267526585600813,
+        "net_pnl_eur": 33.699844220725936,
+        "profit_factor": 7.48699939872206,
+        "profit_factor_no_losses": false,
+        "realized_pnl_eur": 33.69984422072531,
+        "single_asset_profit_share": 0.41006288021087917,
+        "single_trade_profit_share": 0.41006288021087917,
+        "trade_fingerprint": "03a63c6dea1032415498d66e6a66698b4c6b4cec49c04344702de950944bb2d0",
+        "wins": 7
+      }
+    }
+  ],
+  "candidates_rechecked": 24,
+  "distinct_entry_paths_with_signals": 518,
+  "distinct_trade_fingerprints": 1165123,
+  "elapsed_seconds": 4.073,
+  "epoch": 1,
+  "epoch_dataset_hash": "1d88ddc93aac262307afce138ab43c411a9b410f42a0eac01b8c4db8069de8f6",
+  "executed_simulations": 2121728,
+  "generated_at": "2026-11-10T18:01:53.670809+00:00",
+  "mode": "PAPER_HISTORICAL_SCREEN_ONLY",
+  "passed_historical_recheck": 0,
+  "policy_hash": "e1ef85343f301bb391dda46e4d39325987bde3463ab1fded23133b1e32f1efff",
+  "raw_parameter_grid": 4718592,
+  "recheck_from": "2026-09-02T08:00:00+00:00",
+  "recheck_to": "2026-09-23T08:00:00+00:00",
+  "screen_from": "2026-07-22T04:00:00+00:00",
+  "screen_to": "2026-09-02T04:00:00+00:00",
+  "training_input_hash": "144943c9bf09c710d3c3a5224ffa23fd37583c4a3d454d83e867645b465c9744",
+  "version": "atlas-screen-v1"
+}
