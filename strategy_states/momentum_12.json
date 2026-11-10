@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-06T00:29:10.186093+00:00",
       "entry_candle_ts": 1793836800,
-      "high_water": 4.81e-06,
+      "high_water": 4.9795e-06,
       "trailing_distance": 1.0687285714285718e-06,
-      "trailing_stop": 3.741271428571428e-06,
+      "trailing_stop": 3.910771428571429e-06,
       "holding_cycles": 4,
       "entry_context": {
         "close": 4.262e-06,
@@ -61,7 +61,7 @@
     }
   ],
   "cycles": 47,
-  "max_equity": 1003.0625412162055,
+  "max_equity": 1006.1830924523323,
   "max_drawdown_pct": 1.2492019581167708,
   "last_cycle": "2026-11-10T12:03:53.645904+00:00",
   "last_signals": {
@@ -117,5 +117,5 @@
   "prior_cohort_archive_file": "pilot_archive/momentum_12-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-10T14:33:45.858644+00:00"
+  "last_stop_check": "2026-11-10T15:03:52.959031+00:00"
 }

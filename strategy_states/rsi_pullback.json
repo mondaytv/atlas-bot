@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-03T07:25:34.429823+00:00",
       "entry_candle_ts": 1793577600,
-      "high_water": 4.925e-06,
+      "high_water": 4.9795e-06,
       "trailing_distance": 1.0060285714285715e-06,
-      "trailing_stop": 3.918971428571429e-06,
+      "trailing_stop": 3.973471428571429e-06,
       "holding_cycles": 7,
       "entry_context": {
         "close": 4.26e-06,
@@ -48,7 +48,7 @@
   },
   "trades": [],
   "cycles": 47,
-  "max_equity": 1012.3569254527408,
+  "max_equity": 1017.0935066772173,
   "max_drawdown_pct": 1.3835560463496475,
   "last_cycle": "2026-11-10T12:03:55.707355+00:00",
   "last_signals": {
@@ -104,5 +104,5 @@
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-10T14:33:45.859452+00:00"
+  "last_stop_check": "2026-11-10T15:03:52.960085+00:00"
 }
