@@ -150,6 +150,47 @@ jobs:
           fi
           python ../code/research/publish.py research
 
+      - name: Package read-only input for the public five-minute screening runner
+        id: screening-input
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+
+          state = json.loads(Path("lab-state/state.json").read_text())
+          if not state["epochs"]:
+              raise SystemExit(0)
+          policy = json.loads(Path("code/research/policy.json").read_text())
+          epoch = state["epochs"][-1]
+          start, end = epoch["train"]
+          start -= policy["warmup_bars"] * policy["interval_minutes"] * 60
+          root = Path("screening-input")
+          root.mkdir()
+          for name in ("atlas_research.py", "screen_research.py", "policy.json"):
+              shutil.copyfile(Path("code/research") / name, root / name)
+          # Candles are public market observations. Keep positions and account state out of this bundle.
+          (root / "input.json").write_text(json.dumps({
+              "policy_hash": state["policy_hash"],
+              "epochs": [{key: epoch[key] for key in ("id", "dataset_hash", "train")}],
+              "cache": {asset: [row for row in rows if start <= row["t"] <= end]
+                        for asset, rows in state["cache"].items()},
+          }, separators=(",", ":")))
+          PY
+
+      - name: Publish private input artifact for the screening runner
+        if: ${{ steps.screening-input.outcome == 'success' && hashFiles('screening-input/input.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-screening-input
+          path: screening-input/
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Preserve research recovery checkpoint and summary
         if: always()
         uses: actions/upload-artifact@v4
