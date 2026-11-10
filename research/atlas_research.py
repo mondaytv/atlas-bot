@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 
 SCHEMA = 1
 PERIODS = (3, 5, 6, 10, 12, 20, 40, 50)
+SCREENING_SHADOW_SLOTS = 1
 
 
 def digest(value):
@@ -198,7 +199,7 @@ def generate(p, epoch, parents=(), excluded=()):
 def signal(recipe, f):
     if "atr" not in f or f["atr"] <= 0:
         return False
-    if recipe["volume_filter"] and f["v"] <= f["volume_ma"]:
+    if recipe["volume_filter"] and f["v"] <= f["volume_ma"] * recipe.get("volume_ratio", 1):
         return False
     if recipe["trend_filter"] and f["c"] <= f["sma50"]:
         return False
@@ -558,7 +559,118 @@ def update_benchmark(a, books, now, p):
         a["buy_hold_pnl_eur"] = None
 
 
-def cycle(state, incoming, books, now, p, errors=None):
+def screening_recipe_key(recipe):
+    normalized = canonical(recipe)
+    if normalized["volume_filter"]:
+        normalized["volume_ratio"] = float(recipe.get("volume_ratio", 1))
+    normalized["stop_atr"] = float(normalized["stop_atr"])
+    normalized["target_atr"] = float(normalized["target_atr"])
+    return digest(normalized)
+
+
+def valid_screening_recipe(recipe):
+    try:
+        if set(recipe) != set(canonical(recipe)) | {"volume_ratio"}:
+            return False
+        if type(recipe["trend_filter"]) is not bool or type(recipe["volume_filter"]) is not bool:
+            return False
+        ratio = recipe["volume_ratio"]
+        if type(ratio) not in (int, float) or ratio not in (0, 1, 1.25, 1.5) or recipe["volume_filter"] != (ratio > 0):
+            return False
+        stop, target = recipe["stop_atr"], recipe["target_atr"]
+        hold = recipe["max_hold_bars"]
+        if (type(stop) not in (int, float) or not 1 <= stop <= 4.75 or
+                type(target) not in (int, float) or not 2 <= target <= 9.5 or
+                type(hold) is not int or not 6 <= hold <= 72):
+            return False
+        for key in ("fast", "slow", "lookback", "momentum"):
+            if key in recipe and (type(recipe[key]) is not int or recipe[key] not in PERIODS):
+                return False
+        if "fast" in recipe and recipe["fast"] >= recipe["slow"]:
+            return False
+        return "rsi" not in recipe or (type(recipe["rsi"]) is int and 20 <= recipe["rsi"] <= 50)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def eligible_screening_rows(state, result, now, p):
+    """Only admit candidates from the authoritative epoch and its frozen recipe."""
+    if not isinstance(result, dict) or not state["epochs"]:
+        return None
+    epoch = state["epochs"][-1]
+    if (result.get("version") != "atlas-screen-v1" or result.get("mode") != "PAPER_HISTORICAL_SCREEN_ONLY" or
+            result.get("epoch") != epoch["id"] or result.get("epoch_dataset_hash") != epoch["dataset_hash"] or
+            result.get("policy_hash") != state["policy_hash"]):
+        return None
+    try:
+        screen_start, screen_end, recheck_start, recheck_end, screened_at = [
+            datetime.fromisoformat(result[key]).timestamp()
+            for key in ("screen_from", "screen_to", "recheck_from", "recheck_to", "generated_at")
+        ]
+        if not epoch["train"][0] <= screen_start < screen_end < recheck_start < recheck_end <= epoch["train"][1]:
+            return None
+        if not recheck_end + p["interval_minutes"] * 60 <= screened_at <= now:
+            return None
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return None
+    rows = result.get("candidates")
+    if not isinstance(rows, list) or len(rows) > 24:
+        return None
+    eligible = []
+    for row in rows:
+        try:
+            recipe = row["recipe"]
+            if not valid_screening_recipe(recipe) or row["id"] != digest(recipe)[:20]:
+                continue
+            initial = gates(row["screen"], p)["checks"]
+            if not all(initial[key] for key in ("minimum_closed_trades", "positive_net_pnl", "profit_factor", "drawdown")):
+                continue
+            if row["recheck_gates"]["passed"] is not True or not gates(row["historical_recheck"], p)["passed"]:
+                continue
+            # Keep screening's shortlist order. Recheck is a gate, not a new ranking.
+            eligible.append(row)
+        except (KeyError, TypeError, ValueError):
+            continue
+    return eligible
+
+
+def advance_screening_paper(state, screening, market, books, now, p):
+    accounts = state.setdefault("screening_shadow", {})
+    for record in accounts.values():
+        a = record["account"]
+        if a["status"] in {"RETIRED", "RESEARCH_STOPPED"} and not a["position"]:
+            continue
+        forward_status(a, p, now)
+        forward_step(a, record["recipe"], market, books, now, p)
+        update_benchmark(a, books, now, p)
+        forward_status(a, p, now)
+    occupied = sum(record["account"]["status"] not in {"RETIRED", "RESEARCH_STOPPED"} or
+                   bool(record["account"]["position"]) for record in accounts.values())
+    if occupied >= SCREENING_SHADOW_SLOTS:
+        return "ACTIVE"
+    rows = eligible_screening_rows(state, screening, now, p)
+    if rows is None:
+        return "WAITING_FOR_SCREENING"
+    if not rows:
+        return "NO_ELIGIBLE_CANDIDATE"
+    tried = {screening_recipe_key(record["recipe"]) for record in accounts.values()}
+    tried.update(screening_recipe_key(state["candidates"][cid]["recipe"]) for cid in state["shadow"])
+    for row in rows:
+        if screening_recipe_key(row["recipe"]) in tried:
+            continue
+        a = account(p, now)
+        update_benchmark(a, books, now, p)
+        if not a["benchmark_start"]:
+            return "WAITING_FOR_FRESH_BOOK"
+        accounts["screen:" + row["id"]] = {
+            "account": a, "recipe": row["recipe"], "epoch": screening["epoch"],
+            "validation": row["screen"], "holdout": row["historical_recheck"],
+        }
+        return "ACTIVE"
+    return "ALREADY_TESTED"
+
+
+def cycle(state, incoming, books, now, p, errors=None, screening=None):
     validate_policy(p)
     if state["schema"] != SCHEMA or state["policy_hash"] != digest(p):
         raise ValueError("Policy/schema changed: explicit migration/new experiment required; no reset")
@@ -612,6 +724,7 @@ def cycle(state, incoming, books, now, p, errors=None):
             for a in state["shadow"].values():
                 if a["started_at"] == now:
                     update_benchmark(a, books, now, p)
+    state["screening_paper_status"] = advance_screening_paper(state, screening, market, books, now, p)
     state["cycles"] += 1
     state["last_bucket"] = bucket
     state["generated_at"] = iso(now)
@@ -619,7 +732,7 @@ def cycle(state, incoming, books, now, p, errors=None):
     return True
 
 
-def report(state, p):
+def report(state, p, screening=None, now=None):
     shadows = []
     for cid, a in state["shadow"].items():
         row = state["candidates"][cid]
@@ -631,6 +744,21 @@ def report(state, p):
                         "benchmark_available": a.get("buy_hold_pnl_eur") is not None,
                         "validation": row["validation"], "validation_gate": row["validation_gate"],
                         "holdout": row["holdout"], "holdout_gate": row["holdout_gate"], "stop_reason": a.get("stop_reason")})
+    screening_accounts = []
+    for cid, row in state.get("screening_shadow", {}).items():
+        a = row["account"]
+        screening_accounts.append({
+            "id": cid, "source": "MASS_SCREENING", "epoch": row["epoch"], "recipe": row["recipe"],
+            "historical_eligible": True, "status": a["status"], "started_at": iso(a["started_at"]),
+            "last_action": a["last_action"], "position": a["position"], "equity_eur": a["equity"],
+            "equity_stale": a.get("equity_stale", False), "trades": a["trades"],
+            "forward": metrics(a, p, a.get("buy_hold_pnl_eur")), "stop_reason": a.get("stop_reason"),
+            "validation": row["validation"], "validation_gate": gates(row["validation"], p),
+            "holdout": row["holdout"], "holdout_gate": gates(row["holdout"], p),
+        })
+    screening_status = state.get("screening_paper_status", "WAITING_FOR_SCREENING")
+    if screening_status == "WAITING_FOR_SCREENING" and now is not None and eligible_screening_rows(state, screening, now, p) == []:
+        screening_status = "NO_ELIGIBLE_CANDIDATE"
     trial_counts = {}
     for row in state["candidates"].values():
         status = row["status"]
@@ -642,6 +770,7 @@ def report(state, p):
             "historical_eligible": sum(r.get("historical_eligible", False) for r in state["candidates"].values()),
             "research_qualified": sum(a["status"] == "RESEARCH_QUALIFIED" for a in state["shadow"].values()),
             "shadow": shadows, "failure_memory": state["failure_memory"], "errors": state["errors"],
+            "screening_paper": {"status": screening_status, "slots": SCREENING_SHADOW_SLOTS, "accounts": screening_accounts},
             "candle_revisions": state["candle_revisions"], "stale_after_minutes": p["interval_minutes"] * 2,
             "warnings": ["Not included in the seven original accounts or their equity.",
                          "Historical spreads/order books unavailable; replay uses explicit slippage assumptions.",
@@ -660,6 +789,11 @@ def markdown(r):
     for row in r["shadow"]:
         label = "Idonea storica" if row["historical_eligible"] else "Esplorativa non validata"
         lines.append(f"| `{row['id']}` | {row['recipe']['family']} | {label} · {statuses[row['status']]} | {row['holdout']['closed_trades']} / €{row['holdout']['net_pnl_eur']:+.2f} | {row['forward']['closed_trades']} / €{row['forward']['net_pnl_eur']:+.2f} | `{row['last_action']}` |")
+    screen = r["screening_paper"]
+    lines += ["", "## Conto PAPER dello screening massivo", "",
+              f"Stato: `{screen['status']}` · slot dedicati: {screen['slots']}"]
+    for row in screen["accounts"]:
+        lines.append(f"- `{row['id']}` · {statuses[row['status']]} · {row['forward']['closed_trades']} chiusure PAPER · ultima attività `{row['last_action']}`")
     lines += ["", "Il ciclo è previsto ogni quattro ore. Se lo snapshot ha più di otto ore, consideralo non aggiornato.",
               "", "Il backtest stima lo slippage. Il PAPER successivo usa il book osservato al momento del controllo.",
               "I risultati vanno confrontati con i costi e il benchmark. Provare molte ricette aumenta la probabilità di trovare risultati positivi per caso."]
@@ -684,16 +818,20 @@ def main():
     state_path = root / "state.json"
     now = int(time.time())
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else initial_state(p, now)
+    try:
+        screening = json.loads((root / "screening.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        screening = None
     if not args.report_only:
         candles, books, errors = collect(p, now)
         if not candles:
             raise SystemExit("No market data; existing research checkpoint preserved")
-        updated = cycle(state, candles, books, int(time.time()), p, errors)
+        updated = cycle(state, candles, books, int(time.time()), p, errors, screening)
         if updated:
             atomic_json(state_path, state)
     if state["policy_hash"] != digest(p):
         raise SystemExit("Policy mismatch; no report generated")
-    r = report(state, p)
+    r = report(state, p, screening, time.time())
     atomic_json(root / "research.json", r)
     (root / "README.md").write_text(markdown(r), encoding="utf-8")
     print(json.dumps({key: r[key] for key in ("mode", "cycles", "trials_total", "historical_eligible", "research_qualified", "errors")}))

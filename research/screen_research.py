@@ -38,12 +38,11 @@ def make_entry_paths(market, start, end, policy):
     for recipe in recipes:
         path = np.full(end - start, -1, dtype=np.int8)
         for asset, rows in enumerate(market.values()):
-            ratio = recipe["volume_ratio"]
             for k in range(max(start, policy["warmup_bars"]), end):
                 if path[k - start] >= 0:
                     continue
                 previous = rows[k - 1]
-                if atlas.signal(recipe, previous) and (not ratio or previous["v"] > previous["volume_ma"] * ratio):
+                if atlas.signal(recipe, previous):
                     path[k - start] = asset
         # Entries with an identical observed path share a single representative.
         # Equivalent here does not mean equivalent on a different market window.
@@ -149,13 +148,6 @@ def from_checkpoint(state, policy):
     return epoch, market, timeline
 
 
-def exact_market(market, ratio):
-    if ratio <= 1:
-        return market
-    return {asset: [dict(f, volume_ma=f["volume_ma"] * ratio) if "volume_ma" in f else f for f in rows]
-            for asset, rows in market.items()}
-
-
 def screen(state, policy):
     started = time.perf_counter()
     epoch, market, timeline = from_checkpoint(state, policy)
@@ -196,9 +188,8 @@ def screen(state, policy):
     nominees = sorted(shortlist.values(), key=lambda item: (-item[0], atlas.digest(item[1])))[:SHORTLIST]
     checked = []
     for _, recipe in nominees:
-        shifted = exact_market(market, recipe["volume_ratio"])
-        first = atlas.backtest(recipe, shifted, timeline, start, split, policy)
-        second = atlas.backtest(recipe, shifted, timeline, split, end, policy)
+        first = atlas.backtest(recipe, market, timeline, start, split, policy)
+        second = atlas.backtest(recipe, market, timeline, split, end, policy)
         checked.append({"id": atlas.digest(recipe)[:20], "recipe": recipe, "screen": first,
                         "historical_recheck": second, "recheck_gates": atlas.gates(second, policy)})
     return {

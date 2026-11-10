@@ -36,9 +36,94 @@ def recipe():
             "volume_filter": False, "trend_filter": False}
 
 
+def screening_fixture(state, now, candidates):
+    epoch = {"id": 1, "dataset_hash": "screening-test-dataset", "train": [now - 100 * STEP, now - 2 * STEP]}
+    state["epochs"].append(epoch)
+    historical = {"closed_trades": 12, "net_pnl_eur": 10, "profit_factor": 1.5,
+                  "profit_factor_no_losses": False, "max_drawdown_pct": 2, "single_trade_profit_share": .2,
+                  "single_asset_profit_share": .4, "buy_hold_excess_eur": 3}
+    return {
+        "version": "atlas-screen-v1", "mode": "PAPER_HISTORICAL_SCREEN_ONLY", "epoch": 1,
+        "epoch_dataset_hash": epoch["dataset_hash"], "policy_hash": state["policy_hash"],
+        "screen_from": lab.iso(now - 100 * STEP), "screen_to": lab.iso(now - 51 * STEP),
+        "recheck_from": lab.iso(now - 50 * STEP), "recheck_to": lab.iso(now - 2 * STEP),
+        "generated_at": lab.iso(now - 1), "candidates": [
+            {"id": lab.digest(r)[:20], "recipe": r, "screen": historical.copy(),
+             "historical_recheck": historical.copy(), "recheck_gates": {"passed": True}}
+            for r in candidates
+        ],
+    }
+
+
 class ResearchTests(unittest.TestCase):
     def setUp(self):
         self.p = copy.deepcopy(POLICY)
+
+    def test_screened_candidate_runs_only_on_future_signal_and_closes(self):
+        n = 80
+        market = [{"t": BASE + i * STEP, "o": 100+i*.3, "h": 101+i*.3, "l": 99+i*.3,
+                   "c": 100+i*.3, "v": 100000.0} for i in range(n + 2)]
+        now = BASE + n * STEP + 3
+        state = lab.initial_state(self.p, now)
+        chosen = dict(recipe(), volume_ratio=0)
+        backup = dict(chosen, max_hold_bars=24)
+        screen = screening_fixture(state, now, [chosen, backup])
+        quotes = {s: book(now, 125) for s in self.p["symbols"]}
+        original = copy.deepcopy(state["shadow"])
+        self.assertTrue(lab.cycle(state, {"BTC": market[:n]}, quotes, now, self.p, screening=screen))
+        self.assertEqual(state["shadow"], original)
+        self.assertEqual(len(state["screening_shadow"]), 1)
+        cid = "screen:" + lab.digest(chosen)[:20]
+        trial = state["screening_shadow"][cid]["account"]
+        self.assertIsNone(trial["position"])
+        self.assertFalse(lab.cycle(state, {"BTC": market[:n]}, quotes, now, self.p, screening=screen))
+
+        opening = now + STEP
+        quotes = {s: book(opening, 125) for s in self.p["symbols"]}
+        lab.cycle(state, {"BTC": market[n:n+1]}, quotes, opening, self.p, screening=screen)
+        self.assertEqual(trial["position"]["symbol"], "BTC")
+        self.assertEqual(trial["position"]["lane"], "FUTURE_SHADOW_PAPER")
+        self.assertEqual(trial["position"]["entry_at"], opening)
+        self.assertEqual(trial["position"]["entry_notional"], 100)
+        self.assertFalse(lab.cycle(state, {"BTC": market[n:n+1]}, quotes, opening, self.p, screening=screen))
+        self.assertEqual(len(state["screening_shadow"]), 1)
+
+        closing = opening + STEP
+        quotes = {s: book(closing, 117) for s in self.p["symbols"]}
+        lab.cycle(state, {"BTC": market[n+1:]}, quotes, closing, self.p, screening=screen)
+        self.assertIsNone(trial["position"])
+        self.assertEqual(len(trial["trades"]), 1)
+        self.assertEqual(trial["trades"][0]["reason"], "STOP")
+        self.assertGreater(trial["trades"][0]["fees"], 0)
+        published = lab.report(state, self.p)
+        self.assertEqual(published["shadow"], [])
+        self.assertEqual(published["screening_paper"]["accounts"][0]["forward"]["closed_trades"], 1)
+        trial["status"] = "RETIRED"
+        self.assertEqual(lab.advance_screening_paper(state, screen, {}, quotes, closing, self.p), "ACTIVE")
+        self.assertIn("screen:" + lab.digest(backup)[:20], state["screening_shadow"])
+
+    def test_screening_handoff_requires_current_passing_evidence_and_fresh_book(self):
+        now = BASE + 5
+        state = lab.initial_state(self.p, now)
+        result = screening_fixture(state, now, [dict(recipe(), volume_ratio=0)])
+        quotes = {s: book(now) for s in self.p["symbols"]}
+        self.assertEqual(lab.advance_screening_paper(state, result, {}, {}, now, self.p), "WAITING_FOR_FRESH_BOOK")
+        self.assertFalse(state["screening_shadow"])
+        old = dict(result, epoch_dataset_hash="stale")
+        self.assertEqual(lab.advance_screening_paper(state, old, {}, quotes, now, self.p), "WAITING_FOR_SCREENING")
+        bad = copy.deepcopy(result)
+        bad["candidates"][0]["historical_recheck"]["net_pnl_eur"] = -1
+        self.assertEqual(lab.advance_screening_paper(state, bad, {}, quotes, now, self.p), "NO_ELIGIBLE_CANDIDATE")
+        self.assertFalse(state["screening_shadow"])
+
+    def test_screening_volume_filter_preserves_frozen_multiplier(self):
+        f = dict(t=BASE, atr=2, v=120, volume_ma=100, c=12, sma5=11, sma20=10, mom3=.1)
+        regular = dict(recipe(), volume_filter=True)
+        screened = dict(regular, volume_ratio=1.25)
+        self.assertTrue(lab.signal(regular, f))
+        self.assertFalse(lab.signal(screened, f))
+        f["v"] = 130
+        self.assertTrue(lab.signal(screened, f))
 
     def test_paper_and_frozen_cost_contract_fail_closed(self):
         for key, value in (("paper_only", False), ("original_accounts_writable", True),
