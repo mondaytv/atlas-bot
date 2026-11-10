@@ -49,6 +49,71 @@ jobs:
           ATLAS_RESEARCH_SOURCE_COMMIT="$(git -C code rev-parse HEAD)" \
             python code/research/atlas_research.py --state-dir lab-state
 
+      - name: Screen historical parameter space once per research epoch
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          action="$(python - <<'PY'
+          import json
+          from pathlib import Path
+
+          checkpoint = json.loads(Path("lab-state/state.json").read_text())
+          epochs = checkpoint["epochs"]
+          existing = Path("lab-state/screening.json")
+          try:
+              previous = json.loads(existing.read_text())
+          except (OSError, ValueError):
+              previous = {}
+          matches = (
+              bool(epochs)
+              and previous.get("version") == "atlas-screen-v1"
+              and previous.get("epoch_dataset_hash") == epochs[-1]["dataset_hash"]
+              and previous.get("policy_hash") == checkpoint["policy_hash"]
+          )
+          print("run" if epochs and not matches else "skip")
+          PY
+          )"
+          if [[ "$action" != "run" ]]; then exit 0; fi
+          python -m pip install -q --disable-pip-version-check --only-binary=:all: \
+            numpy==2.4.6 numba==0.66.0 llvmlite==0.48.0
+          python code/research/screen_research.py lab-state/state.json lab-state/screening.json
+
+      - name: Add a separate historical screening summary to the report
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "code/research")
+          from atlas_research import atomic_json
+
+          root = Path("lab-state")
+          screening_path = root / "screening.json"
+          if not screening_path.exists():
+              raise SystemExit(0)
+          result = json.loads(screening_path.read_text())
+          report_path = root / "research.json"
+          report = json.loads(report_path.read_text())
+          if not report["epochs"] or result["epoch_dataset_hash"] != report["epochs"][-1]["dataset_hash"]:
+              raise SystemExit(0)
+          report["mass_screening"] = {key: value for key, value in result.items() if key != "candidates"}
+          atomic_json(report_path, report)
+          with (root / "README.md").open("a", encoding="utf-8") as stream:
+              stream.write(
+                  "\n## Screening storico massivo\n\n"
+                  f"{result['executed_simulations']:,} simulazioni eseguite in {result['elapsed_seconds']} s. "
+                  f"{result['distinct_trade_fingerprints']:,} impronte distinte con almeno un trade. "
+                  f"Verifica storica su periodo separato superata da {result['passed_historical_recheck']} "
+                  f"su {result['candidates_rechecked']} candidate. Evidenza storica separata dai risultati PAPER.\n"
+              )
+          PY
+
       - name: Commit and safely publish complete research checkpoint
         working-directory: lab-state
         run: |
@@ -56,6 +121,7 @@ jobs:
           git config user.name atlas-research
           git config user.email atlas-research@users.noreply.github.com
           git add state.json research.json README.md
+          if [[ -f screening.json ]]; then git add screening.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "ATLAS isolated PAPER research checkpoint"
           fi
