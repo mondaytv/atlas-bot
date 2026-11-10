@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-10T08:03:42.878681+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened PEPE",
+    "message": "Volatility Breakout 4H: PAPER buy at €0.0000, notional €100.00.",
+    "priority": "default"
+  }
+]
