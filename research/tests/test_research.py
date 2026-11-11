@@ -2,12 +2,14 @@ import copy
 import importlib.util
 import json
 import math
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 spec = importlib.util.spec_from_file_location("atlas_research", ROOT / "atlas_research.py")
 lab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lab)

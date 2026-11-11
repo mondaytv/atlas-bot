@@ -38,3 +38,13 @@ python research/atlas_research.py --state-dir /separate/research-state --report-
 ```
 
 Run only one writer per state directory (workflow concurrency provides this in cloud). Never use the original ATLAS root as `--state-dir`. `--report-only` makes no network calls and does not alter state.
+
+## Autonomous formula discovery
+
+- `discovery_rules.py` defines a declarative indicator vocabulary. `evolve_research.py` visits new combinations of two to four conditions every five-minute pass, with AND/OR composition and simulated exit parameters.
+- Entry formulas use an injective catalogue traversal. Persistent `evolution-memory.json` stores the search cursor, training elites, failed trade fingerprints and saved candidates. Retries in the same slot reuse the completed batch. A new dataset context archives the previous search summary.
+- Each pass generates up to 512 entry formulas. Equivalent entry paths are collapsed before cost-aware simulations. Up to three new training candidates are rechecked. Failed historical behavior is retained and excluded from subsequent candidate selection.
+- Historical rechecks guide this adaptive search and are reused. They are selection evidence. Future PAPER remains the independent operational test.
+- The public runner publishes typed proposals. The private engine validates the grammar and dataset/policy hashes, recomputes historical results, and applies the existing screening gates before admission.
+- A passing candidate enters the dedicated screening PAPER slot. If its latest closed four-hour candle already signals and the current book passes execution filters, it can enter at the observed book with the actual admission timestamp. Every account and closed trade is retained.
+- The relay requests private verification after proposal publication and only while the screening PAPER slot is free. The seven original accounts and their parameters remain separate.

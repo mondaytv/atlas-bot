@@ -20,6 +20,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import discovery_rules
+
 SCHEMA = 1
 PERIODS = (3, 5, 6, 10, 12, 20, 40, 50)
 SCREENING_SHADOW_SLOTS = 1
@@ -157,6 +159,10 @@ def contiguous_tail(rows, step):
 
 
 def canonical(recipe):
+    if recipe["family"] == "discovered":
+        normalized = {key: recipe[key] for key in ("family", "logic", "conditions", "stop_atr", "target_atr", "max_hold_bars")}
+        normalized["conditions"] = sorted(normalized["conditions"], key=lambda condition: json.dumps(condition, sort_keys=True))
+        return normalized
     keys = {"family", "stop_atr", "target_atr", "max_hold_bars", "volume_filter", "trend_filter"}
     family = recipe["family"]
     if family == "breakout":
@@ -197,6 +203,8 @@ def generate(p, epoch, parents=(), excluded=()):
 
 
 def signal(recipe, f):
+    if recipe.get("family") == "discovered":
+        return discovery_rules.signal(recipe, f)
     if "atr" not in f or f["atr"] <= 0:
         return False
     if recipe["volume_filter"] and f["v"] <= f["volume_ma"] * recipe.get("volume_ratio", 1):
@@ -392,7 +400,7 @@ def execution(book, p, now, qty=None):
     return {"buy": buy, "sell": sell, "mid": mid, "entry_ok": not reasons, "reasons": reasons}
 
 
-def forward_step(a, recipe, market, books, now, p):
+def forward_step(a, recipe, market, books, now, p, allow_initial_signal=False):
     step = p["interval_minutes"] * 60
     a["last_action"] = "WAIT"
     pos = a["position"]
@@ -424,7 +432,7 @@ def forward_step(a, recipe, market, books, now, p):
         a["last_action"] = "WAIT_FOR_NEW_CANDLE"
         return
     a["last_signal_t"] = latest
-    if latest + step <= a["started_at"]:
+    if latest + step <= a["started_at"] and not allow_initial_signal:
         a["last_action"] = "WAIT_FOR_FUTURE_CANDLE"
         return
     for symbol in sorted(market):
@@ -561,7 +569,7 @@ def update_benchmark(a, books, now, p):
 
 def screening_recipe_key(recipe):
     normalized = canonical(recipe)
-    if normalized["volume_filter"]:
+    if normalized.get("volume_filter"):
         normalized["volume_ratio"] = float(recipe.get("volume_ratio", 1))
     normalized["stop_atr"] = float(normalized["stop_atr"])
     normalized["target_atr"] = float(normalized["target_atr"])
@@ -570,6 +578,12 @@ def screening_recipe_key(recipe):
 
 def valid_screening_recipe(recipe):
     try:
+        if recipe.get("family") == "discovered":
+            if set(recipe) != {"family", "logic", "conditions", "stop_atr", "target_atr", "max_hold_bars"} or not discovery_rules.valid_entry(recipe):
+                return False
+            return (type(recipe["stop_atr"]) in (int, float) and 1 <= recipe["stop_atr"] <= 4.75 and
+                    type(recipe["target_atr"]) in (int, float) and 2 <= recipe["target_atr"] <= 9.5 and
+                    type(recipe["max_hold_bars"]) is int and 6 <= recipe["max_hold_bars"] <= 72)
         if set(recipe) != set(canonical(recipe)) | {"volume_ratio"}:
             return False
         if type(recipe["trend_filter"]) is not bool or type(recipe["volume_filter"]) is not bool:
@@ -666,8 +680,83 @@ def advance_screening_paper(state, screening, market, books, now, p):
             "account": a, "recipe": row["recipe"], "epoch": screening["epoch"],
             "validation": row["screen"], "holdout": row["historical_recheck"],
         }
+        if screening.get("origin") == discovery_rules.VERSION:
+            # The historical selection uses old training data only. Observe a current
+            # closed-candle signal and fill at today's book, never at an old candle price.
+            forward_step(a, row["recipe"], market, books, now, p, allow_initial_signal=True)
         return "ACTIVE"
     return "ALREADY_TESTED"
+
+
+def verify_discovery_proposals(state, proposals, p, now):
+    """Public search output is untrusted. Recompute its evidence in the private engine."""
+    if not isinstance(proposals, dict) or proposals.get("version") != discovery_rules.VERSION or not state["epochs"]:
+        return None
+    epoch = state["epochs"][-1]
+    if (proposals.get("epoch_dataset_hash") != epoch["dataset_hash"] or
+            proposals.get("policy_hash") != state["policy_hash"] or proposals.get("epoch") != epoch["id"]):
+        return None
+    candidates = proposals.get("candidates")
+    if not isinstance(candidates, list) or len(candidates) > 24:
+        return None
+    step = p["interval_minutes"] * 60
+    first, last = epoch["train"]
+    timeline = list(range(first-p["warmup_bars"]*step, last+step, step))
+    market = {}
+    try:
+        for symbol in sorted(p["symbols"]):
+            indexed = {row["t"]: row for row in state["cache"][symbol] if timeline[0] <= row["t"] <= timeline[-1]}
+            if set(indexed) != set(timeline):
+                return None
+            market[symbol] = features([indexed[t] for t in timeline])
+        actual_hash = digest({asset: [[row[key] for key in ("t", "o", "h", "l", "c", "v")] for row in rows]
+                              for asset, rows in market.items()})
+        if proposals.get("training_input_hash") != actual_hash:
+            return None
+    except (KeyError, TypeError, ValueError):
+        return None
+    start, end = p["warmup_bars"], len(timeline)
+    split = start+(end-start)*2//3
+    verified = []
+    known = {screening_recipe_key(row["recipe"]) for row in state.get("screening_shadow", {}).values()}
+    attempts = 0
+    for row in candidates:
+        if attempts >= 3:
+            break
+        try:
+            recipe = row["recipe"]
+            if recipe.get("family") != "discovered" or not valid_screening_recipe(recipe) or row["id"] != digest(recipe)[:20]:
+                continue
+            if screening_recipe_key(recipe) in known:
+                continue
+            attempts += 1
+            initial = backtest(recipe, market, timeline, start, split, p)
+            recheck = backtest(recipe, market, timeline, split, end, p)
+            checks = gates(recheck, p)
+            if checks["passed"]:
+                verified.append({"id": row["id"], "recipe": recipe, "screen": initial,
+                                 "historical_recheck": recheck, "recheck_gates": checks})
+        except (KeyError, TypeError, ValueError):
+            continue
+    return {"version": "atlas-screen-v1", "origin": discovery_rules.VERSION,
+            "mode": "PAPER_HISTORICAL_SCREEN_ONLY", "epoch": epoch["id"],
+            "epoch_dataset_hash": epoch["dataset_hash"], "policy_hash": state["policy_hash"],
+            "screen_from": iso(timeline[start]), "screen_to": iso(timeline[split-1]),
+            "recheck_from": iso(timeline[split]), "recheck_to": iso(timeline[-1]),
+            "generated_at": iso(now), "candidates": verified}
+
+
+def fetch_discovery_proposals():
+    request = Request("https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research-monitor/screening-proposals.json?t="+str(int(time.time())),
+                      headers={"User-Agent": "ATLAS-PAPER-Private-Verification/1"})
+    try:
+        with urlopen(request, timeout=8) as response:
+            data = response.read(262145)
+        if len(data) > 262144:
+            return None
+        return json.loads(data)
+    except (OSError, ValueError):
+        return None
 
 
 def cycle(state, incoming, books, now, p, errors=None, screening=None):
@@ -771,6 +860,7 @@ def report(state, p, screening=None, now=None):
             "research_qualified": sum(a["status"] == "RESEARCH_QUALIFIED" for a in state["shadow"].values()),
             "shadow": shadows, "failure_memory": state["failure_memory"], "errors": state["errors"],
             "screening_paper": {"status": screening_status, "slots": SCREENING_SHADOW_SLOTS, "accounts": screening_accounts},
+            "screening_paper_updated_at": state.get("screening_paper_updated_at"),
             "candle_revisions": state["candle_revisions"], "stale_after_minutes": p["interval_minutes"] * 2,
             "warnings": ["Not included in the seven original accounts or their equity.",
                          "Historical spreads/order books unavailable; replay uses explicit slippage assumptions.",
@@ -826,7 +916,18 @@ def main():
         candles, books, errors = collect(p, now)
         if not candles:
             raise SystemExit("No market data; existing research checkpoint preserved")
-        updated = cycle(state, candles, books, int(time.time()), p, errors, screening)
+        observed = int(time.time())
+        discovery = verify_discovery_proposals(state, fetch_discovery_proposals(), p, observed)
+        if discovery and discovery["candidates"]:
+            screening = discovery
+        updated = cycle(state, candles, books, observed, p, errors, screening)
+        occupied = any(record["account"]["status"] not in {"RETIRED", "RESEARCH_STOPPED"} or
+                       record["account"]["position"] for record in state.get("screening_shadow", {}).values())
+        if discovery and discovery["candidates"] and not updated and not occupied:
+            market = {symbol: features(rows) for symbol, rows in candles.items() if rows}
+            state["screening_paper_status"] = advance_screening_paper(state, discovery, market, books, observed, p)
+            state["screening_paper_updated_at"] = iso(observed)
+            updated = True
         if updated:
             atomic_json(state_path, state)
     if state["policy_hash"] != digest(p):
