@@ -150,20 +150,27 @@ def from_checkpoint(state, policy):
 
 def screen(state, policy):
     started = time.perf_counter()
+    events = []
+
+    def record(code, **data):
+        events.append({"code": code, "at": atlas.iso(time.time()), "data": data})
+
     epoch, market, timeline = from_checkpoint(state, policy)
     start = policy["warmup_bars"]
     end = len(timeline)
     split = start + (end - start) * 2 // 3
+    record("INPUT_READY", epoch=epoch["id"], assets=len(market), bars=end-start)
     prices = np.array([[[f["o"], f["h"], f["l"], f["c"], f.get("atr", 0)] for f in rows]
                        for rows in market.values()])
     recipes, paths = make_entry_paths(market, start, split, policy)
     exit_count = len(STOPS) * len(TARGETS) * len(HOLDS)
+    record("ENTRY_FILTERED", paths=len(paths), grid=len(recipes)*exit_count)
     gate = policy["gate"]
     args = (policy["initial_capital_eur"], policy["trade_eur"], policy["fee_per_side"], policy["historical_slippage_per_side"])
     fingerprints = []
     shortlist = {}
     count = 0
-    for entry, path in paths:
+    for path_index, (entry, path) in enumerate(paths):
         scores, digests = evaluate_grid(prices, path, start, STOPS, TARGETS, HOLDS, *args)
         count += len(scores)
         net, dd, trades, gain, loss = scores.T
@@ -185,13 +192,29 @@ def screen(state, policy):
                 shortlist[fingerprint] = (score, recipe)
             if len(per_path) >= SHORTLIST:
                 break
+        if (path_index + 1) % max(1, (len(paths) + 5) // 6) == 0 or path_index == len(paths) - 1:
+            record("SIMULATION_PROGRESS", done=count, total=len(paths)*exit_count)
     nominees = sorted(shortlist.values(), key=lambda item: (-item[0], atlas.digest(item[1])))[:SHORTLIST]
+    record("SHORTLIST_FROZEN", nominees=len(nominees))
     checked = []
-    for _, recipe in nominees:
+    for index, (_, recipe) in enumerate(nominees):
+        candidate_id = atlas.digest(recipe)[:20]
         first = atlas.backtest(recipe, market, timeline, start, split, policy)
+        if index < 3:
+            record("CANDIDATE_PROPOSED", candidate_id=candidate_id, pnl=first["net_pnl_eur"], closed=first["closed_trades"])
         second = atlas.backtest(recipe, market, timeline, split, end, policy)
-        checked.append({"id": atlas.digest(recipe)[:20], "recipe": recipe, "screen": first,
-                        "historical_recheck": second, "recheck_gates": atlas.gates(second, policy)})
+        recheck_gates = atlas.gates(second, policy)
+        checked.append({"id": candidate_id, "recipe": recipe, "screen": first,
+                        "historical_recheck": second, "recheck_gates": recheck_gates})
+        if index < 3:
+            record("CANDIDATE_RECHECKED", candidate_id=candidate_id, pnl=second["net_pnl_eur"], closed=second["closed_trades"])
+            record("CANDIDATE_REVIEWED", candidate_id=candidate_id, passed=recheck_gates["passed"],
+                   failed_gates=[key for key, passed in recheck_gates["checks"].items() if not passed])
+    fingerprints_count = int(len(np.unique(np.concatenate(fingerprints)))) if fingerprints else 0
+    passed_count = sum(row["recheck_gates"]["passed"] for row in checked)
+    elapsed = round(time.perf_counter() - started, 3)
+    record("SCREEN_COMPLETE", done=count, paths=fingerprints_count, nominees=len(checked),
+           passed=passed_count, seconds=elapsed)
     return {
         "version": VERSION, "mode": "PAPER_HISTORICAL_SCREEN_ONLY", "generated_at": atlas.iso(time.time()),
         "epoch": epoch["id"], "epoch_dataset_hash": epoch["dataset_hash"], "policy_hash": atlas.digest(policy),
@@ -201,10 +224,10 @@ def screen(state, policy):
         "recheck_from": atlas.iso(timeline[split]), "recheck_to": atlas.iso(timeline[-1]),
         "raw_parameter_grid": len(recipes) * exit_count, "distinct_entry_paths_with_signals": len(paths),
         "executed_simulations": count,
-        "distinct_trade_fingerprints": int(len(np.unique(np.concatenate(fingerprints)))) if fingerprints else 0,
-        "elapsed_seconds": round(time.perf_counter() - started, 3), "candidates_rechecked": len(checked),
-        "passed_historical_recheck": sum(row["recheck_gates"]["passed"] for row in checked),
-        "candidates": checked,
+        "distinct_trade_fingerprints": fingerprints_count,
+        "elapsed_seconds": elapsed, "candidates_rechecked": len(checked),
+        "passed_historical_recheck": passed_count,
+        "candidates": checked, "events": events,
     }
 
 
