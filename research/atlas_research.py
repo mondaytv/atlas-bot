@@ -751,8 +751,8 @@ def verify_discovery_proposals(state, proposals, p, now):
 
 
 def fetch_discovery_proposals():
-    request = Request("https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research-monitor/screening-proposals.json?t="+str(int(time.time())),
-                      headers={"User-Agent": "ATLAS-PAPER-Private-Verification/1"})
+    request = Request("https://api.github.com/repos/mondaytv/atlas-dashboard/contents/screening-proposals.json?ref=research-monitor&t="+str(int(time.time())),
+                      headers={"User-Agent": "ATLAS-PAPER-Private-Verification/1", "Accept": "application/vnd.github.raw+json"})
     try:
         with urlopen(request, timeout=8) as response:
             data = response.read(262145)
