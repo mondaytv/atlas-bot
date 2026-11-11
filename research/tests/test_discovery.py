@@ -118,6 +118,8 @@ class DiscoveryEngineTests(unittest.TestCase):
             self.assertEqual(memory, before)
             b, memory = discovery.run(state, p, memory, 101)
             self.assertEqual(a["new_entry_rules"], 12)
+            self.assertEqual(len(a["exploration_recipes"]),12)
+            self.assertTrue(all(atlas.valid_screening_recipe(r) for r in a["exploration_recipes"]))
             self.assertEqual(b["total_entry_rules"], 24)
             self.assertEqual(memory["batches"], 2)
             self.assertEqual(b["total_simulations"], a["executed_simulations"]+b["executed_simulations"])

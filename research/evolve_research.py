@@ -163,6 +163,13 @@ def run(state, policy, previous, slot):
         "distinct_trade_fingerprints": int(len(np.unique(np.concatenate(fingerprints)))) if fingerprints else 0,
         "elapsed_seconds": elapsed, "candidates_rechecked": len(checked), "passed_historical_recheck": passed,
         "candidates": memory["saved"], "events": events,
+        # A separate future-PAPER sample may examine failures as well as winners.
+        # Selection uses catalogue order, never profitability or the admission gates.
+        "exploration_recipes": [dict(entry,
+            stop_atr=float(engine.STOPS[int(atlas.digest(entry)[:8], 16) % len(engine.STOPS)]),
+            target_atr=float(engine.TARGETS[int(atlas.digest(entry)[8:16], 16) % len(engine.TARGETS)]),
+            max_hold_bars=int(engine.HOLDS[int(atlas.digest(entry)[16:24], 16) % len(engine.HOLDS)]))
+            for entry in entries],
         "evidence_note": "Historical rechecks guide the search and are reused. Independent evidence starts with future PAPER.",
     }
     memory["last_slot"] = slot
@@ -187,7 +194,7 @@ def main():
     result, memory = run(state, policy, load(args.memory), args.slot)
     atlas.atomic_json(args.memory, memory)
     atlas.atomic_json(args.output, result)
-    print(json.dumps({key: value for key, value in result.items() if key not in ("candidates", "events")}))
+    print(json.dumps({key: value for key, value in result.items() if key not in ("candidates", "events", "exploration_recipes")}))
 
 
 if __name__ == "__main__":
