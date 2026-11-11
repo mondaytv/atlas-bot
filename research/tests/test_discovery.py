@@ -68,6 +68,10 @@ class FormulaTests(unittest.TestCase):
         self.assertEqual(result["candidates"], [])
         proposal["training_input_hash"] = "different-data"
         self.assertIsNone(atlas.verify_discovery_proposals(state, proposal, p, rows[-1]["t"]+STEP))
+        proposal["training_input_hash"] = input_hash
+        proposal["candidates"] = [{"id":"bad","recipe":[]}]
+        self.assertEqual(atlas.verify_discovery_proposals(state, proposal, p, rows[-1]["t"]+STEP)["candidates"],[])
+        self.assertFalse(atlas.valid_screening_recipe([]))
 
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("numba"), "Compiled screening dependencies are optional in the PAPER job")

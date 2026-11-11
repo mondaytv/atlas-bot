@@ -577,6 +577,8 @@ def screening_recipe_key(recipe):
 
 
 def valid_screening_recipe(recipe):
+    if not isinstance(recipe, dict):
+        return False
     try:
         if recipe.get("family") == "discovered":
             if set(recipe) != {"family", "logic", "conditions", "stop_atr", "target_atr", "max_hold_bars"} or not discovery_rules.valid_entry(recipe):
@@ -725,6 +727,8 @@ def verify_discovery_proposals(state, proposals, p, now):
             break
         try:
             recipe = row["recipe"]
+            if not isinstance(recipe, dict):
+                continue
             if recipe.get("family") != "discovered" or not valid_screening_recipe(recipe) or row["id"] != digest(recipe)[:20]:
                 continue
             if screening_recipe_key(recipe) in known:
