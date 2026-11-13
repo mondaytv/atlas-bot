@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-13T16:06:58.678620+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened INJ",
+    "message": "Momentum Daily: PAPER buy at €7.4165, notional €100.00.",
+    "priority": "default"
+  }
+]
