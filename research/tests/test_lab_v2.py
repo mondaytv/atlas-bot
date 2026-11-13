@@ -66,6 +66,7 @@ class FutureV2Tests(unittest.TestCase):
     def test_four_entries_per_check_and_time_asset_family_reservations(self):
         self.tick()
         self.assertEqual(len(self.state["accounts"]),4)
+        self.assertEqual(v2.report(self.state,self.p)["learning"]["sealed_active_v2_accounts"],4)
         for i in range(1,5):
             self.tick(self.now+300*i)
         self.assertEqual(len(self.state["accounts"]),16)
