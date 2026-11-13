@@ -17,9 +17,9 @@
       "cost_total": 100.8,
       "entry_ts": "2026-11-13T20:07:08.626482+00:00",
       "entry_candle_ts": 1794441600,
-      "high_water": 0.042155,
+      "high_water": 0.042435,
       "trailing_distance": 0.007198714285714283,
-      "trailing_stop": 0.03495628571428572,
+      "trailing_stop": 0.03523628571428572,
       "holding_cycles": 0,
       "entry_context": {
         "close": 0.04149,
@@ -148,5 +148,5 @@
   "prior_cohort_archive_file": "pilot_archive/momentum_12-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-13T21:06:58.096209+00:00"
+  "last_stop_check": "2026-11-13T21:36:53.551325+00:00"
 }
