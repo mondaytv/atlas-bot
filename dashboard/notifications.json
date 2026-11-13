@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-13T12:06:54.123560+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened ZRO",
+    "message": "Daily Pullback: PAPER buy at €1.4513, notional €100.00.",
+    "priority": "default"
+  }
+]
