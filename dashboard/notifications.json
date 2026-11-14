@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": "2026-11-14T21:07:45.995960+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed NIGHT",
+    "message": "Donchian Trend 4H: INTRABAR_HARD_STOP_6PCT, P&L €-8.82 after simulated costs.",
+    "priority": "high"
+  },
+  {
+    "ts": "2026-11-14T21:07:45.999908+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed NIGHT",
+    "message": "Volatility Breakout 4H: INTRABAR_HARD_STOP_6PCT, P&L €-8.82 after simulated costs.",
+    "priority": "high"
+  }
+]

@@ -5,47 +5,8 @@
   "strategy_name": "Donchian Trend 4H",
   "started_at": "2026-11-03T07:25:14.858136+00:00",
   "initial_capital": 1000.0,
-  "cash": 881.1382878828442,
-  "positions": {
-    "NIGHT": {
-      "symbol": "NIGHT",
-      "pair": "NIGHTEUR",
-      "qty": 2208.52670641043,
-      "entry_price": 0.045279054,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-14T16:07:44.918838+00:00",
-      "entry_candle_ts": 1794657600,
-      "high_water": 0.04547,
-      "trailing_distance": 0.0038328571428571426,
-      "trailing_stop": 0.04163714285714285,
-      "holding_cycles": 1,
-      "entry_context": {
-        "close": 0.04535,
-        "rsi": 62.006920415224926,
-        "atr": 0.0019164285714285713,
-        "atr_pct": 4.225862340526067,
-        "adx": 27.470882905433395,
-        "slope200": -0.001627436407936056,
-        "sma20": 0.041598,
-        "sma50": 0.0383514,
-        "sma100": 0.037323300000000004,
-        "sma200": 0.036867199999999996,
-        "ema20": 0.04121693433280688,
-        "ema50": 0.03934244352286331,
-        "roc3": 8.962037481979834,
-        "roc12": 7.134420033073474,
-        "score": 3.1558340559145934,
-        "spread_pct": 0.1768737563563934,
-        "buy_impact_pct": 0.10845456555383937,
-        "sell_impact_pct": 0.10841919080255558,
-        "estimated_roundtrip_cost_pct": 1.816873756356395,
-        "required_edge_pct": 2.7253106345345923
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL"
-    }
-  },
+  "cash": 973.1223153394922,
+  "positions": {},
   "trades": [
     {
       "symbol": "UNI",
@@ -82,11 +43,23 @@
       "reason": "INTRABAR_TRAILING_STOP",
       "fees": 1.5583576841117133,
       "execution_lane": "PAPER_EXPERIMENTAL"
+    },
+    {
+      "symbol": "NIGHT",
+      "entry_ts": "2026-11-14T16:07:44.918838+00:00",
+      "exit_ts": "2026-11-14T21:07:45.995508+00:00",
+      "entry_price": 0.045279054,
+      "exit_price": 0.0419853805075307,
+      "qty": 2208.52670641043,
+      "pnl": -8.815972543352032,
+      "reason": "INTRABAR_HARD_STOP_6PCT",
+      "fees": 1.5418066730374838,
+      "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
   "cycles": 73,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 2.795437113304648,
+  "max_drawdown_pct": 2.971518409903485,
   "last_cycle": "2026-11-14T20:08:09.340471+00:00",
   "last_signals": {
     "BTC": 1794672000,
@@ -147,10 +120,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-11-13T21:06:58.093717+00:00",
-        "equity": 6898.898972964866
-      },
       {
         "ts": "2026-11-13T21:36:53.547910+00:00",
         "equity": 6899.423594308709
@@ -338,23 +307,27 @@
       {
         "ts": "2026-11-14T20:37:44.891827+00:00",
         "equity": 6882.117612142873
+      },
+      {
+        "ts": "2026-11-14T21:07:45.995421+00:00",
+        "equity": 6876.688105977596
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
-    "equity": 6882.117612142873,
+    "equity": 6876.688105977596,
     "peak_equity_24h": 6904.337811425188,
-    "drawdown_24h_pct": 0.3218295496136519,
+    "drawdown_24h_pct": 0.40046860687838703,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-14T20:37:44.891827+00:00"
+    "updated_at": "2026-11-14T21:07:45.995421+00:00"
   },
   "scheduler": {
     "last_signal_bucket_4h": 1794672000,
     "last_signal_cycle_at": "2026-11-14T20:08:17.130949+00:00",
-    "last_check_at": "2026-11-14T20:37:44.891919+00:00",
-    "last_check_bucket_30m": 997049,
+    "last_check_at": "2026-11-14T21:07:45.997360+00:00",
+    "last_check_bucket_30m": 997050,
     "last_mode": "STOP_ONLY",
-    "stop_checks": 473
+    "stop_checks": 474
   },
-  "last_stop_check": "2026-11-14T20:37:44.891919+00:00"
+  "last_stop_check": "2026-11-14T21:07:45.997360+00:00"
 }
