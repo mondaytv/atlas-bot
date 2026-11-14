@@ -5,47 +5,8 @@
   "strategy_name": "Daily Pullback",
   "started_at": "2026-11-03T07:25:14.859465+00:00",
   "initial_capital": 1000.0,
-  "cash": 890.6048135465948,
-  "positions": {
-    "ZRO": {
-      "symbol": "ZRO",
-      "pair": "ZROEUR",
-      "qty": 68.90420675341153,
-      "entry_price": 1.4512902000000003,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-13T12:06:54.123255+00:00",
-      "entry_candle_ts": 1794441600,
-      "high_water": 1.479,
-      "trailing_distance": 0.25932857142857146,
-      "trailing_stop": 1.2196714285714285,
-      "holding_cycles": 1,
-      "entry_context": {
-        "close": 1.403,
-        "rsi": 51.9893899204244,
-        "atr": 0.1440714285714286,
-        "atr_pct": 10.2688117299664,
-        "adx": 34.044493224155396,
-        "slope200": 0.035861657833224925,
-        "sma20": 1.49235,
-        "sma50": 1.604,
-        "sma100": 1.2383899999999999,
-        "sma200": 1.073955,
-        "ema20": 1.4881098970552686,
-        "ema50": 1.4718603758563327,
-        "roc3": 6.368460955269151,
-        "roc12": -15.328907664453828,
-        "score": 6.6689914592479305,
-        "spread_pct": 0.13793103448275873,
-        "buy_impact_pct": 0.08897931034483886,
-        "sell_impact_pct": 0.08895172413794228,
-        "estimated_roundtrip_cost_pct": 1.7779310344827812,
-        "required_edge_pct": 2.6668965517241716
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL"
-    }
-  },
+  "cash": 983.614604255579,
+  "positions": {},
   "trades": [
     {
       "symbol": "ZRO",
@@ -82,11 +43,23 @@
       "reason": "DAILY_PULLBACK_COMPLETE",
       "fees": 1.6243975919016949,
       "execution_lane": "PAPER_EXPERIMENTAL"
+    },
+    {
+      "symbol": "ZRO",
+      "entry_ts": "2026-11-13T12:06:54.123255+00:00",
+      "exit_ts": "2026-11-14T13:07:28.208981+00:00",
+      "entry_price": 1.4512902000000003,
+      "exit_price": 1.3607278,
+      "qty": 68.90420675341153,
+      "pnl": -7.7902092910156995,
+      "reason": "INTRABAR_HARD_STOP_6PCT",
+      "fees": 1.5500789573305185,
+      "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
   "cycles": 71,
   "max_equity": 1004.4993840106602,
-  "max_drawdown_pct": 1.9362534922445191,
+  "max_drawdown_pct": 2.0791232018176617,
   "last_cycle": "2026-11-14T12:07:41.151021+00:00",
   "last_signals": {
     "ETH": 1794528000,
@@ -143,5 +116,5 @@
   "prior_cohort_archive_file": "pilot_archive/mean_reversion-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-14T12:37:23.162619+00:00"
+  "last_stop_check": "2026-11-14T13:07:28.210296+00:00"
 }

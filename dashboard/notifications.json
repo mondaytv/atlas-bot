@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-14T13:07:28.209156+00:00",
+    "kind": "SELL",
+    "title": "ATLAS PAPER closed ZRO",
+    "message": "Daily Pullback: INTRABAR_HARD_STOP_6PCT, P&L €-7.79 after simulated costs.",
+    "priority": "high"
+  }
+]
