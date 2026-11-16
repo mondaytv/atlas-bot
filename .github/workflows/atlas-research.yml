@@ -170,7 +170,7 @@ jobs:
           start -= policy["warmup_bars"] * policy["interval_minutes"] * 60
           root = Path("screening-input")
           root.mkdir()
-          for name in ("atlas_research.py", "screen_research.py", "discovery_rules.py", "evolve_research.py", "explore_research.py", "lab_v2_rules.py", "lab_v2.py", "scenario_lab.py", "market_agents.py", "policy.json"):
+          for name in ("atlas_research.py", "screen_research.py", "discovery_rules.py", "evolve_research.py", "explore_research.py", "lab_v2_rules.py", "lab_v2.py", "scenario_lab.py", "market_agents.py", "paired_paper.py", "policy.json"):
               shutil.copyfile(Path("code/research") / name, root / name)
           # Candles are public market observations. Keep positions and account state out of this bundle.
           (root / "input.json").write_text(json.dumps({
