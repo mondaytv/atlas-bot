@@ -69,10 +69,10 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 82,
+  "cycles": 83,
   "max_equity": 1006.1830924523323,
   "max_drawdown_pct": 2.4044140296152103,
-  "last_cycle": "2026-11-16T08:10:28.594987+00:00",
+  "last_cycle": "2026-11-16T12:10:45.413449+00:00",
   "last_signals": {
     "BTC": 1794700800,
     "ETH": 1794700800,
@@ -81,24 +81,22 @@
     "HYPE": 1794700800,
     "ZEC": 1794700800,
     "SUI": 1794700800,
-    "ADA": 1794700800,
     "AVAX": 1794700800,
     "PAXG": 1794700800,
-    "NEAR": 1794700800,
     "LINK": 1794700800,
     "LTC": 1794700800,
-    "ASTER": 1794700800,
     "INJ": 1794700800,
-    "XLM": 1794700800,
+    "ADA": 1794700800,
+    "ASTER": 1794700800,
+    "NEAR": 1794700800,
     "NIGHT": 1794700800,
-    "ZRO": 1794700800,
-    "QNT": 1794700800
+    "ZRO": 1794700800
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-16T08:10:28.593795+00:00",
+    "updated_at": "2026-11-16T12:10:45.413362+00:00",
     "closed_trades": 17,
     "wins": 6,
     "losses": 11,
