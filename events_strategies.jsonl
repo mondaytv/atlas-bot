@@ -1378,3 +1378,4 @@
 {"ts": "2026-11-17T18:11:49.075491+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 1}}
 {"ts": "2026-11-17T18:42:00.826364+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 1}}
 {"ts": "2026-11-17T19:11:54.222924+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 1}}
+{"ts": "2026-11-17T19:41:51.253232+00:00", "strategy": "baseline_breakout", "kind": "STOP_CHECK", "message": "Frequent PAPER stop-only check completed", "data": {"books": 1}}
