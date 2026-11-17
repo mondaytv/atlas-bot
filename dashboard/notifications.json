@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-17T12:11:49.468330+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened VVV",
+    "message": "Donchian Trend 4H: PAPER buy at €19.6569, notional €100.00.",
+    "priority": "default"
+  }
+]
