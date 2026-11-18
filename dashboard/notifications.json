@@ -1,9 +1,9 @@
 [
   {
-    "ts": "2026-11-18T15:42:40.365504+00:00",
-    "kind": "SELL",
-    "title": "ATLAS PAPER closed INJ",
-    "message": "Daily Pullback: INTRABAR_HARD_STOP_6PCT, P&L €-7.68 after simulated costs.",
+    "ts": "2026-11-18T16:13:03.053088+00:00",
+    "kind": "AUTO_DEMOTION",
+    "title": "ATLAS PAPER demoted Daily Pullback",
+    "message": "Forward entries disabled: PROFIT_FACTOR_0.06. Replay validation continues.",
     "priority": "high"
   }
 ]
