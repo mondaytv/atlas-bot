@@ -132,10 +132,6 @@
     "lock_reason": null,
     "history": [
       {
-        "ts": "2026-11-17T16:41:44.371958+00:00",
-        "equity": 6869.8666720082565
-      },
-      {
         "ts": "2026-11-17T17:11:49.844434+00:00",
         "equity": 6869.200854598023
       },
@@ -322,23 +318,27 @@
       {
         "ts": "2026-11-18T16:12:46.523130+00:00",
         "equity": 6860.751084197217
+      },
+      {
+        "ts": "2026-11-18T16:42:38.031244+00:00",
+        "equity": 6860.751084197217
       }
     ],
     "last_unlock_nonce": 0,
     "manual_stop_last": false,
     "equity": 6860.751084197217,
-    "peak_equity_24h": 6869.8666720082565,
-    "drawdown_24h_pct": 0.13268944284146725,
+    "peak_equity_24h": 6869.497049209148,
+    "drawdown_24h_pct": 0.1273159439370849,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-18T16:12:46.523130+00:00"
+    "updated_at": "2026-11-18T16:42:38.031244+00:00"
   },
   "scheduler": {
     "last_signal_bucket_4h": 1795003200,
     "last_signal_cycle_at": "2026-11-18T16:13:04.780069+00:00",
-    "last_check_at": "2026-11-18T16:13:04.780069+00:00",
-    "last_check_bucket_30m": 997232,
-    "last_mode": "SIGNAL",
-    "stop_checks": 631
+    "last_check_at": "2026-11-18T16:42:38.031314+00:00",
+    "last_check_bucket_30m": 997233,
+    "last_mode": "STOP_ONLY",
+    "stop_checks": 632
   },
-  "last_stop_check": "2026-11-18T15:42:40.326153+00:00"
+  "last_stop_check": "2026-11-18T16:42:38.031314+00:00"
 }
