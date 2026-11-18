@@ -98,7 +98,7 @@
   ],
   "cycles": 92,
   "max_equity": 1004.4993840106602,
-  "max_drawdown_pct": 2.2554850511181423,
+  "max_drawdown_pct": 2.310918985030214,
   "last_cycle": "2026-11-18T00:12:20.047747+00:00",
   "last_signals": {
     "ETH": 1794873600,
@@ -157,5 +157,5 @@
   "prior_cohort_archive_file": "pilot_archive/mean_reversion-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-17T23:41:59.097501+00:00"
+  "last_stop_check": "2026-11-18T00:42:02.317745+00:00"
 }
