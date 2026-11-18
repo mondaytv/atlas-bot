@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": "2026-11-18T00:12:10.126096+00:00",
+    "kind": "AUTO_DEMOTION",
+    "title": "ATLAS PAPER demoted Donchian Trend 4H",
+    "message": "Forward entries disabled: LOSS_STREAK_5,PROFIT_FACTOR_0.00. Replay validation continues.",
+    "priority": "high"
+  },
+  {
+    "ts": "2026-11-18T00:12:20.046379+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened INJ",
+    "message": "Daily Pullback: PAPER buy at €6.7684, notional €100.00.",
+    "priority": "default"
+  }
+]
