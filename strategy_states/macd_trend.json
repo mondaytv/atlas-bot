@@ -98,7 +98,7 @@
   ],
   "cycles": 102,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 3.1412277023691733,
+  "max_drawdown_pct": 3.1864302652857037,
   "last_cycle": "2026-11-19T16:13:45.397416+00:00",
   "last_signals": {
     "BTC": 1795089600,
@@ -150,5 +150,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-19T16:43:31.715151+00:00"
+  "last_stop_check": "2026-11-19T17:13:37.466338+00:00"
 }
