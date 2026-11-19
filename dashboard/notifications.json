@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-19T08:13:31.913179+00:00",
+    "kind": "BUY",
+    "title": "ATLAS PAPER opened VVV",
+    "message": "Volatility Breakout 4H: PAPER buy at €21.0022, notional €100.00.",
+    "priority": "default"
+  }
+]
