@@ -29,6 +29,7 @@ EXACT = {
     "state.json", "events_strategies.jsonl", "failures.jsonl", "STATUS_STRATEGIES.md",
     "dashboard/strategies.json", "dashboard/sp500.json", "dashboard/equity_history.json",
     "dashboard/notifications.json", "sp500_demo/state.json",
+    "bluechip_demo/state.json", "dashboard/bluechip.json",
 }
 DIRECTORIES = ("strategy_states", "pilot_archive")
 
@@ -150,6 +151,18 @@ def validate(files):
             raise CheckpointError("ETF state/summary mismatch")
         if output.get("trades") != state.get("trades", [])[-10:][::-1]:
             raise CheckpointError("ETF trade history mismatch")
+    sleeve = "bluechip_demo/state.json"
+    demo_output = "dashboard/bluechip.json"
+    if (sleeve in files) != (demo_output in files):
+        raise CheckpointError("Incomplete blue-chip demo output pair")
+    if sleeve in files:
+        state, output = json_value(files[sleeve]), json_value(files[demo_output])
+        if output.get("paper_only") is not True or output.get("real_trading_enabled") is not False:
+            raise CheckpointError("Invalid blue-chip paper boundary")
+        if output.get("cash") != state.get("cash") or output.get("positions") != state.get("positions"):
+            raise CheckpointError("Blue-chip state/summary mismatch")
+        if output.get("trades") != state.get("trades", [])[-10:][::-1]:
+            raise CheckpointError("Blue-chip trade history mismatch")
     return cohort
 
 
@@ -403,7 +416,7 @@ def run_checkpoint(root, cycle_id, operation, *, fault=None):
 
 def cli_main(arguments=None):
     parser = argparse.ArgumentParser(description="Run one isolated PAPER checkpoint phase")
-    parser.add_argument("phase", choices=("crypto", "sp500", "verify"))
+    parser.add_argument("phase", choices=("crypto", "sp500", "bluechip", "verify"))
     parser.add_argument("--cycle-id", help="Stable identifier for local retries")
     args = parser.parse_args(arguments)
     root = Path.cwd().resolve()
@@ -421,7 +434,8 @@ def cli_main(arguments=None):
     mode = os.environ.get("ATLAS_CYCLE_MODE", "SIGNAL").upper() if args.phase == "crypto" else "DEMO"
     cycle_id = identity + ":" + args.phase + ":" + mode
     def operation():
-        name = "atlas_multi_runner" if args.phase == "crypto" else "atlas_sp500_runner"
+        name = {"crypto": "atlas_multi_runner", "sp500": "atlas_sp500_runner",
+                "bluechip": "atlas_bluechip_runner"}[args.phase]
         importlib.import_module(name).main()
     try:
         result = run_checkpoint(root, cycle_id, operation)

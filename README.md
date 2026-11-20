@@ -43,3 +43,16 @@ Il workflow parte automaticamente ogni ora. È possibile lanciarlo manualmente d
 Lo stato viene salvato nel repository dopo ogni ciclo.
 
 > I workflow schedulati di GitHub non sono un servizio real-time: possono subire ritardi. Per una strategia basata su candele 4h questo è accettabile per il paper test, ma non è adatto a execution ad alta frequenza.
+
+## Modulo azioni blue chip (demo €200, solo paper)
+
+`atlas_bluechip_runner.py` — conto virtuale separato, non tocca crypto ed ETF.
+
+- Universo: 18 grandi aziende in utile (NVIDIA, Broadcom, TSMC, ASML, Apple, Microsoft, Alphabet, Amazon, Meta, JPMorgan, Visa, Mastercard, Berkshire, Eli Lilly, J&J, Costco, Walmart, ExxonMobil)
+- Filtro utili: escluso chi ha utile netto TTM negativo (Yahoo fundamentals, aggiornato ogni 7 giorni)
+- Idoneo: sopra SMA200 e momentum 6 mesi (escluso l'ultimo mese) positivo
+- Revisione il primo giorno di borsa del mese: 3 posizioni, max 2 per settore, si tiene finché resta nei primi 6
+- Stop: 20% sotto la chiusura più alta, controllato a ogni chiusura
+- Frazioni di azione, conto in EUR; costi simulati: €1/ordine, cambio 0,25% per conversione, spread 0,06%
+- Output: `bluechip_demo/state.json`, `dashboard/bluechip.json` (menu **Azioni** della dashboard)
+- Replay storico ottimista: universo scelto oggi e filtro utili con bilanci attuali

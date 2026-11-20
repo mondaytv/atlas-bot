@@ -5,6 +5,8 @@ on:
     paths:
       - "atlas_multi_runner.py"
       - "atlas_sp500_runner.py"
+      - "atlas_bluechip_runner.py"
+      - "tests/test_bluechip.py"
       - "atlas_observability.py"
       - "atlas_storage.py"
       - "atlas_checkpoint.py"
@@ -18,6 +20,8 @@ on:
     paths:
       - "atlas_multi_runner.py"
       - "atlas_sp500_runner.py"
+      - "atlas_bluechip_runner.py"
+      - "tests/test_bluechip.py"
       - "atlas_observability.py"
       - "atlas_storage.py"
       - "atlas_checkpoint.py"
@@ -41,6 +45,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile helpers
-        run: python -m py_compile atlas_storage.py atlas_safe_push.py atlas_checkpoint.py atlas_multi_runner.py atlas_sp500_runner.py atlas_observability.py
+        run: python -m py_compile atlas_storage.py atlas_safe_push.py atlas_checkpoint.py atlas_multi_runner.py atlas_sp500_runner.py atlas_bluechip_runner.py atlas_observability.py
       - name: Run isolated fault-injection tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
