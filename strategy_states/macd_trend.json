@@ -5,47 +5,8 @@
   "strategy_name": "Volatility Breakout 4H",
   "started_at": "2026-11-03T07:25:14.858678+00:00",
   "initial_capital": 1000.0,
-  "cash": 875.0414075094749,
-  "positions": {
-    "VVV": {
-      "symbol": "VVV",
-      "pair": "VVVEUR",
-      "qty": 4.761406038632258,
-      "entry_price": 21.0021996,
-      "entry_notional": 100.0,
-      "entry_fee": 0.8,
-      "cost_total": 100.8,
-      "entry_ts": "2026-11-19T08:13:31.912948+00:00",
-      "entry_candle_ts": 1795060800,
-      "high_water": 21.51,
-      "trailing_distance": 1.6681428571428571,
-      "trailing_stop": 19.841857142857144,
-      "holding_cycles": 4,
-      "entry_context": {
-        "close": 21.011,
-        "rsi": 72.92000712631395,
-        "atr": 0.8340714285714286,
-        "atr_pct": 3.9696893463967853,
-        "adx": 53.89197158235528,
-        "slope200": 0.016514020078739478,
-        "sma20": 19.089350000000003,
-        "sma50": 18.00966,
-        "sma100": 18.451430000000002,
-        "sma200": 20.046885,
-        "ema20": 19.151739031059066,
-        "ema50": 18.580169708003158,
-        "roc3": 10.526038926880577,
-        "roc12": 7.660381225660995,
-        "score": 2.5511509965202395,
-        "spread_pct": 0.05716463414634363,
-        "buy_impact_pct": 0.04858803353657848,
-        "sell_impact_pct": 0.0485766006097621,
-        "estimated_roundtrip_cost_pct": 1.6971646341463407,
-        "required_edge_pct": 2.545746951219511
-      },
-      "execution_lane": "PAPER_EXPERIMENTAL"
-    }
-  },
+  "cash": 967.7651449602893,
+  "positions": {},
   "trades": [
     {
       "symbol": "UNI",
@@ -94,11 +55,23 @@
       "reason": "INTRABAR_HARD_STOP_6PCT",
       "fees": 1.5418066730374838,
       "execution_lane": "PAPER_EXPERIMENTAL"
+    },
+    {
+      "symbol": "VVV",
+      "entry_ts": "2026-11-19T08:13:31.912948+00:00",
+      "exit_ts": "2026-11-20T00:43:51.057856+00:00",
+      "entry_price": 21.0021996,
+      "exit_price": 19.631073,
+      "qty": 4.761406038632258,
+      "pnl": -8.076262549185557,
+      "reason": "INTRABAR_HARD_STOP_6PCT",
+      "fees": 1.5477720762162455,
+      "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
   "cycles": 104,
   "max_equity": 1002.9243984776699,
-  "max_drawdown_pct": 3.3936086786531114,
+  "max_drawdown_pct": 3.5056733658836667,
   "last_cycle": "2026-11-20T00:14:12.336719+00:00",
   "last_signals": {
     "BTC": 1795118400,
@@ -153,5 +126,5 @@
   "prior_cohort_archive_file": "pilot_archive/macd_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
   "retired_reason": null,
-  "last_stop_check": "2026-11-19T23:43:47.221894+00:00"
+  "last_stop_check": "2026-11-20T00:43:51.058902+00:00"
 }
