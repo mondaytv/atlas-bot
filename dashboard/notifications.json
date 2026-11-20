@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-11-20T04:14:22.612760+00:00",
+    "kind": "AUTO_DEMOTION",
+    "title": "ATLAS PAPER demoted Volatility Breakout 4H",
+    "message": "Forward entries disabled: LOSS_STREAK_5,PROFIT_FACTOR_0.00. Replay validation continues.",
+    "priority": "high"
+  }
+]
