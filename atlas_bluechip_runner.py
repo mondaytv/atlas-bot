@@ -15,8 +15,6 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
-
 from atlas_storage import atomic_write_text
 
 
@@ -112,6 +110,8 @@ def load_state() -> dict:
 # ---------------------------------------------------------------- market data
 
 def fetch_chart(symbol: str, range_: str = "5y") -> list[dict]:
+    import requests  # network only; offline tests never need it
+
     response = requests.get(
         CHART_URL.format(symbol=symbol),
         params={"range": range_, "interval": "1d", "events": "history"},
@@ -136,6 +136,8 @@ def fetch_chart(symbol: str, range_: str = "5y") -> list[dict]:
 
 def fetch_net_income_ttm(symbol: str) -> dict:
     """Latest trailing-twelve-month net income (sign is all that matters)."""
+    import requests
+
     now = int(datetime.now(timezone.utc).timestamp())
     response = requests.get(
         FUNDAMENTALS_URL.format(symbol=symbol),
