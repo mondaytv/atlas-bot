@@ -8,6 +8,7 @@ on:
       - ".github/workflows/atlas.yml"
       - "atlas_multi_runner.py"
       - "atlas_sp500_runner.py"
+      - "atlas_bluechip_runner.py"
       - "atlas_control.json"
   schedule:
     # Free fallback if the public relay is interrupted.
@@ -153,6 +154,22 @@ jobs:
             sleep 20
           done
 
+      - name: Run blue-chip stocks demo sleeve at daily candle close
+        id: bluechip
+        if: steps.due.outputs.run == 'true' && steps.due.outputs.cycle_mode == 'SIGNAL'
+        continue-on-error: true
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python atlas_bluechip_runner.py; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::warning::Blue-chip demo feed unavailable; crypto models were not interrupted"
+              exit 1
+            fi
+            echo "Blue-chip demo attempt $attempt failed; retrying in 20 seconds"
+            sleep 20
+          done
+
       - name: Commit updated paper state
         if: steps.due.outputs.run == 'true'
         shell: bash
@@ -165,6 +182,8 @@ jobs:
           if [ -f dashboard/notifications.json ]; then git add dashboard/notifications.json; fi
           if [ -d sp500_demo ]; then git add sp500_demo; fi
           if [ -f dashboard/sp500.json ]; then git add dashboard/sp500.json; fi
+          if [ -d bluechip_demo ]; then git add bluechip_demo; fi
+          if [ -f dashboard/bluechip.json ]; then git add dashboard/bluechip.json; fi
           git add STATUS_STRATEGIES.md events_strategies.jsonl dashboard/strategies.json
           if [ -f failures.jsonl ]; then git add failures.jsonl; fi
           if [ -f dashboard/equity_history.json ]; then git add dashboard/equity_history.json; fi
@@ -220,6 +239,7 @@ jobs:
           cp dashboard/strategies.json "$dashboard_tmp/strategies.json"
           if [ -f dashboard/equity_history.json ]; then cp dashboard/equity_history.json "$dashboard_tmp/equity_history.json"; fi
           if [ -f dashboard/sp500.json ]; then cp dashboard/sp500.json "$dashboard_tmp/sp500.json"; fi
+          if [ -f dashboard/bluechip.json ]; then cp dashboard/bluechip.json "$dashboard_tmp/bluechip.json"; fi
           git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" "$dashboard_tmp/repo"
           cd "$dashboard_tmp/repo"
           git fetch origin data
@@ -227,11 +247,13 @@ jobs:
           cp "$dashboard_tmp/strategies.json" strategies.json
           if [ -f "$dashboard_tmp/equity_history.json" ]; then cp "$dashboard_tmp/equity_history.json" equity_history.json; fi
           if [ -f "$dashboard_tmp/sp500.json" ]; then cp "$dashboard_tmp/sp500.json" sp500.json; fi
+          if [ -f "$dashboard_tmp/bluechip.json" ]; then cp "$dashboard_tmp/bluechip.json" bluechip.json; fi
           git config user.name "atlas-bot"
           git config user.email "atlas-bot@users.noreply.github.com"
           git add strategies.json
           if [ -f equity_history.json ]; then git add equity_history.json; fi
           if [ -f sp500.json ]; then git add sp500.json; fi
+          if [ -f bluechip.json ]; then git add bluechip.json; fi
           if git diff --cached --quiet; then
             echo "Dashboard state unchanged"
           else
@@ -240,7 +262,7 @@ jobs:
           fi
 
       - name: Notify stale data or workflow failure
-        if: ${{ always() && (failure() || steps.due.outputs.stale == 'true' || steps.sp500.outcome == 'failure') }}
+        if: ${{ always() && (failure() || steps.due.outputs.stale == 'true' || steps.sp500.outcome == 'failure' || steps.bluechip.outcome == 'failure') }}
         shell: bash
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
