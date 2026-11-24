@@ -59,7 +59,11 @@ KEEP_RANK = 6                 # a held name survives the monthly review while ra
 MOMENTUM_LOOKBACK = 126       # ~6 months
 MOMENTUM_SKIP = 21            # skip the most recent ~month
 TREND_SMA = 200
-TRAILING_STOP_PCT = 0.20      # close-based, from the highest close since entry
+# No trailing stop since 2026-11-24: on 2003-2026 daily history every stop level
+# (15/20/25%) lowered returns and did not reduce the worst drawdown.
+# Set a fraction (e.g. 0.20) to re-enable a close-based stop from the highest close.
+TRAILING_STOP_PCT: float | None = None
+STOP_REMOVED_ON = "2026-11-24"
 MIN_ORDER_EUR = 20.0
 COMMISSION_PER_ORDER_EUR = 1.0
 FX_FEE_PCT = 0.0025           # per EUR<->USD conversion
@@ -281,7 +285,7 @@ def buy(state: dict, symbol: str, budget_eur: float, close: float, rate: float, 
         "entry_date": day,
         "high_close_usd": close,
         "last_close_usd": close,
-        "stop_usd": close * (1 - TRAILING_STOP_PCT),
+        "stop_usd": close * (1 - TRAILING_STOP_PCT) if TRAILING_STOP_PCT else None,
     }
     return True
 
@@ -318,6 +322,12 @@ def step(state: dict, data: dict, i: int) -> list[dict]:
         if not close:
             continue
         position["last_close_usd"] = close
+        if not TRAILING_STOP_PCT:
+            position["high_close_usd"] = max(position["high_close_usd"], close)
+            position["stop_usd"] = None
+            continue
+        if position.get("stop_usd") is None:
+            position["stop_usd"] = position["high_close_usd"] * (1 - TRAILING_STOP_PCT)
         if close <= position["stop_usd"]:
             trade = sell(state, symbol, close, rate, day, "TRAILING_STOP")
             events.append({"date": day, "side": "SELL", **trade})
@@ -527,7 +537,8 @@ def write_outputs(state: dict, data: dict, n: int, decision: str, events: list[d
             "keep_rank": KEEP_RANK,
             "momentum": "rendimento 6 mesi escluso l'ultimo mese",
             "trend_sma": TREND_SMA,
-            "trailing_stop_pct": TRAILING_STOP_PCT * 100,
+            "trailing_stop_pct": TRAILING_STOP_PCT * 100 if TRAILING_STOP_PCT else None,
+            "stop_removed_on": None if TRAILING_STOP_PCT else STOP_REMOVED_ON,
             "rebalance": "primo giorno di borsa del mese",
             "fractional_shares": True,
             "commission_per_order_eur": COMMISSION_PER_ORDER_EUR,

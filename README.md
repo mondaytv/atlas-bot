@@ -52,7 +52,7 @@ Lo stato viene salvato nel repository dopo ogni ciclo.
 - Filtro utili: escluso chi ha utile netto TTM negativo (Yahoo fundamentals, aggiornato ogni 7 giorni)
 - Idoneo: sopra SMA200 e momentum 6 mesi (escluso l'ultimo mese) positivo
 - Revisione il primo giorno di borsa del mese: 3 posizioni, max 2 per settore, si tiene finché resta nei primi 6
-- Stop: 20% sotto la chiusura più alta, controllato a ogni chiusura
+- Nessuno stop dal 24/11/2026: nel test storico 2003-2026 ogni livello di stop (15/20/25%) abbassava il rendimento senza ridurre il calo peggiore (`research/bluechip_history.py`)
 - Frazioni di azione, conto in EUR; costi simulati: €1/ordine, cambio 0,25% per conversione, spread 0,06%
 - Output: `bluechip_demo/state.json`, `dashboard/bluechip.json` (menu **Azioni** della dashboard)
 - Replay storico ottimista: universo scelto oggi e filtro utili con bilanci attuali

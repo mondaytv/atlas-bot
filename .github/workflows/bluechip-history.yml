@@ -1,0 +1,32 @@
+name: Blue-chip 20-year historical test
+
+# Research only: reads public prices, writes a report to the job summary
+# and an artifact. It never touches account state or the paper engine.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "research/bluechip_history.py"
+      - ".github/workflows/bluechip-history.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run the twenty-year test
+        env:
+          BLUECHIP_HISTORY_OUT: bluechip_history.json
+        run: python research/bluechip_history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bluechip-history
+          path: bluechip_history.json
