@@ -36,11 +36,39 @@ CRISES = [
     ("Ribasso 2022", "2022-01-01", "2022-12-31"),
 ]
 BENCH_SYMBOL = "SPY"
+HISTORY_FROM = 946684800  # 2000-01-01; Yahoo returns monthly bars for range=max, so ask by dates
+
+
+def fetch_daily(symbol: str) -> list[dict]:
+    """Daily closes since 2000, requested by explicit dates and checked to really be daily."""
+    import time
+
+    import requests
+
+    response = requests.get(
+        bc.CHART_URL.format(symbol=symbol),
+        params={"period1": HISTORY_FROM, "period2": int(time.time()), "interval": "1d", "events": "history"},
+        headers=bc.HEADERS,
+        timeout=30,
+    )
+    response.raise_for_status()
+    result = (response.json().get("chart", {}).get("result") or [None])[0]
+    if not result:
+        raise RuntimeError(f"{symbol} history unavailable")
+    quote = result["indicators"]["quote"][0]
+    bars = [{"ts": int(ts), "close": float(c)} for ts, c in zip(result.get("timestamp") or [], quote["close"])
+            if c is not None and c > 0]
+    gaps = sorted(b["ts"] - a["ts"] for a, b in zip(bars, bars[1:]))
+    if len(bars) < 500 or gaps[len(gaps) // 2] > 4 * 86400:
+        raise RuntimeError(f"{symbol} history is not daily ({len(bars)} bars)")
+    return bars
 
 
 def metrics(curve: list[tuple[str, float]], capital: float) -> dict:
+    from datetime import date as _date
+
     final = curve[-1][1]
-    years = max(len(curve) / 252, 1e-9)
+    years = max((_date.fromisoformat(curve[-1][0]) - _date.fromisoformat(curve[0][0])).days / 365.25, 1e-9)
     peak, peak_date, max_dd, dd_peak, dd_trough = curve[0][1], curve[0][0], 0.0, None, None
     for date, value in curve:
         if value > peak:
@@ -113,12 +141,12 @@ def load() -> tuple[dict, int, int]:
     charts, missing = {}, []
     for symbol in list(bc.INFO) + [BENCH_SYMBOL]:
         try:
-            charts[symbol] = bc.fetch_chart(symbol, range_="max")
+            charts[symbol] = fetch_daily(symbol)
         except Exception as error:  # report, do not hide
             missing.append(f"{symbol}: {error}")
     if missing:
         print("Feed mancanti:", "; ".join(missing))
-    data = bc.build_dataset(charts, bc.fetch_chart(bc.FX_SYMBOL, range_="max"))
+    data = bc.build_dataset(charts, fetch_daily(bc.FX_SYMBOL))
     n = bc.completed_length(data)
     first_fx = next(i for i in range(n) if data["fx"][i])
     start = max(bc.WARMUP, first_fx + 1)
