@@ -114,6 +114,23 @@ class BlueChipTests(unittest.TestCase):
         self.assertEqual(bc.completed_length(data, open_ts + 6 * 3600 + 1800), 1)  # just closed
         self.assertEqual(bc.completed_length(data, open_ts + 7 * 3600), 2)   # 30 min after close
 
+    def test_forward_benchmarks_start_with_the_account(self):
+        data = synthetic()
+        n = len(data["dates"])
+        state = bc.blank_state()
+        bc.run_forward(state, data, n - 30)
+        self.assertEqual(state["forward_start_date"], data["dates"][n - 31])
+        bc.run_forward(state, data, n)
+        bench = bc.forward_benchmarks(state, data, n, bc.liquidation_equity(state, data, n - 1))
+        self.assertEqual(bench["since"], data["dates"][n - 31])
+        self.assertEqual(bench["trading_days"], 30)
+        self.assertIsNone(bench["sp500_fund"])  # no fund prices in this synthetic set
+        self.assertGreater(bench["equal_weight_18"]["equity"], 0)
+        # Held from day 0 to day 0, the equal-weight basket only loses its entry costs.
+        flat = bc.hold_value(data, list(bc.INFO), n - 1, n - 1, fixed_fees=False)
+        self.assertLess(flat, bc.INITIAL_CAPITAL)
+        self.assertGreater(flat, bc.INITIAL_CAPITAL * 0.99)
+
     def test_main_runs_inside_checkpoint(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as scratch:
             root = Path(scratch).resolve()

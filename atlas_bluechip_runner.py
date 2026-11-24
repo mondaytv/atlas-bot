@@ -25,6 +25,7 @@ DASHBOARD_FILE = Path("dashboard/bluechip.json")
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 FUNDAMENTALS_URL = "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{symbol}"
 FX_SYMBOL = "EURUSD=X"
+BENCHMARK_FUND = "SPY"  # S&P 500 fund, only for the forward comparison
 HEADERS = {"Accept": "application/json", "User-Agent": "ATLAS-BlueChip-Demo/1.0"}
 
 # Large, profitable companies across several sectors. The live profitability
@@ -384,6 +385,7 @@ def run_forward(state: dict, data: dict, n: int) -> tuple[str, list[dict]]:
     last = state.get("last_date")
     if last is None:
         pending = [n - 1]
+        state.setdefault("forward_start_date", data["dates"][n - 1])
     else:
         pending = [i for i in range(n) if data["dates"][i] > last]
     events = []
@@ -417,6 +419,46 @@ def benchmark(data: dict, start: int, end: int) -> dict:
         value += qty * data["closes"][s][end] * (1 - HALF_SPREAD_PCT) / data["fx"][end] * (1 - FX_FEE_PCT)
     return {"mode": "EQUAL_WEIGHT_UNIVERSE_NO_FIXED_FEES", "names": len(names), "pnl": value - INITIAL_CAPITAL,
             "equity": value, "return_pct": (value / INITIAL_CAPITAL - 1) * 100}
+
+
+def forward_start(state: dict) -> str | None:
+    dates = [p["entry_date"] for p in state.get("positions", {}).values()]
+    dates += [t["entry_date"] for t in state.get("trades", [])]
+    return state.get("forward_start_date") or (min(dates) if dates else None)
+
+
+def hold_value(data: dict, symbols: list[str], start: int, end: int, fixed_fees: bool) -> float | None:
+    """Value in EUR of INITIAL_CAPITAL split equally across symbols at start and held to end."""
+    names = [s for s in symbols if data["closes"].get(s) and data["closes"][s][start] and data["closes"][s][end]]
+    if not names or not data["fx"][start] or not data["fx"][end]:
+        return None
+    fee = COMMISSION_PER_ORDER_EUR if fixed_fees else 0.0
+    slot = INITIAL_CAPITAL / len(names)
+    value = 0.0
+    for s in names:
+        qty = (slot - fee) * (1 - FX_FEE_PCT) * data["fx"][start] / (data["closes"][s][start] * (1 + HALF_SPREAD_PCT))
+        value += qty * data["closes"][s][end] * (1 - HALF_SPREAD_PCT) / data["fx"][end] * (1 - FX_FEE_PCT) - fee
+    return value
+
+
+def forward_benchmarks(state: dict, data: dict, n: int, equity: float) -> dict | None:
+    """Same EUR 200, same start day as the forward account, but bought and held."""
+    since = forward_start(state)
+    if not since or since not in data["dates"]:
+        return None
+    start, end = data["dates"].index(since), n - 1
+    rows = {"atlas": equity}
+    rows["equal_weight_18"] = hold_value(data, list(INFO), start, end, fixed_fees=False)
+    rows["sp500_fund"] = hold_value(data, [BENCHMARK_FUND], start, end, fixed_fees=True)
+    return {
+        "since": since,
+        "trading_days": end - start,
+        **{key: None if value is None else {"equity": value, "pnl": value - INITIAL_CAPITAL,
+                                            "return_pct": (value / INITIAL_CAPITAL - 1) * 100}
+           for key, value in rows.items()},
+        "notes": "Compra e tieni 18: peso uguale, cambio e spread, senza commissioni fisse. "
+                 "Fondo S&P 500 (SPY): un acquisto e una vendita con commissione, cambio e spread.",
+    }
 
 
 def run_replay(data: dict, n: int) -> dict:
@@ -549,6 +591,7 @@ def write_outputs(state: dict, data: dict, n: int, decision: str, events: list[d
             "short": False,
             "options": False,
         },
+        "forward_benchmarks": forward_benchmarks(state, data, n, equity),
         "historical_replay": replay,
         "data_source": "Yahoo Finance public chart and fundamentals feeds; demo use only",
     }
@@ -566,6 +609,10 @@ def load_market() -> dict:
             failed.append(symbol)
     if len(failed) > len(INFO) // 3:
         raise RuntimeError(f"Too many blue-chip feeds unavailable: {', '.join(failed)}")
+    try:
+        charts[BENCHMARK_FUND] = fetch_chart(BENCHMARK_FUND)
+    except Exception:
+        failed.append(BENCHMARK_FUND)
     data = build_dataset(charts, fetch_chart(FX_SYMBOL))
     data["failed_feeds"] = failed
     return data
