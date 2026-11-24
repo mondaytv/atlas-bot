@@ -80,7 +80,22 @@ class BlueChipTests(unittest.TestCase):
         bc.refresh_fundamentals(state, broken)
         self.assertTrue(all(bc.profitable(state, s) for s in bc.INFO))
 
+    def test_no_stop_by_default_keeps_crashing_holding(self):
+        data = synthetic(crash_symbol="NVDA")
+        state = bc.blank_state()
+        n = len(data["dates"])
+        i = n - 45
+        bc.buy(state, "NVDA", 60.0, data["closes"]["NVDA"][i], data["fx"][i], data["dates"][i])
+        self.assertIsNone(state["positions"]["NVDA"]["stop_usd"])
+        for j in range(i + 1, n):
+            state["last_rebalance_month"] = data["dates"][j][:7]
+            bc.step(state, data, j)
+        self.assertIn("NVDA", state["positions"])
+        self.assertFalse(any(t["reason"] == "TRAILING_STOP" for t in state["trades"]))
+
     def test_trailing_stop_sells_crashing_holding(self):
+        self.addCleanup(setattr, bc, "TRAILING_STOP_PCT", bc.TRAILING_STOP_PCT)
+        bc.TRAILING_STOP_PCT = 0.20
         data = synthetic(crash_symbol="NVDA")
         state = bc.blank_state()
         n = len(data["dates"])

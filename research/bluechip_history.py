@@ -23,11 +23,11 @@ sys.path.insert(0, str(ROOT))
 import atlas_bluechip_runner as bc  # noqa: E402
 
 VARIANTS = [
-    ("Regole attuali (3 titoli, stop 20%)", {}),
+    ("Regole attuali (3 titoli, senza stop)", {}),
     ("5 titoli", {"MAX_POSITIONS": 5}),
     ("Stop 15%", {"TRAILING_STOP_PCT": 0.15}),
+    ("Stop 20% (regole fino al 24/11/2026)", {"TRAILING_STOP_PCT": 0.20}),
     ("Stop 25%", {"TRAILING_STOP_PCT": 0.25}),
-    ("Senza stop", {"TRAILING_STOP_PCT": 0.99}),
     ("Regole attuali con 1.000 €", {"INITIAL_CAPITAL": 1000.0}),
 ]
 CRISES = [
