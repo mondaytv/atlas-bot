@@ -68,6 +68,7 @@ FUNDAMENTALS_MAX_AGE_DAYS = 7
 REAL_TRADING_ENABLED = False
 BROKER_VERIFIED = False
 WARMUP = TREND_SMA + 10
+SESSION_FINAL_AFTER_SECONDS = 7 * 3600  # 6.5 h regular session + 30 min
 
 
 def now_iso() -> str:
@@ -212,8 +213,9 @@ def build_dataset(charts: dict[str, list[dict]], fx_bars: list[dict]) -> dict:
 
 
 def completed_length(data: dict, now_epoch: float | None = None) -> int:
+    """Daily bars are stamped at the US open; a session is final 30 min after the close."""
     cutoff = datetime.now(timezone.utc).timestamp() if now_epoch is None else now_epoch
-    return sum(1 for ts in data["stamps"] if ts + 86400 <= cutoff)
+    return sum(1 for ts in data["stamps"] if ts + SESSION_FINAL_AFTER_SECONDS <= cutoff)
 
 
 # ------------------------------------------------------------------ signals
