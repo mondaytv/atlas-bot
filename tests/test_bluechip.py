@@ -92,6 +92,13 @@ class BlueChipTests(unittest.TestCase):
         self.assertNotIn("NVDA", state["positions"])
         self.assertEqual(state["trades"][-1]["reason"], "TRAILING_STOP")
 
+    def test_session_counts_only_after_the_us_close(self):
+        open_ts = 1_795_700_000 - (1_795_700_000 % DAY) + 14 * 3600 + 1800  # 14:30 UTC open
+        data = {"stamps": [open_ts - DAY, open_ts]}
+        self.assertEqual(bc.completed_length(data, open_ts + 3 * 3600), 1)   # market still open
+        self.assertEqual(bc.completed_length(data, open_ts + 6 * 3600 + 1800), 1)  # just closed
+        self.assertEqual(bc.completed_length(data, open_ts + 7 * 3600), 2)   # 30 min after close
+
     def test_main_runs_inside_checkpoint(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as scratch:
             root = Path(scratch).resolve()
