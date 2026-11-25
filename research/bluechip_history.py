@@ -23,8 +23,8 @@ sys.path.insert(0, str(ROOT))
 import atlas_bluechip_runner as bc  # noqa: E402
 
 VARIANTS = [
-    ("Regole attuali (media 200 giorni)", {}),
-    ("Media 150 giorni", {"TREND_SMA": 150}),
+    ("Regole attuali (media 150 giorni)", {}),
+    ("Media 200 giorni (fino al 25/11/2026)", {"TREND_SMA": 200}),
     ("Media 100 giorni", {"TREND_SMA": 100}),
     ("Media 50 giorni", {"TREND_SMA": 50}),
     ("Senza filtro della media", {"TREND_FILTER": False}),

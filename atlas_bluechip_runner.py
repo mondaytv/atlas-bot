@@ -59,7 +59,11 @@ MAX_PER_SECTOR = 2
 KEEP_RANK = 6                 # a held name survives the monthly review while ranked in the top 6
 MOMENTUM_LOOKBACK = 126       # ~6 months
 MOMENTUM_SKIP = 21            # skip the most recent ~month
-TREND_SMA = 200
+# 150 since 2026-11-25: on 2003-2026 history it beat 200 days on both return (+27.2% vs
+# +24.6%/yr) and worst drawdown (-39.7% vs -45.5%). The JSON key stays "sma200" for
+# compatibility; policy.trend_sma carries the real length.
+TREND_SMA = 150
+TREND_SMA_CHANGED_ON = "2026-11-25"
 TREND_FILTER = True          # research switch: False ignores the moving-average condition
 # No trailing stop since 2026-11-24: on 2003-2026 daily history every stop level
 # (15/20/25%) lowered returns and did not reduce the worst drawdown.
@@ -580,6 +584,7 @@ def write_outputs(state: dict, data: dict, n: int, decision: str, events: list[d
             "keep_rank": KEEP_RANK,
             "momentum": "rendimento 6 mesi escluso l'ultimo mese",
             "trend_sma": TREND_SMA,
+            "trend_sma_changed_on": TREND_SMA_CHANGED_ON,
             "trailing_stop_pct": TRAILING_STOP_PCT * 100 if TRAILING_STOP_PCT else None,
             "stop_removed_on": None if TRAILING_STOP_PCT else STOP_REMOVED_ON,
             "rebalance": "primo giorno di borsa del mese",

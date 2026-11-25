@@ -50,7 +50,7 @@ Lo stato viene salvato nel repository dopo ogni ciclo.
 
 - Universo: 18 grandi aziende in utile (NVIDIA, Broadcom, TSMC, ASML, Apple, Microsoft, Alphabet, Amazon, Meta, JPMorgan, Visa, Mastercard, Berkshire, Eli Lilly, J&J, Costco, Walmart, ExxonMobil)
 - Filtro utili: escluso chi ha utile netto TTM negativo (Yahoo fundamentals, aggiornato ogni 7 giorni)
-- Idoneo: sopra SMA200 e momentum 6 mesi (escluso l'ultimo mese) positivo
+- Idoneo: sopra la media a 150 giorni (200 fino al 25/11/2026; 150 ha reso di più con un calo peggiore minore nel test 2003-2026) e momentum 6 mesi (escluso l'ultimo mese) positivo
 - Revisione il primo giorno di borsa del mese: 3 posizioni, max 2 per settore, si tiene finché resta nei primi 6
 - Nessuno stop dal 24/11/2026: nel test storico 2003-2026 ogni livello di stop (15/20/25%) abbassava il rendimento senza ridurre il calo peggiore (`research/bluechip_history.py`)
 - Frazioni di azione, conto in EUR; costi simulati: €1/ordine, cambio 0,25% per conversione, spread 0,06%
