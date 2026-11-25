@@ -23,11 +23,12 @@ sys.path.insert(0, str(ROOT))
 import atlas_bluechip_runner as bc  # noqa: E402
 
 VARIANTS = [
-    ("Regole attuali (3 titoli, senza stop)", {}),
+    ("Regole attuali (media 200 giorni)", {}),
+    ("Media 150 giorni", {"TREND_SMA": 150}),
+    ("Media 100 giorni", {"TREND_SMA": 100}),
+    ("Media 50 giorni", {"TREND_SMA": 50}),
+    ("Senza filtro della media", {"TREND_FILTER": False}),
     ("5 titoli", {"MAX_POSITIONS": 5}),
-    ("Stop 15%", {"TRAILING_STOP_PCT": 0.15}),
-    ("Stop 20% (regole fino al 24/11/2026)", {"TRAILING_STOP_PCT": 0.20}),
-    ("Stop 25%", {"TRAILING_STOP_PCT": 0.25}),
     ("Regole attuali con 1.000 €", {"INITIAL_CAPITAL": 1000.0}),
 ]
 CRISES = [
@@ -122,10 +123,18 @@ def buy_hold_curve(data: dict, symbols: list[str], start: int, n: int, capital: 
 
 def simulate(data: dict, start: int, n: int) -> tuple[list[tuple[str, float]], dict]:
     state = bc.blank_state()
-    curve, orders = [], 0
+    curve, orders, cash_days, run, longest, run_from, longest_from = [], 0, 0, 0, 0, None, None
     for i in range(start, n):
         orders += len(bc.step(state, data, i))
         curve.append((data["dates"][i], bc.liquidation_equity(state, data, i)))
+        if state["positions"]:
+            run = 0
+        else:
+            cash_days += 1
+            run_from = data["dates"][i] if run == 0 else run_from
+            run += 1
+            if run > longest:
+                longest, longest_from = run, run_from
     trades = state["trades"]
     stats = {
         "orders": orders,
@@ -133,6 +142,9 @@ def simulate(data: dict, start: int, n: int) -> tuple[list[tuple[str, float]], d
         "win_rate_pct": sum(1 for t in trades if t["pnl"] > 0) / len(trades) * 100 if trades else 0.0,
         "stops": sum(1 for t in trades if t["reason"] == "TRAILING_STOP"),
         "commissions_eur": orders * bc.COMMISSION_PER_ORDER_EUR,
+        "all_cash_pct": cash_days / max(n - start, 1) * 100,
+        "longest_all_cash_days": longest,
+        "longest_all_cash_from": longest_from,
     }
     return curve, stats
 
@@ -153,13 +165,17 @@ def load() -> tuple[dict, int, int]:
     return data, start, n
 
 
+def num1(value: float) -> str:
+    return f"{value:.1f}".replace(".", ",")
+
+
 def fmt(value: float, suffix: str = "%") -> str:
     return f"{value:+.1f}{suffix}".replace(".", ",")
 
 
 def main() -> None:
     data, start, n = load()
-    defaults = {k: getattr(bc, k) for k in ("MAX_POSITIONS", "TRAILING_STOP_PCT", "INITIAL_CAPITAL")}
+    defaults = {k: getattr(bc, k) for k in ("MAX_POSITIONS", "TRAILING_STOP_PCT", "INITIAL_CAPITAL", "TREND_SMA", "TREND_FILTER")}
     results = []
     for label, overrides in VARIANTS:
         for key, value in {**defaults, **overrides}.items():
@@ -184,15 +200,17 @@ def main() -> None:
         f"Stesse regole e stessi costi del conto Azioni. Capitale {capital:.0f} € (una riga con 1.000 €). "
         "Prezzi senza dividendi per tutti. Elenco titoli scelto nel 2026: risultato ottimista.",
         "",
-        "| Strategia | Valore finale | Totale | All'anno | Calo massimo | Ordini | Stop |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Strategia | Valore finale | Totale | All'anno | Calo massimo | Ordini | Tutto in contanti | Più lungo senza azioni |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in results:
         lines.append(f"| {r['label']} | {r['final']:.0f} € | {fmt(r['total_return_pct'])} | {fmt(r['annualized_pct'])} | "
-                     f"{fmt(-r['max_drawdown_pct'])} | {r['orders']} | {r['stops']} |")
+                     f"{fmt(-r['max_drawdown_pct'])} | {r['orders']} | {num1(r['all_cash_pct'])}% | "
+                     f"{r['longest_all_cash_days']} sedute (circa {num1(r['longest_all_cash_days'] / 21)} mesi)"
+                     f"{' dal ' + r['longest_all_cash_from'] if r['longest_all_cash_from'] else ''} |")
     for r in bench_rows:
         lines.append(f"| {r['label']} | {r['final']:.0f} € | {fmt(r['total_return_pct'])} | {fmt(r['annualized_pct'])} | "
-                     f"{fmt(-r['max_drawdown_pct'])} | - | - |")
+                     f"{fmt(-r['max_drawdown_pct'])} | - | 0% | - |")
     lines += ["", f"Calo massimo regole attuali: da {base['max_drawdown_from']} a {base['max_drawdown_to']}. "
               f"Fondo S&P 500: da {spy['max_drawdown_from']} a {spy['max_drawdown_to']}.", "",
               "## Crisi", "", "| Periodo | Regole attuali | Compra e tieni 18 | Fondo S&P 500 |", "|---|---:|---:|---:|"]

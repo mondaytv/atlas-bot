@@ -60,6 +60,7 @@ KEEP_RANK = 6                 # a held name survives the monthly review while ra
 MOMENTUM_LOOKBACK = 126       # ~6 months
 MOMENTUM_SKIP = 21            # skip the most recent ~month
 TREND_SMA = 200
+TREND_FILTER = True          # research switch: False ignores the moving-average condition
 # No trailing stop since 2026-11-24: on 2003-2026 daily history every stop level
 # (15/20/25%) lowered returns and did not reduce the worst drawdown.
 # Set a fraction (e.g. 0.20) to re-enable a close-based stop from the highest close.
@@ -239,7 +240,7 @@ def features(data: dict, i: int, state: dict) -> list[dict]:
             row["sma200"] = sum(window) / TREND_SMA
             row["momentum_pct"] = (series[i - MOMENTUM_SKIP] / series[start] - 1) * 100
             row["above_trend"] = close > row["sma200"]
-            row["eligible"] = row["profitable"] and row["above_trend"] and row["momentum_pct"] > 0
+            row["eligible"] = row["profitable"] and (row["above_trend"] or not TREND_FILTER) and row["momentum_pct"] > 0
         rows.append(row)
     ranked = sorted((r for r in rows if r["eligible"]), key=lambda r: r["momentum_pct"], reverse=True)
     for rank, row in enumerate(ranked, start=1):
