@@ -69,34 +69,34 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 140,
+  "cycles": 141,
   "max_equity": 1002.9243984776699,
   "max_drawdown_pct": 3.747699925497159,
-  "last_cycle": "2026-11-25T08:18:55.642864+00:00",
+  "last_cycle": "2026-11-25T11:17:02.557063+00:00",
   "last_signals": {
     "BTC": 1795579200,
-    "ETH": 1795579200,
     "SOL": 1795579200,
+    "ETH": 1795579200,
     "XRP": 1795579200,
-    "ZEC": 1795579200,
-    "HYPE": 1795579200,
-    "LINK": 1795579200,
     "ADA": 1795579200,
-    "SUI": 1795579200,
+    "HYPE": 1795579200,
     "TRX": 1795579200,
     "LTC": 1795579200,
     "AVAX": 1795579200,
-    "NEAR": 1795579200,
-    "TAO": 1795579200,
-    "ZRO": 1795579200,
+    "ZEC": 1795579200,
+    "LINK": 1795579200,
     "XLM": 1795579200,
-    "VVV": 1795579200
+    "NEAR": 1795579200,
+    "SUI": 1795579200,
+    "VVV": 1795579200,
+    "TAO": 1795579200,
+    "ZRO": 1795579200
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-11-25T08:18:55.642764+00:00",
+    "updated_at": "2026-11-25T11:17:02.556959+00:00",
     "closed_trades": 0,
     "wins": 0,
     "losses": 0,
@@ -326,6 +326,10 @@
       {
         "ts": "2026-11-25T10:48:45.700185+00:00",
         "equity": 6852.674821648032
+      },
+      {
+        "ts": "2026-11-25T11:16:53.052100+00:00",
+        "equity": 6852.674821648032
       }
     ],
     "last_unlock_nonce": 0,
@@ -334,14 +338,14 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "updated_at": "2026-11-25T10:48:45.700185+00:00"
+    "updated_at": "2026-11-25T11:16:53.052100+00:00"
   },
   "scheduler": {
     "last_signal_bucket_4h": 1795579200,
-    "last_signal_cycle_at": "2026-11-25T08:19:06.588181+00:00",
-    "last_check_at": "2026-11-25T10:48:45.700269+00:00",
-    "last_check_bucket_30m": 997557,
-    "last_mode": "STOP_ONLY",
+    "last_signal_cycle_at": "2026-11-25T11:17:14.620684+00:00",
+    "last_check_at": "2026-11-25T11:17:14.620684+00:00",
+    "last_check_bucket_30m": 997558,
+    "last_mode": "SIGNAL",
     "stop_checks": 914
   },
   "last_stop_check": "2026-11-25T10:48:45.700269+00:00"
