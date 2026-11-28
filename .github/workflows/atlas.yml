@@ -35,9 +35,10 @@ jobs:
     env:
       DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
       STOP_CHECK_MINUTES: "30"
-      TEST_UNTIL: "2026-12-03T08:00:00+00:00"
-      MAX_SIGNAL_CYCLES: "240"
-      MAX_STOP_CHECKS: "1500"
+      # Extended from 2026-12-03 to the end of February 2027 (crypto, stocks and S&P 500).
+      TEST_UNTIL: "2027-02-28T08:00:00+00:00"
+      MAX_SIGNAL_CYCLES: "1200"
+      MAX_STOP_CHECKS: "6000"
     steps:
       - name: Checkout latest paper state
         uses: actions/checkout@v7
@@ -288,7 +289,7 @@ jobs:
             -d "ATLAS ${status}; run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
             "$NTFY_URL" || echo "::warning::ntfy notification failed"
 
-      - name: Disable private scheduled fallback after the 30-day test
+      - name: Disable private scheduled fallback after the paper test ends
         if: steps.due.outputs.end_test == 'true'
         shell: python
         run: |
@@ -316,6 +317,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Private scheduled fallback already disabled"
           else
-            git commit -m "Finish thirty-day ATLAS paper test"
+            git commit -m "Finish the ATLAS paper test"
             python3 "$GITHUB_WORKSPACE/atlas_safe_push.py" main
           fi
