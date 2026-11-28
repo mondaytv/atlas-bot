@@ -1569,6 +1569,16 @@ def build_chart_series(
     return charts
 
 
+def stale_after_minutes(states: dict) -> int:
+    """The public relay runs 30-minute stop checks only while a position is open.
+
+    With a flat book it starts one candle-close cycle every four hours, so the
+    data are only stale after that window plus a margin.
+    """
+    open_positions = sum(len(state.get("positions", {})) for state in states.values())
+    return 75 if open_positions else 270
+
+
 def observe_payload(payload: dict, states: dict) -> None:
     """Add optional telemetry without changing trading state or decisions."""
     try:
@@ -1658,7 +1668,7 @@ def run_stop_only_cycle(states: dict[str, dict], control: dict) -> None:
         payload = json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
         payload["generated_at"] = now_iso()
         payload["cycle_mode"] = "STOP_ONLY"
-        payload["stale_after_minutes"] = 75
+        payload["stale_after_minutes"] = stale_after_minutes(states)
         payload["global_risk"] = global_risk
         for summary in payload.get("strategies", []):
             summary.update(state_summaries.get(summary.get("id"), {}))
@@ -1832,7 +1842,8 @@ def main() -> None:
         "test_plan_id": TEST_PLAN_ID,
         "test_until": TEST_UNTIL,
         "cycle_mode": "SIGNAL",
-        "stale_after_minutes": 75,
+        "last_signal_cycle_at": now_iso(),
+        "stale_after_minutes": stale_after_minutes(states),
         "global_risk": global_risk,
         "evaluation_policy": {
             "mode": "experimental_paper_plus_validated_forward_plus_walk_forward",
