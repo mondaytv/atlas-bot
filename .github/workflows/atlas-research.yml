@@ -6,7 +6,9 @@ on:
     paths: ["research/**", ".github/workflows/atlas-research.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "43 */4 * * *"
+    # Daily fallback only: the public market watch requests one run per 4-hour
+    # candle, and a second scheduled run each window only spent Actions minutes.
+    - cron: "43 5 * * *"
 
 permissions:
   contents: write

@@ -88,8 +88,17 @@ jobs:
           last_raw = scheduler.get("last_check_at") or state.get("last_cycle")
           last = datetime.fromisoformat(last_raw.replace("Z", "+00:00")) if last_raw else None
           gap_minutes = (now - last).total_seconds() / 60 if last else None
-          stale = gap_minutes is None or gap_minutes > 75
-          missed = max(0, math.floor(gap_minutes / expected) - 1) if gap_minutes is not None else 0
+          # Stop checks every 30 minutes only while a position is open; with a
+          # flat book the public relay starts one cycle per 4-hour candle.
+          open_positions = 0
+          for book in [Path("state.json"), *sorted(Path("strategy_states").glob("*.json"))]:
+              try:
+                  open_positions += len(json.loads(book.read_text(encoding="utf-8")).get("positions", {}))
+              except (OSError, ValueError):
+                  pass
+          stale_limit = 75 if open_positions else 270
+          stale = gap_minutes is None or gap_minutes > stale_limit
+          missed = max(0, math.floor(gap_minutes / expected) - 1) if gap_minutes is not None and open_positions else 0
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"run={'true' if due else 'false'}\n")
