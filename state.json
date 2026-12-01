@@ -6808,6 +6808,14 @@
         "o": 53334.2,
         "t": 1796068800,
         "v": 118.36707137
+      },
+      {
+        "c": 55519.0,
+        "h": 55573.5,
+        "l": 54359.8,
+        "o": 54712.6,
+        "t": 1796083200,
+        "v": 68.83744368
       }
     ],
     "ETH": [
@@ -13618,6 +13626,14 @@
         "o": 1488.85,
         "t": 1796068800,
         "v": 1600.26917905
+      },
+      {
+        "c": 1563.91,
+        "h": 1566.02,
+        "l": 1518.74,
+        "o": 1528.54,
+        "t": 1796083200,
+        "v": 1121.31767151
       }
     ],
     "LINK": [
@@ -20428,6 +20444,14 @@
         "o": 8.26802,
         "t": 1796068800,
         "v": 38506.18191367
+      },
+      {
+        "c": 8.62987,
+        "h": 8.67029,
+        "l": 8.39054,
+        "o": 8.45373,
+        "t": 1796083200,
+        "v": 31937.91622514
       }
     ],
     "SOL": [
@@ -27238,6 +27262,14 @@
         "o": 64.53,
         "t": 1796068800,
         "v": 16537.45350855
+      },
+      {
+        "c": 67.78,
+        "h": 67.96,
+        "l": 66.03,
+        "o": 66.61,
+        "t": 1796083200,
+        "v": 12765.56330148
       }
     ],
     "XRP": [
@@ -34048,6 +34080,14 @@
         "o": 0.84925,
         "t": 1796068800,
         "v": 852090.13262952
+      },
+      {
+        "c": 0.87645,
+        "h": 0.879,
+        "l": 0.8578,
+        "o": 0.86475,
+        "t": 1796083200,
+        "v": 746124.57941541
       }
     ]
   },
@@ -38485,7 +38525,7 @@
   },
   "candle_revisions": {},
   "created_at": 1794206418,
-  "cycles": 107,
+  "cycles": 108,
   "epochs": [
     {
       "created_at": 1794206422,
@@ -38646,8 +38686,8 @@
   ],
   "errors": {},
   "failure_memory": {},
-  "generated_at": "2026-12-01T00:00:31+00:00",
-  "last_bucket": 124728,
+  "generated_at": "2026-12-01T04:00:33+00:00",
+  "last_bucket": 124729,
   "policy_hash": "e1ef85343f301bb391dda46e4d39325987bde3463ab1fded23133b1e32f1efff",
   "schema": 1,
   "screening_paper_status": "ACTIVE",
@@ -38865,9 +38905,9 @@
             "buy": 0.829088295353069
           }
         },
-        "buy_hold_pnl_eur": 3.4285105003718486,
+        "buy_hold_pnl_eur": 5.374590652089796,
         "cash": 893.5586304415749,
-        "equity": 996.185996371548,
+        "equity": 997.7676400315323,
         "equity_stale": false,
         "last_action": "WAIT",
         "last_signal_t": 1795233600,
@@ -38999,15 +39039,34 @@
           "buy": 0.975235008
         }
       },
-      "buy_hold_pnl_eur": -15.70969032652587,
-      "cash": 994.9075510480639,
-      "equity": 994.9075510480639,
+      "buy_hold_pnl_eur": -14.125546169663167,
+      "cash": 894.1075510480639,
+      "equity": 993.2532470910893,
       "equity_stale": false,
-      "last_action": "WAIT",
-      "last_signal_t": 1796068800,
-      "max_drawdown_pct": 0.5092448951936168,
+      "last_action": "PAPER_BUY_SOL",
+      "last_signal_t": 1796083200,
+      "max_drawdown_pct": 0.6746752908910691,
       "peak": 1000.0,
-      "position": null,
+      "position": {
+        "cost_total": 100.8,
+        "entry_at": 1796097633,
+        "entry_context": {
+          "atr": 1.385714285714283,
+          "c": 67.78,
+          "rsi": 68.9895470383275,
+          "sma20": 65.29249999999999,
+          "sma50": 65.0034
+        },
+        "entry_fee": 0.8,
+        "entry_notional": 100.0,
+        "entry_price": 67.783554,
+        "lane": "FUTURE_SHADOW_PAPER",
+        "qty": 1.4752841080005927,
+        "signal_t": 1796083200,
+        "stop": 65.70498257142857,
+        "symbol": "SOL",
+        "target": 74.71212542857141
+      },
       "started_at": 1794206422,
       "status": "PAPER_RESEARCH",
       "trades": [
@@ -39054,15 +39113,34 @@
           "buy": 0.975235008
         }
       },
-      "buy_hold_pnl_eur": -15.70969032652587,
-      "cash": 993.8967455992766,
-      "equity": 993.8967455992766,
+      "buy_hold_pnl_eur": -14.125546169663167,
+      "cash": 893.0967455992767,
+      "equity": 992.2532704746357,
       "equity_stale": false,
-      "last_action": "WAIT",
-      "last_signal_t": 1796068800,
-      "max_drawdown_pct": 0.6103254400723346,
+      "last_action": "PAPER_BUY_ETH",
+      "last_signal_t": 1796083200,
+      "max_drawdown_pct": 0.7746729525364371,
       "peak": 1000.0,
-      "position": null,
+      "position": {
+        "cost_total": 100.8,
+        "entry_at": 1796097633,
+        "entry_context": {
+          "atr": 30.921428571428596,
+          "c": 1563.91,
+          "rsi": 64.68579583099742,
+          "sma20": 1515.1975,
+          "sma50": 1535.0012
+        },
+        "entry_fee": 0.8,
+        "entry_notional": 100.0,
+        "entry_price": 1564.742886,
+        "lane": "FUTURE_SHADOW_PAPER",
+        "qty": 0.06390826307294041,
+        "signal_t": 1796083200,
+        "stop": 1502.9000288571428,
+        "symbol": "ETH",
+        "target": 1812.1143145714288
+      },
       "started_at": 1794206422,
       "status": "PAPER_RESEARCH",
       "trades": [
@@ -39109,15 +39187,34 @@
           "buy": 0.975235008
         }
       },
-      "buy_hold_pnl_eur": -15.70969032652587,
-      "cash": 980.7755308481899,
-      "equity": 980.7755308481899,
+      "buy_hold_pnl_eur": -14.125546169663167,
+      "cash": 879.9755308481899,
+      "equity": 979.1320557235489,
       "equity_stale": false,
-      "last_action": "WAIT",
-      "last_signal_t": 1796068800,
-      "max_drawdown_pct": 1.9224469151810086,
+      "last_action": "PAPER_BUY_ETH",
+      "last_signal_t": 1796083200,
+      "max_drawdown_pct": 2.086794427645111,
       "peak": 1000.0,
-      "position": null,
+      "position": {
+        "cost_total": 100.8,
+        "entry_at": 1796097633,
+        "entry_context": {
+          "atr": 30.921428571428596,
+          "c": 1563.91,
+          "rsi": 64.68579583099742,
+          "sma20": 1515.1975,
+          "sma50": 1535.0012
+        },
+        "entry_fee": 0.8,
+        "entry_notional": 100.0,
+        "entry_price": 1564.742886,
+        "lane": "FUTURE_SHADOW_PAPER",
+        "qty": 0.06390826307294041,
+        "signal_t": 1796083200,
+        "stop": 1471.9786002857143,
+        "symbol": "ETH",
+        "target": 1812.1143145714288
+      },
       "started_at": 1794206422,
       "status": "PAPER_RESEARCH",
       "trades": [
@@ -39160,5 +39257,5 @@
       ]
     }
   },
-  "source_commit": "6f9bb6b3fe8ed16198a2db785baec709b174080d"
+  "source_commit": "dcf60ea730778b42e79efab45738e63ae5447445"
 }
