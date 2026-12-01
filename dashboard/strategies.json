@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:50:02.915519+00:00",
+  "generated_at": "2026-12-01T09:20:05.829981+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -28,7 +28,7 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "history_points": 18,
+    "history_points": 19,
     "entries_allowed": true
   },
   "evaluation_policy": {
