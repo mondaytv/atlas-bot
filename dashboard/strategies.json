@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T00:20:03.680302+00:00",
+  "generated_at": "2026-12-01T00:49:47.180038+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -14,7 +14,7 @@
   "experimental_capital": 0,
   "test_plan_id": "definitive-paper-experimental-v1-2026-11",
   "test_until": "2027-02-28T08:00:00+00:00",
-  "cycle_mode": "SIGNAL",
+  "cycle_mode": "STOP_ONLY",
   "last_signal_cycle_at": "2026-12-01T00:20:03.680321+00:00",
   "stale_after_minutes": 270,
   "global_risk": {
@@ -28,7 +28,7 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "history_points": 1,
+    "history_points": 2,
     "entries_allowed": true
   },
   "evaluation_policy": {
