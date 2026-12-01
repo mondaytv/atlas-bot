@@ -2,7 +2,7 @@
 
 Ricerca separata dai sette conti originali. Nessun ordine reale.
 
-Snapshot: 2026-11-26T20:00:47+00:00 · codice: `26a1c3e42a924b5720c716cb30898bbebe6fcd8f`
+Snapshot: 2026-12-01T00:00:31+00:00 · codice: `6f9bb6b3fe8ed16198a2db785baec709b174080d`
 
 Tentativi registrati: **128** · idonee storiche: **0** · qualificate nel laboratorio: **0**
 
