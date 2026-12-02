@@ -6,9 +6,10 @@ on:
     paths: ["research/**", ".github/workflows/atlas-research.yml"]
   workflow_dispatch:
   schedule:
-    # Daily fallback only: the public market watch requests one run per 4-hour
-    # candle, and a second scheduled run each window only spent Actions minutes.
-    - cron: "43 5 * * *"
+    # One run per 4-hour candle, shortly after it closes. The repository is
+    # public, so scheduled runs cost no private Actions minutes and need no
+    # dispatch token from the dashboard repository.
+    - cron: "13 */4 * * *"
 
 permissions:
   contents: write
@@ -128,29 +129,6 @@ jobs:
             git commit -m "ATLAS isolated PAPER research checkpoint"
           fi
           python ../code/research/publish.py research-state
-
-      - name: Checkout separate public research report branch
-        uses: actions/checkout@v4
-        with:
-          repository: mondaytv/atlas-dashboard
-          ref: research
-          token: ${{ secrets.DASHBOARD_TOKEN }}
-          path: lab-public
-          fetch-depth: 2
-
-      - name: Mirror report without touching original data branch
-        working-directory: lab-public
-        run: |
-          set -euo pipefail
-          cp ../lab-state/research.json research.json
-          cp ../lab-state/README.md README.md
-          git config user.name atlas-research
-          git config user.email atlas-research@users.noreply.github.com
-          git add research.json README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "ATLAS autonomous research report (separate PAPER experiment)"
-          fi
-          python ../code/research/publish.py research
 
       - name: Package read-only input for the public five-minute screening runner
         id: screening-input

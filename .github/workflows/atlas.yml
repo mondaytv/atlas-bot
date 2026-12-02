@@ -33,7 +33,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
       STOP_CHECK_MINUTES: "30"
       # Extended from 2026-12-03 to the end of February 2027 (crypto, stocks and S&P 500).
       TEST_UNTIL: "2027-02-28T08:00:00+00:00"
@@ -239,37 +238,6 @@ jobs:
               except requests.RequestException:
                   print(f"::warning::ntfy delivery failed for {event.get('kind', 'UNKNOWN')}")
           print(f"Processed {len(events)} PAPER event notification(s)")
-
-      - name: Publish cockpit JSON on the data branch
-        if: ${{ always() && env.DASHBOARD_TOKEN != '' && steps.due.outputs.run == 'true' && !failure() }}
-        shell: bash
-        run: |
-          dashboard_tmp="$(mktemp -d)"
-          trap 'rm -rf "$dashboard_tmp"' EXIT
-          cp dashboard/strategies.json "$dashboard_tmp/strategies.json"
-          if [ -f dashboard/equity_history.json ]; then cp dashboard/equity_history.json "$dashboard_tmp/equity_history.json"; fi
-          if [ -f dashboard/sp500.json ]; then cp dashboard/sp500.json "$dashboard_tmp/sp500.json"; fi
-          if [ -f dashboard/bluechip.json ]; then cp dashboard/bluechip.json "$dashboard_tmp/bluechip.json"; fi
-          git clone "https://x-access-token:${DASHBOARD_TOKEN}@github.com/mondaytv/atlas-dashboard.git" "$dashboard_tmp/repo"
-          cd "$dashboard_tmp/repo"
-          git fetch origin data
-          git checkout -B data origin/data
-          cp "$dashboard_tmp/strategies.json" strategies.json
-          if [ -f "$dashboard_tmp/equity_history.json" ]; then cp "$dashboard_tmp/equity_history.json" equity_history.json; fi
-          if [ -f "$dashboard_tmp/sp500.json" ]; then cp "$dashboard_tmp/sp500.json" sp500.json; fi
-          if [ -f "$dashboard_tmp/bluechip.json" ]; then cp "$dashboard_tmp/bluechip.json" bluechip.json; fi
-          git config user.name "atlas-bot"
-          git config user.email "atlas-bot@users.noreply.github.com"
-          git add strategies.json
-          if [ -f equity_history.json ]; then git add equity_history.json; fi
-          if [ -f sp500.json ]; then git add sp500.json; fi
-          if [ -f bluechip.json ]; then git add bluechip.json; fi
-          if git diff --cached --quiet; then
-            echo "Dashboard state unchanged"
-          else
-            git commit -m "Update ATLAS dashboard JSON"
-            python3 "$GITHUB_WORKSPACE/atlas_safe_push.py" data
-          fi
 
       - name: Notify stale data or workflow failure
         if: ${{ always() && (failure() || steps.due.outputs.stale == 'true' || steps.sp500.outcome == 'failure' || steps.bluechip.outcome == 'failure') }}
