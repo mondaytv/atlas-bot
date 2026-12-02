@@ -1,6 +1,6 @@
 {
   "candle_revisions": {},
-  "cycles": 110,
+  "cycles": 111,
   "epochs": [
     {
       "created_at": 1794206422,
@@ -161,7 +161,7 @@
   ],
   "errors": {},
   "failure_memory": {},
-  "generated_at": "2026-12-02T00:21:25+00:00",
+  "generated_at": "2026-12-02T12:46:26+00:00",
   "historical_eligible": 0,
   "mass_screening": {
     "candidates_rechecked": 24,
@@ -503,8 +503,8 @@
         "equity_eur": 996.7296687797752,
         "equity_stale": false,
         "forward": {
-          "buy_hold_excess_eur": -6.317266340523281,
-          "buy_hold_pnl_eur": 3.0469351202985195,
+          "buy_hold_excess_eur": -6.68542185532645,
+          "buy_hold_pnl_eur": 3.4150906351016888,
           "closed_trades": 2,
           "fees_eur": 3.1994328127401217,
           "max_drawdown_pct": 0.825870348252078,
@@ -547,7 +547,7 @@
           "status": "PASS"
         },
         "id": "screen:4a316b82953516df67c8",
-        "last_action": "PAPER_SELL_MAX_HOLD",
+        "last_action": "WAIT",
         "position": null,
         "recipe": {
           "conditions": [
@@ -654,15 +654,15 @@
   "shadow": [
     {
       "benchmark_available": true,
-      "equity_eur": 991.7022666039936,
+      "equity_eur": 991.5266839073413,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 7.72018346819204,
-        "buy_hold_pnl_eur": -16.01791686419842,
+        "buy_hold_excess_eur": 7.25492627037573,
+        "buy_hold_pnl_eur": -15.728242363034436,
         "closed_trades": 1,
         "fees_eur": 1.5718350890972888,
-        "max_drawdown_pct": 0.8297733396006368,
-        "net_pnl_eur": -8.297733396006379,
+        "max_drawdown_pct": 0.8473316092658667,
+        "net_pnl_eur": -8.473316092658706,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -5.09244895193622,
@@ -786,15 +786,15 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 990.0703145775606,
+      "equity_eur": 991.2523158135747,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 6.088231441758985,
-        "buy_hold_pnl_eur": -16.01791686419842,
+        "buy_hold_excess_eur": 6.980558176609119,
+        "buy_hold_pnl_eur": -15.728242363034436,
         "closed_trades": 1,
         "fees_eur": 1.5636834322522304,
         "max_drawdown_pct": 0.9929685422439438,
-        "net_pnl_eur": -9.929685422439434,
+        "net_pnl_eur": -8.747684186425317,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -6.1032544007234435,
@@ -918,15 +918,15 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 976.9490998264738,
+      "equity_eur": 978.1311010624879,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": -7.032983309327783,
-        "buy_hold_pnl_eur": -16.01791686419842,
+        "buy_hold_excess_eur": -6.140656574477649,
+        "buy_hold_pnl_eur": -15.728242363034436,
         "closed_trades": 2,
         "fees_eur": 3.070770410066047,
         "max_drawdown_pct": 2.305090017352618,
-        "net_pnl_eur": -23.050900173526202,
+        "net_pnl_eur": -21.868898937512085,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -19.22446915181021,
@@ -1067,7 +1067,7 @@
       }
     }
   ],
-  "source_commit": "3c71f5c5550174a030ea3551105665061346f8b6",
+  "source_commit": "d0707330b7856b66fb6a16fa15360c0d31cab0af",
   "stale_after_minutes": 480,
   "trial_counts": {
     "DUPLICATE_TRAIN_BEHAVIOR": 12,
