@@ -1,7 +1,7 @@
 {
   "version": "bluechip-demo-v1",
   "test_plan_id": "bluechip-quality-momentum-v1-2026-11",
-  "generated_at": "2026-12-01T08:20:28.844368+00:00",
+  "generated_at": "2026-12-02T10:53:10.515472+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -9,17 +9,17 @@
   "capital": 200.0,
   "started_at": "2026-11-21T07:16:44.946890+00:00",
   "cash": 0.0,
-  "equity_liquidation": 200.90315655740562,
-  "pnl": 0.9031565574056231,
+  "equity_liquidation": 199.8509064823466,
+  "pnl": -0.14909351765339807,
   "realized_pnl": 0,
   "max_drawdown_pct": 4.280388116838566,
-  "cycles": 7,
-  "last_date": "2026-11-30",
-  "decision": "WAIT_NO_NEW_CANDLE",
+  "cycles": 8,
+  "last_date": "2026-12-01",
+  "decision": "HOLD",
   "last_events": [],
-  "last_rebalance_month": "2026-11",
-  "next_rebalance_month": "2026-12",
-  "eurusd": 1.0933263301849365,
+  "last_rebalance_month": "2026-12",
+  "next_rebalance_month": "2027-01",
+  "eurusd": 1.0882933139801025,
   "holdings": [
     {
       "symbol": "AAPL",
@@ -28,12 +28,12 @@
       "qty": 0.205744,
       "entry_date": "2026-11-19",
       "entry_price_usd": 349.31475445251465,
-      "close_usd": 354.0,
+      "close_usd": 351.19000244140625,
       "stop_usd": null,
       "cost_eur": 66.66666666666666,
-      "value_eur": 65.42984364965096,
-      "pnl_eur": -1.2368230170156949,
-      "pnl_pct": -1.8552345255235414
+      "value_eur": 65.20731237409264,
+      "pnl_eur": -1.4593542925740195,
+      "pnl_pct": -2.1890314388610332
     },
     {
       "symbol": "LLY",
@@ -42,12 +42,12 @@
       "qty": 0.053176,
       "entry_date": "2026-11-19",
       "entry_price_usd": 1351.5253311157226,
-      "close_usd": 1394.3199462890625,
+      "close_usd": 1376.93994140625,
       "stop_usd": null,
       "cost_eur": 66.66666666666667,
-      "value_eur": 66.62556322843706,
-      "pnl_eur": -0.041103438229612266,
-      "pnl_pct": -0.061655157344420175
+      "value_eur": 66.0914686859545,
+      "pnl_eur": -0.5751979807121756,
+      "pnl_pct": -0.8627969710682581
     },
     {
       "symbol": "V",
@@ -56,12 +56,12 @@
       "qty": 0.178614,
       "entry_date": "2026-11-19",
       "entry_price_usd": 402.370675,
-      "close_usd": 428.75,
+      "close_usd": 424.9700012207031,
       "stop_usd": null,
       "cost_eur": 66.66666666666666,
-      "value_eur": 68.8477496793176,
-      "pnl_eur": 2.1810830126509444,
-      "pnl_pct": 3.2716245189764237
+      "value_eur": 68.55212542229945,
+      "pnl_eur": 1.885458755632797,
+      "pnl_pct": 2.8281881334492054
     }
   ],
   "positions": {
@@ -73,7 +73,7 @@
       "cost_eur": 66.66666666666667,
       "entry_date": "2026-11-19",
       "high_close_usd": 1407.5899658203125,
-      "last_close_usd": 1394.3199462890625,
+      "last_close_usd": 1376.93994140625,
       "stop_usd": null
     },
     "V": {
@@ -84,7 +84,7 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 429.55999755859375,
-      "last_close_usd": 428.75,
+      "last_close_usd": 424.9700012207031,
       "stop_usd": null
     },
     "AAPL": {
@@ -95,7 +95,7 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 358.5400085449219,
-      "last_close_usd": 354.0,
+      "last_close_usd": 351.19000244140625,
       "stop_usd": null
     }
   },
@@ -105,9 +105,9 @@
       "symbol": "LLY",
       "name": "Eli Lilly",
       "sector": "Salute",
-      "close_usd": 1394.3199462890625,
-      "sma200": 1183.1373999023438,
-      "momentum_pct": 46.98266499639576,
+      "close_usd": 1376.93994140625,
+      "sma200": 1186.490332845052,
+      "momentum_pct": 47.14999158282171,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
@@ -117,46 +117,16 @@
       "net_income_ttm": 27580000000.0
     },
     {
-      "symbol": "MSFT",
-      "name": "Microsoft",
-      "sector": "Big Tech",
-      "close_usd": 487.20001220703125,
-      "sma200": 462.83366536458334,
-      "momentum_pct": 30.006379968470597,
+      "symbol": "MA",
+      "name": "Mastercard",
+      "sector": "Finanza",
+      "close_usd": 661.4199829101562,
+      "sma200": 561.3649985758464,
+      "momentum_pct": 28.77124707726708,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
       "rank": 2,
-      "held": false,
-      "profit_status": "PROFIT",
-      "net_income_ttm": 142631000000.0
-    },
-    {
-      "symbol": "AAPL",
-      "name": "Apple",
-      "sector": "Big Tech",
-      "close_usd": 354.0,
-      "sma200": 320.2839337158203,
-      "momentum_pct": 28.583009328920326,
-      "above_trend": true,
-      "profitable": true,
-      "eligible": true,
-      "rank": 3,
-      "held": true,
-      "profit_status": "PROFIT",
-      "net_income_ttm": 132175000000.0
-    },
-    {
-      "symbol": "MA",
-      "name": "Mastercard",
-      "sector": "Finanza",
-      "close_usd": 663.77001953125,
-      "sma200": 560.3396653238932,
-      "momentum_pct": 26.401812462047957,
-      "above_trend": true,
-      "profitable": true,
-      "eligible": true,
-      "rank": 4,
       "held": false,
       "profit_status": "PROFIT",
       "net_income_ttm": 16958000000.0
@@ -165,54 +135,84 @@
       "symbol": "V",
       "name": "Visa",
       "sector": "Finanza",
-      "close_usd": 428.75,
-      "sma200": 365.32826802571617,
-      "momentum_pct": 24.466411927909903,
+      "close_usd": 424.9700012207031,
+      "sma200": 366.09940144856773,
+      "momentum_pct": 26.082979568024122,
+      "above_trend": true,
+      "profitable": true,
+      "eligible": true,
+      "rank": 3,
+      "held": true,
+      "profit_status": "PROFIT",
+      "net_income_ttm": 23504000000.0
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "sector": "Big Tech",
+      "close_usd": 475.4599914550781,
+      "sma200": 463.14173197428386,
+      "momentum_pct": 25.93137005840047,
+      "above_trend": true,
+      "profitable": true,
+      "eligible": true,
+      "rank": 4,
+      "held": false,
+      "profit_status": "PROFIT",
+      "net_income_ttm": 142631000000.0
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple",
+      "sector": "Big Tech",
+      "close_usd": 351.19000244140625,
+      "sma200": 320.8204671223958,
+      "momentum_pct": 23.0206278511504,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
       "rank": 5,
       "held": true,
       "profit_status": "PROFIT",
-      "net_income_ttm": 23504000000.0
+      "net_income_ttm": 132175000000.0
     },
     {
-      "symbol": "JNJ",
-      "name": "Johnson & Johnson",
-      "sector": "Salute",
-      "close_usd": 270.9599914550781,
-      "sma200": 255.58593343098957,
-      "momentum_pct": 19.73026099598698,
+      "symbol": "XOM",
+      "name": "ExxonMobil",
+      "sector": "Energia",
+      "close_usd": 162.11000061035156,
+      "sma200": 157.95040008544922,
+      "momentum_pct": 22.585924713584294,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
       "rank": 6,
       "held": false,
       "profit_status": "PROFIT",
-      "net_income_ttm": 16095000000.0
+      "net_income_ttm": 40622000000.0
     },
     {
-      "symbol": "XOM",
-      "name": "ExxonMobil",
-      "sector": "Energia",
-      "close_usd": 161.5,
-      "sma200": 157.87340006510416,
-      "momentum_pct": 18.764978365503215,
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "sector": "Salute",
+      "close_usd": 265.80999755859375,
+      "sma200": 255.8394001261393,
+      "momentum_pct": 20.25177572569079,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
       "rank": 7,
       "held": false,
       "profit_status": "PROFIT",
-      "net_income_ttm": 40622000000.0
+      "net_income_ttm": 16095000000.0
     },
     {
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway",
       "sector": "Finanza",
-      "close_usd": 574.1199951171875,
-      "sma200": 511.13566630045574,
-      "momentum_pct": 14.434124786349578,
+      "close_usd": 573.719970703125,
+      "sma200": 511.7727327473958,
+      "momentum_pct": 14.688902778860236,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
@@ -225,9 +225,9 @@
       "symbol": "META",
       "name": "Meta Platforms",
       "sector": "Big Tech",
-      "close_usd": 633.469970703125,
-      "sma200": 626.1903975423177,
-      "momentum_pct": 2.060768240451649,
+      "close_usd": 647.969970703125,
+      "sma200": 626.0345971679687,
+      "momentum_pct": 1.0250497304928219,
       "above_trend": true,
       "profitable": true,
       "eligible": true,
@@ -237,12 +237,27 @@
       "net_income_ttm": 75249000000.0
     },
     {
+      "symbol": "COST",
+      "name": "Costco",
+      "sector": "Consumi",
+      "close_usd": 1077.06005859375,
+      "sma200": 976.9991975911458,
+      "momentum_pct": 0.057330936329469395,
+      "above_trend": true,
+      "profitable": true,
+      "eligible": true,
+      "rank": 10,
+      "held": false,
+      "profit_status": "PROFIT",
+      "net_income_ttm": 9226000000.0
+    },
+    {
       "symbol": "ASML",
       "name": "ASML",
       "sector": "Semiconduttori",
-      "close_usd": 1316.1300048828125,
-      "sma200": 1664.5487996419272,
-      "momentum_pct": 16.449729500824816,
+      "close_usd": 1332.5,
+      "sma200": 1664.2017325846355,
+      "momentum_pct": 9.732169344648156,
       "above_trend": false,
       "profitable": true,
       "eligible": false,
@@ -255,9 +270,9 @@
       "symbol": "JPM",
       "name": "JPMorgan Chase",
       "sector": "Finanza",
-      "close_usd": 322.30999755859375,
-      "sma200": 334.01126668294273,
-      "momentum_pct": 9.689357507720487,
+      "close_usd": 324.1099853515625,
+      "sma200": 334.0956665039063,
+      "momentum_pct": 7.863157176123448,
       "above_trend": false,
       "profitable": true,
       "eligible": false,
@@ -267,27 +282,12 @@
       "net_income_ttm": 65979000000.0
     },
     {
-      "symbol": "TSM",
-      "name": "TSMC",
-      "sector": "Semiconduttori",
-      "close_usd": 365.3699951171875,
-      "sma200": 418.60953348795573,
-      "momentum_pct": 9.026410195518686,
-      "above_trend": false,
-      "profitable": true,
-      "eligible": false,
-      "rank": null,
-      "held": false,
-      "profit_status": "PROFIT",
-      "net_income_ttm": 2527571475000.0
-    },
-    {
       "symbol": "NVDA",
       "name": "NVIDIA",
       "sector": "Semiconduttori",
-      "close_usd": 152.5500030517578,
-      "sma200": 208.13293385823567,
-      "momentum_pct": 7.0601772915707794,
+      "close_usd": 156.6699981689453,
+      "sma200": 207.756267191569,
+      "momentum_pct": 3.11917487356812,
       "above_trend": false,
       "profitable": true,
       "eligible": false,
@@ -297,42 +297,27 @@
       "net_income_ttm": 226257000000.0
     },
     {
-      "symbol": "COST",
-      "name": "Costco",
-      "sector": "Consumi",
-      "close_usd": 1079.72998046875,
-      "sma200": 976.4454638671875,
-      "momentum_pct": -1.818577240125474,
-      "above_trend": true,
+      "symbol": "TSM",
+      "name": "TSMC",
+      "sector": "Semiconduttori",
+      "close_usd": 378.32000732421875,
+      "sma200": 418.51606689453126,
+      "momentum_pct": 2.127389838161764,
+      "above_trend": false,
       "profitable": true,
       "eligible": false,
       "rank": null,
       "held": false,
       "profit_status": "PROFIT",
-      "net_income_ttm": 9226000000.0
-    },
-    {
-      "symbol": "AMZN",
-      "name": "Amazon",
-      "sector": "Big Tech",
-      "close_usd": 258.739990234375,
-      "sma200": 255.1455332438151,
-      "momentum_pct": -8.024599889977369,
-      "above_trend": true,
-      "profitable": true,
-      "eligible": false,
-      "rank": null,
-      "held": false,
-      "profit_status": "PROFIT",
-      "net_income_ttm": 134779000000.0
+      "net_income_ttm": 2527571475000.0
     },
     {
       "symbol": "WMT",
       "name": "Walmart",
       "sector": "Consumi",
-      "close_usd": 130.02999877929688,
-      "sma200": 116.83159968058268,
-      "momentum_pct": -8.095196898879086,
+      "close_usd": 127.3499984741211,
+      "sma200": 116.82999969482422,
+      "momentum_pct": -6.147419142915245,
       "above_trend": true,
       "profitable": true,
       "eligible": false,
@@ -342,12 +327,27 @@
       "net_income_ttm": 20878000000.0
     },
     {
+      "symbol": "AMZN",
+      "name": "Amazon",
+      "sector": "Big Tech",
+      "close_usd": 262.4800109863281,
+      "sma200": 255.16406656901043,
+      "momentum_pct": -10.404086574996384,
+      "above_trend": true,
+      "profitable": true,
+      "eligible": false,
+      "rank": null,
+      "held": false,
+      "profit_status": "PROFIT",
+      "net_income_ttm": 134779000000.0
+    },
+    {
       "symbol": "AVGO",
       "name": "Broadcom",
       "sector": "Semiconduttori",
-      "close_usd": 324.29998779296875,
-      "sma200": 375.1295998128255,
-      "momentum_pct": -17.351410762675545,
+      "close_usd": 341.8599853515625,
+      "sma200": 374.7431331380208,
+      "momentum_pct": -22.597800152602375,
       "above_trend": false,
       "profitable": true,
       "eligible": false,
@@ -360,9 +360,9 @@
       "symbol": "GOOGL",
       "name": "Alphabet (Google)",
       "sector": "Big Tech",
-      "close_usd": 295.1600036621094,
-      "sma200": 344.62693298339843,
-      "momentum_pct": -26.24219949899779,
+      "close_usd": 299.9800109863281,
+      "sma200": 344.29493306477866,
+      "momentum_pct": -27.444321977102916,
       "above_trend": false,
       "profitable": true,
       "eligible": false,
@@ -393,21 +393,21 @@
   },
   "forward_benchmarks": {
     "since": "2026-11-19",
-    "trading_days": 6,
+    "trading_days": 7,
     "atlas": {
-      "equity": 200.90315655740562,
-      "pnl": 0.9031565574056231,
-      "return_pct": 0.4515782787028133
+      "equity": 199.8509064823466,
+      "pnl": -0.14909351765339807,
+      "return_pct": -0.07454675882669903
     },
     "equal_weight_18": {
-      "equity": 203.4366068048083,
-      "pnl": 3.4366068048082923,
-      "return_pct": 1.7183034024041532
+      "equity": 205.4069295154612,
+      "pnl": 5.406929515461201,
+      "return_pct": 2.7034647577306004
     },
     "sp500_fund": {
-      "equity": 202.3186147371608,
-      "pnl": 2.3186147371608,
-      "return_pct": 1.159307368580409
+      "equity": 204.96728275938153,
+      "pnl": 4.967282759381533,
+      "return_pct": 2.483641379690771
     },
     "notes": "Compra e tieni 18: peso uguale, cambio e spread, senza commissioni fisse. Fondo S&P 500 (SPY): un acquisto e una vendita con commissione, cambio e spread."
   },
@@ -415,17 +415,17 @@
     "mode": "HISTORICAL_WALK_FORWARD",
     "available": true,
     "uses_future_prices": false,
-    "from": "2022-07-22",
-    "to": "2026-11-30",
-    "equity_liquidation": 487.72,
-    "pnl": 287.72,
-    "return_pct": 143.86,
-    "annualized_pct": 22.79390308928719,
+    "from": "2022-07-25",
+    "to": "2026-12-01",
+    "equity_liquidation": 473.85,
+    "pnl": 273.85,
+    "return_pct": 136.925,
+    "annualized_pct": 21.980560700958797,
     "closed_trades": 27,
     "orders": 57,
     "commissions_eur": 57.0,
     "win_rate": 51.85185185185185,
-    "max_drawdown_pct": 29.59415961674226,
+    "max_drawdown_pct": 29.60632237322367,
     "open_positions": [
       "AAPL",
       "LLY",
@@ -434,17 +434,17 @@
     "benchmark": {
       "mode": "EQUAL_WEIGHT_UNIVERSE_NO_FIXED_FEES",
       "names": 18,
-      "pnl": 378.4808436258702,
-      "equity": 578.4808436258702,
-      "return_pct": 189.2404218129351
+      "pnl": 388.577127891092,
+      "equity": 588.577127891092,
+      "return_pct": 194.288563945546
     },
-    "strategy_vs_benchmark_eur": -90.76084362587017,
+    "strategy_vs_benchmark_eur": -114.72712789109198,
     "events": [
       {
         "date": "2026-11-02",
         "side": "BUY",
         "symbol": "LLY",
-        "qty": 0.126504,
+        "qty": 0.124113,
         "pnl": null,
         "reason": null
       },
@@ -452,7 +452,7 @@
         "date": "2026-11-02",
         "side": "BUY",
         "symbol": "AAPL",
-        "qty": 0.527595,
+        "qty": 0.517623,
         "pnl": null,
         "reason": null
       },
@@ -460,23 +460,23 @@
         "date": "2026-11-02",
         "side": "SELL",
         "symbol": "AMZN",
-        "qty": 0.579345,
-        "pnl": -2.287776733701321,
+        "qty": 0.568446,
+        "pnl": -2.282301862318633,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-11-02",
         "side": "SELL",
         "symbol": "ASML",
-        "qty": 0.154095,
-        "pnl": 55.14919293971744,
+        "qty": 0.151255,
+        "pnl": 54.09552544333357,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-10-01",
         "side": "BUY",
         "symbol": "MSFT",
-        "qty": 0.330763,
+        "qty": 0.324518,
         "pnl": null,
         "reason": null
       },
@@ -484,15 +484,15 @@
         "date": "2026-10-01",
         "side": "SELL",
         "symbol": "TSM",
-        "qty": 0.376396,
-        "pnl": 3.249614318748087,
+        "qty": 0.369382,
+        "pnl": 3.1516721794275213,
         "reason": "RANK_DROPPED"
       },
       {
         "date": "2026-09-01",
         "side": "BUY",
         "symbol": "AMZN",
-        "qty": 0.579345,
+        "qty": 0.568446,
         "pnl": null,
         "reason": null
       },
@@ -500,15 +500,15 @@
         "date": "2026-09-01",
         "side": "SELL",
         "symbol": "GOOGL",
-        "qty": 0.450263,
-        "pnl": 4.924973685633233,
+        "qty": 0.441923,
+        "pnl": 4.796793225022199,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-07-01",
         "side": "BUY",
         "symbol": "TSM",
-        "qty": 0.376396,
+        "qty": 0.369382,
         "pnl": null,
         "reason": null
       },
@@ -516,15 +516,15 @@
         "date": "2026-07-01",
         "side": "SELL",
         "symbol": "XOM",
-        "qty": 1.250628,
-        "pnl": -16.416027168985806,
+        "qty": 1.227637,
+        "pnl": -16.151046094957422,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-05-01",
         "side": "BUY",
         "symbol": "XOM",
-        "qty": 1.250628,
+        "qty": 1.227637,
         "pnl": null,
         "reason": null
       },
@@ -532,15 +532,15 @@
         "date": "2026-05-01",
         "side": "SELL",
         "symbol": "LLY",
-        "qty": 0.185006,
-        "pnl": -13.959001012505809,
+        "qty": 0.18158,
+        "pnl": -13.73800904923226,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-02-02",
         "side": "BUY",
         "symbol": "LLY",
-        "qty": 0.185006,
+        "qty": 0.18158,
         "pnl": null,
         "reason": null
       },
@@ -548,15 +548,15 @@
         "date": "2026-02-02",
         "side": "SELL",
         "symbol": "AVGO",
-        "qty": 0.634897,
-        "pnl": 31.9187680353468,
+        "qty": 0.623492,
+        "pnl": 31.30944735504707,
         "reason": "TREND_LOST"
       },
       {
         "date": "2026-01-02",
         "side": "BUY",
         "symbol": "ASML",
-        "qty": 0.154095,
+        "qty": 0.151255,
         "pnl": null,
         "reason": null
       },
@@ -564,15 +564,15 @@
         "date": "2026-01-02",
         "side": "SELL",
         "symbol": "NVDA",
-        "qty": 0.982216,
-        "pnl": 11.839703949273655,
+        "qty": 0.964335,
+        "pnl": 11.587873249019026,
         "reason": "RANK_DROPPED"
       },
       {
         "date": "2025-12-01",
         "side": "BUY",
         "symbol": "GOOGL",
-        "qty": 0.450263,
+        "qty": 0.441923,
         "pnl": null,
         "reason": null
       },
@@ -580,15 +580,15 @@
         "date": "2025-12-01",
         "side": "SELL",
         "symbol": "MSFT",
-        "qty": 0.29771,
-        "pnl": -9.653433548051623,
+        "qty": 0.292284,
+        "pnl": -9.514080423551476,
         "reason": "TREND_LOST"
       },
       {
         "date": "2025-10-01",
         "side": "BUY",
         "symbol": "MSFT",
-        "qty": 0.29771,
+        "qty": 0.292284,
         "pnl": null,
         "reason": null
       },
@@ -596,891 +596,891 @@
         "date": "2025-10-01",
         "side": "SELL",
         "symbol": "META",
-        "qty": 0.220184,
-        "pnl": -12.756973350570775,
+        "qty": 0.216231,
+        "pnl": -12.56345606124978,
         "reason": "RANK_DROPPED"
       }
     ],
     "equity_curve": [
       {
-        "date": "2022-07-22",
+        "date": "2022-07-25",
         "equity": 195.27
       },
       {
-        "date": "2022-07-29",
-        "equity": 203.23
+        "date": "2022-08-01",
+        "equity": 196.97
       },
       {
-        "date": "2022-08-05",
-        "equity": 190.52
+        "date": "2022-08-08",
+        "equity": 189.15
       },
       {
-        "date": "2022-08-12",
-        "equity": 195.13
+        "date": "2022-08-15",
+        "equity": 192.79
       },
       {
-        "date": "2022-08-19",
-        "equity": 201.08
+        "date": "2022-08-22",
+        "equity": 198.69
       },
       {
-        "date": "2022-08-26",
-        "equity": 204.15
+        "date": "2022-08-29",
+        "equity": 201.93
       },
       {
-        "date": "2022-09-02",
-        "equity": 196.71
+        "date": "2022-09-06",
+        "equity": 194.17
       },
       {
-        "date": "2022-09-12",
-        "equity": 201.18
+        "date": "2022-09-13",
+        "equity": 189.93
       },
       {
-        "date": "2022-09-19",
-        "equity": 192.71
+        "date": "2022-09-20",
+        "equity": 187.45
       },
       {
-        "date": "2022-09-26",
-        "equity": 189.28
+        "date": "2022-09-27",
+        "equity": 189.55
       },
       {
-        "date": "2022-10-03",
-        "equity": 196.07
+        "date": "2022-10-04",
+        "equity": 196.68
       },
       {
-        "date": "2022-10-10",
-        "equity": 202.83
+        "date": "2022-10-11",
+        "equity": 200.04
       },
       {
-        "date": "2022-10-17",
-        "equity": 206.02
+        "date": "2022-10-18",
+        "equity": 201.68
       },
       {
-        "date": "2022-10-24",
-        "equity": 211.96
+        "date": "2022-10-25",
+        "equity": 208.21
       },
       {
-        "date": "2022-10-31",
-        "equity": 216.62
+        "date": "2022-11-01",
+        "equity": 212.99
       },
       {
-        "date": "2022-11-07",
-        "equity": 219.84
+        "date": "2022-11-08",
+        "equity": 215.3
       },
       {
-        "date": "2022-11-14",
-        "equity": 211.58
+        "date": "2022-11-15",
+        "equity": 207.55
       },
       {
-        "date": "2022-11-21",
-        "equity": 210.77
+        "date": "2022-11-22",
+        "equity": 210.8
       },
       {
-        "date": "2022-11-29",
-        "equity": 210.78
+        "date": "2022-11-30",
+        "equity": 209.58
       },
       {
-        "date": "2022-12-06",
-        "equity": 199.9
+        "date": "2022-12-07",
+        "equity": 197.63
       },
       {
-        "date": "2022-12-13",
-        "equity": 200.64
+        "date": "2022-12-14",
+        "equity": 195.81
       },
       {
-        "date": "2022-12-20",
-        "equity": 197.6
+        "date": "2022-12-21",
+        "equity": 197.25
       },
       {
-        "date": "2022-12-28",
-        "equity": 200.2
+        "date": "2022-12-29",
+        "equity": 198.25
       },
       {
-        "date": "2023-01-05",
-        "equity": 201.39
+        "date": "2023-01-06",
+        "equity": 202.46
       },
       {
-        "date": "2023-01-12",
-        "equity": 202.97
+        "date": "2023-01-13",
+        "equity": 199.68
       },
       {
-        "date": "2023-01-20",
-        "equity": 197.51
+        "date": "2023-01-23",
+        "equity": 193.38
       },
       {
-        "date": "2023-01-27",
-        "equity": 199.39
+        "date": "2023-01-30",
+        "equity": 194.26
       },
       {
-        "date": "2023-02-03",
-        "equity": 196.35
+        "date": "2023-02-06",
+        "equity": 195.1
       },
       {
-        "date": "2023-02-10",
-        "equity": 205.66
+        "date": "2023-02-13",
+        "equity": 204.08
       },
       {
-        "date": "2023-02-17",
-        "equity": 198.81
+        "date": "2023-02-21",
+        "equity": 193.86
       },
       {
-        "date": "2023-02-27",
-        "equity": 198.1
+        "date": "2023-02-28",
+        "equity": 192.78
       },
       {
-        "date": "2023-03-06",
-        "equity": 197.16
+        "date": "2023-03-07",
+        "equity": 188.29
       },
       {
-        "date": "2023-03-13",
-        "equity": 184.54
+        "date": "2023-03-14",
+        "equity": 183.78
       },
       {
-        "date": "2023-03-20",
-        "equity": 183.85
+        "date": "2023-03-21",
+        "equity": 184.27
       },
       {
-        "date": "2023-03-27",
-        "equity": 184.86
+        "date": "2023-03-28",
+        "equity": 181.89
       },
       {
-        "date": "2023-04-03",
-        "equity": 195.2
+        "date": "2023-04-04",
+        "equity": 187.9
       },
       {
-        "date": "2023-04-11",
-        "equity": 191.47
+        "date": "2023-04-12",
+        "equity": 186.72
       },
       {
-        "date": "2023-04-18",
-        "equity": 195.34
+        "date": "2023-04-19",
+        "equity": 188.99
       },
       {
-        "date": "2023-04-25",
-        "equity": 187.75
+        "date": "2023-04-26",
+        "equity": 184.45
       },
       {
-        "date": "2023-05-02",
-        "equity": 184.75
+        "date": "2023-05-03",
+        "equity": 179.49
       },
       {
-        "date": "2023-05-09",
-        "equity": 184.4
+        "date": "2023-05-10",
+        "equity": 183.55
       },
       {
-        "date": "2023-05-16",
-        "equity": 190.07
+        "date": "2023-05-17",
+        "equity": 191.59
       },
       {
-        "date": "2023-05-23",
-        "equity": 199.18
+        "date": "2023-05-24",
+        "equity": 195.44
       },
       {
-        "date": "2023-05-31",
-        "equity": 225.02
+        "date": "2023-06-01",
+        "equity": 228.56
       },
       {
-        "date": "2023-06-07",
-        "equity": 223.46
+        "date": "2023-06-08",
+        "equity": 222.85
       },
       {
-        "date": "2023-06-14",
-        "equity": 239.11
+        "date": "2023-06-15",
+        "equity": 235.16
       },
       {
-        "date": "2023-06-22",
-        "equity": 235.72
+        "date": "2023-06-23",
+        "equity": 229.84
       },
       {
-        "date": "2023-06-29",
-        "equity": 232.23
+        "date": "2023-06-30",
+        "equity": 233.92
       },
       {
-        "date": "2023-07-07",
-        "equity": 234.89
+        "date": "2023-07-10",
+        "equity": 231.83
       },
       {
-        "date": "2023-07-14",
-        "equity": 242.08
+        "date": "2023-07-17",
+        "equity": 241.99
       },
       {
-        "date": "2023-07-21",
-        "equity": 238.45
+        "date": "2023-07-24",
+        "equity": 234.92
       },
       {
-        "date": "2023-07-28",
-        "equity": 255.51
+        "date": "2023-07-31",
+        "equity": 248.16
       },
       {
-        "date": "2023-08-04",
-        "equity": 246.36
+        "date": "2023-08-07",
+        "equity": 245.22
       },
       {
-        "date": "2023-08-11",
-        "equity": 230.82
+        "date": "2023-08-14",
+        "equity": 236.9
       },
       {
-        "date": "2023-08-18",
-        "equity": 233.36
+        "date": "2023-08-21",
+        "equity": 242.06
       },
       {
-        "date": "2023-08-25",
-        "equity": 243.75
+        "date": "2023-08-28",
+        "equity": 243.31
       },
       {
-        "date": "2023-09-01",
-        "equity": 252.74
+        "date": "2023-09-05",
+        "equity": 250.54
       },
       {
-        "date": "2023-09-11",
-        "equity": 250.18
+        "date": "2023-09-12",
+        "equity": 241.7
       },
       {
-        "date": "2023-09-18",
-        "equity": 246.57
+        "date": "2023-09-19",
+        "equity": 241.35
       },
       {
-        "date": "2023-09-25",
-        "equity": 241.32
+        "date": "2023-09-26",
+        "equity": 235.78
       },
       {
-        "date": "2023-10-02",
-        "equity": 250.7
+        "date": "2023-10-03",
+        "equity": 242.3
       },
       {
-        "date": "2023-10-09",
-        "equity": 256.62
+        "date": "2023-10-10",
+        "equity": 254.18
       },
       {
-        "date": "2023-10-16",
-        "equity": 264.33
+        "date": "2023-10-17",
+        "equity": 253.4
       },
       {
-        "date": "2023-10-23",
-        "equity": 250.28
+        "date": "2023-10-24",
+        "equity": 246.76
       },
       {
-        "date": "2023-10-30",
-        "equity": 242.04
+        "date": "2023-10-31",
+        "equity": 235.46
       },
       {
-        "date": "2023-11-06",
-        "equity": 255.1
+        "date": "2023-11-07",
+        "equity": 253.55
       },
       {
-        "date": "2023-11-13",
-        "equity": 271.58
+        "date": "2023-11-14",
+        "equity": 272.83
       },
       {
-        "date": "2023-11-20",
-        "equity": 276.82
+        "date": "2023-11-21",
+        "equity": 268.13
       },
       {
-        "date": "2023-11-28",
-        "equity": 265.6
+        "date": "2023-11-29",
+        "equity": 258.38
       },
       {
-        "date": "2023-12-05",
-        "equity": 257.69
+        "date": "2023-12-06",
+        "equity": 250.98
       },
       {
-        "date": "2023-12-12",
-        "equity": 279.25
+        "date": "2023-12-13",
+        "equity": 276.08
       },
       {
-        "date": "2023-12-19",
-        "equity": 289.12
+        "date": "2023-12-20",
+        "equity": 276.84
       },
       {
-        "date": "2023-12-27",
-        "equity": 286.39
+        "date": "2023-12-28",
+        "equity": 279.8
       },
       {
-        "date": "2024-01-04",
-        "equity": 277.26
+        "date": "2024-01-05",
+        "equity": 275.56
       },
       {
-        "date": "2024-01-11",
-        "equity": 300.81
+        "date": "2024-01-12",
+        "equity": 297.03
       },
       {
-        "date": "2024-01-19",
-        "equity": 326.43
+        "date": "2024-01-22",
+        "equity": 321.08
       },
       {
-        "date": "2024-01-26",
-        "equity": 333.05
+        "date": "2024-01-29",
+        "equity": 333.3
       },
       {
-        "date": "2024-02-02",
-        "equity": 357.95
+        "date": "2024-02-05",
+        "equity": 358.54
       },
       {
-        "date": "2024-02-09",
-        "equity": 376.33
+        "date": "2024-02-12",
+        "equity": 367.34
       },
       {
-        "date": "2024-02-16",
-        "equity": 381.73
+        "date": "2024-02-20",
+        "equity": 368.72
       },
       {
-        "date": "2024-02-26",
-        "equity": 385.96
+        "date": "2024-02-27",
+        "equity": 377.41
       },
       {
-        "date": "2024-03-04",
-        "equity": 400.6
+        "date": "2024-03-05",
+        "equity": 383.93
       },
       {
-        "date": "2024-03-11",
-        "equity": 374.79
+        "date": "2024-03-12",
+        "equity": 376.03
       },
       {
-        "date": "2024-03-18",
-        "equity": 380.36
+        "date": "2024-03-19",
+        "equity": 375.57
       },
       {
-        "date": "2024-03-25",
-        "equity": 395.67
+        "date": "2024-03-26",
+        "equity": 384.59
       },
       {
-        "date": "2024-04-02",
-        "equity": 394.01
+        "date": "2024-04-03",
+        "equity": 392.52
       },
       {
-        "date": "2024-04-09",
-        "equity": 393.25
+        "date": "2024-04-10",
+        "equity": 387.15
       },
       {
-        "date": "2024-04-16",
-        "equity": 394.78
+        "date": "2024-04-17",
+        "equity": 383.44
       },
       {
-        "date": "2024-04-23",
-        "equity": 385.92
+        "date": "2024-04-24",
+        "equity": 375.24
       },
       {
-        "date": "2024-04-30",
-        "equity": 376.71
+        "date": "2024-05-01",
+        "equity": 368.66
       },
       {
-        "date": "2024-05-07",
-        "equity": 384.68
+        "date": "2024-05-08",
+        "equity": 381.05
       },
       {
-        "date": "2024-05-14",
-        "equity": 388.81
+        "date": "2024-05-15",
+        "equity": 392.23
       },
       {
-        "date": "2024-05-21",
-        "equity": 392.8
+        "date": "2024-05-22",
+        "equity": 386.37
       },
       {
-        "date": "2024-05-29",
-        "equity": 396.34
+        "date": "2024-05-30",
+        "equity": 387.7
       },
       {
-        "date": "2024-06-05",
-        "equity": 411.5
+        "date": "2024-06-06",
+        "equity": 401.7
       },
       {
-        "date": "2024-06-12",
-        "equity": 430.2
+        "date": "2024-06-13",
+        "equity": 438.69
       },
       {
-        "date": "2024-06-20",
-        "equity": 454.17
+        "date": "2024-06-21",
+        "equity": 435.27
       },
       {
-        "date": "2024-06-27",
-        "equity": 441.55
+        "date": "2024-06-28",
+        "equity": 429.86
       },
       {
-        "date": "2024-07-05",
-        "equity": 453.64
+        "date": "2024-07-08",
+        "equity": 448.54
       },
       {
-        "date": "2024-07-12",
-        "equity": 444.17
+        "date": "2024-07-15",
+        "equity": 435.48
       },
       {
-        "date": "2024-07-19",
-        "equity": 414.18
+        "date": "2024-07-22",
+        "equity": 418.96
       },
       {
-        "date": "2024-07-26",
-        "equity": 402.86
+        "date": "2024-07-29",
+        "equity": 392.99
       },
       {
-        "date": "2024-08-02",
-        "equity": 397.89
+        "date": "2024-08-05",
+        "equity": 374.76
       },
       {
-        "date": "2024-08-09",
-        "equity": 402.04
+        "date": "2024-08-12",
+        "equity": 399.64
       },
       {
-        "date": "2024-08-16",
-        "equity": 438.99
+        "date": "2024-08-19",
+        "equity": 437.42
       },
       {
-        "date": "2024-08-23",
-        "equity": 439.6
+        "date": "2024-08-26",
+        "equity": 419.25
       },
       {
-        "date": "2024-08-30",
-        "equity": 425.33
+        "date": "2024-09-03",
+        "equity": 395.64
       },
       {
-        "date": "2024-09-09",
-        "equity": 388.85
+        "date": "2024-09-10",
+        "equity": 391.34
       },
       {
-        "date": "2024-09-16",
-        "equity": 426.21
+        "date": "2024-09-17",
+        "equity": 415.59
       },
       {
-        "date": "2024-09-23",
-        "equity": 438.1
+        "date": "2024-09-24",
+        "equity": 438.49
       },
       {
-        "date": "2024-09-30",
-        "equity": 445.13
+        "date": "2024-10-01",
+        "equity": 425.25
       },
       {
-        "date": "2024-10-07",
-        "equity": 457.66
+        "date": "2024-10-08",
+        "equity": 457.62
       },
       {
-        "date": "2024-10-14",
-        "equity": 480.0
+        "date": "2024-10-15",
+        "equity": 463.26
       },
       {
-        "date": "2024-10-21",
-        "equity": 498.1
+        "date": "2024-10-22",
+        "equity": 490.68
       },
       {
-        "date": "2024-10-28",
-        "equity": 494.96
+        "date": "2024-10-29",
+        "equity": 486.24
       },
       {
-        "date": "2024-11-04",
-        "equity": 483.26
+        "date": "2024-11-05",
+        "equity": 484.82
       },
       {
-        "date": "2024-11-11",
-        "equity": 506.19
+        "date": "2024-11-12",
+        "equity": 502.47
       },
       {
-        "date": "2024-11-18",
-        "equity": 502.61
+        "date": "2024-11-19",
+        "equity": 505.35
       },
       {
-        "date": "2024-11-25",
-        "equity": 508.38
+        "date": "2024-11-26",
+        "equity": 504.42
       },
       {
-        "date": "2024-12-03",
-        "equity": 532.16
+        "date": "2024-12-04",
+        "equity": 531.26
       },
       {
-        "date": "2024-12-10",
-        "equity": 519.29
+        "date": "2024-12-11",
+        "equity": 519.15
       },
       {
-        "date": "2024-12-17",
-        "equity": 525.03
+        "date": "2024-12-18",
+        "equity": 507.27
       },
       {
-        "date": "2024-12-24",
-        "equity": 541.95
+        "date": "2024-12-26",
+        "equity": 529.74
       },
       {
-        "date": "2025-01-02",
-        "equity": 530.04
+        "date": "2025-01-03",
+        "equity": 533.14
       },
       {
-        "date": "2025-01-10",
-        "equity": 538.92
+        "date": "2025-01-13",
+        "equity": 523.84
       },
       {
-        "date": "2025-01-17",
-        "equity": 549.48
+        "date": "2025-01-21",
+        "equity": 544.25
       },
       {
-        "date": "2025-01-27",
-        "equity": 507.54
+        "date": "2025-01-28",
+        "equity": 512.2
       },
       {
-        "date": "2025-02-03",
-        "equity": 538.31
+        "date": "2025-02-04",
+        "equity": 529.05
       },
       {
-        "date": "2025-02-10",
-        "equity": 555.11
+        "date": "2025-02-11",
+        "equity": 544.74
       },
       {
-        "date": "2025-02-18",
-        "equity": 543.65
+        "date": "2025-02-19",
+        "equity": 536.46
       },
       {
-        "date": "2025-02-25",
-        "equity": 512.48
+        "date": "2025-02-26",
+        "equity": 504.46
       },
       {
-        "date": "2025-03-04",
-        "equity": 492.17
+        "date": "2025-03-05",
+        "equity": 482.81
       },
       {
-        "date": "2025-03-11",
-        "equity": 455.51
+        "date": "2025-03-12",
+        "equity": 442.99
       },
       {
-        "date": "2025-03-18",
-        "equity": 449.12
+        "date": "2025-03-19",
+        "equity": 448.25
       },
       {
-        "date": "2025-03-25",
-        "equity": 456.59
+        "date": "2025-03-26",
+        "equity": 444.73
       },
       {
-        "date": "2025-04-01",
-        "equity": 447.39
+        "date": "2025-04-02",
+        "equity": 441.72
       },
       {
-        "date": "2025-04-08",
-        "equity": 396.81
+        "date": "2025-04-09",
+        "equity": 419.89
       },
       {
-        "date": "2025-04-15",
-        "equity": 423.18
+        "date": "2025-04-16",
+        "equity": 410.0
       },
       {
-        "date": "2025-04-23",
-        "equity": 427.59
+        "date": "2025-04-24",
+        "equity": 424.38
       },
       {
-        "date": "2025-04-30",
-        "equity": 439.04
+        "date": "2025-05-01",
+        "equity": 432.56
       },
       {
-        "date": "2025-05-07",
-        "equity": 450.31
+        "date": "2025-05-08",
+        "equity": 442.05
       },
       {
-        "date": "2025-05-14",
-        "equity": 457.44
+        "date": "2025-05-15",
+        "equity": 453.15
       },
       {
-        "date": "2025-05-21",
-        "equity": 452.12
+        "date": "2025-05-22",
+        "equity": 441.59
       },
       {
-        "date": "2025-05-29",
-        "equity": 459.28
+        "date": "2025-05-30",
+        "equity": 451.24
       },
       {
-        "date": "2025-06-05",
-        "equity": 448.61
+        "date": "2025-06-06",
+        "equity": 441.13
       },
       {
-        "date": "2025-06-12",
-        "equity": 441.92
+        "date": "2025-06-13",
+        "equity": 423.17
       },
       {
-        "date": "2025-06-20",
-        "equity": 431.37
+        "date": "2025-06-23",
+        "equity": 429.62
       },
       {
-        "date": "2025-06-27",
-        "equity": 430.38
+        "date": "2025-06-30",
+        "equity": 424.41
       },
       {
-        "date": "2025-07-07",
-        "equity": 436.75
+        "date": "2025-07-08",
+        "equity": 424.84
       },
       {
-        "date": "2025-07-14",
-        "equity": 433.08
+        "date": "2025-07-15",
+        "equity": 426.95
       },
       {
-        "date": "2025-07-21",
-        "equity": 441.79
+        "date": "2025-07-22",
+        "equity": 427.02
       },
       {
-        "date": "2025-07-28",
-        "equity": 445.15
+        "date": "2025-07-29",
+        "equity": 444.64
       },
       {
-        "date": "2025-08-04",
-        "equity": 451.33
+        "date": "2025-08-05",
+        "equity": 436.9
       },
       {
-        "date": "2025-08-11",
-        "equity": 448.02
+        "date": "2025-08-12",
+        "equity": 451.89
       },
       {
-        "date": "2025-08-18",
-        "equity": 448.01
+        "date": "2025-08-19",
+        "equity": 432.23
       },
       {
-        "date": "2025-08-25",
-        "equity": 440.66
+        "date": "2025-08-26",
+        "equity": 440.05
       },
       {
-        "date": "2025-09-02",
-        "equity": 438.71
+        "date": "2025-09-03",
+        "equity": 436.16
       },
       {
-        "date": "2025-09-09",
-        "equity": 463.07
+        "date": "2025-09-10",
+        "equity": 477.62
       },
       {
-        "date": "2025-09-16",
-        "equity": 481.76
+        "date": "2025-09-17",
+        "equity": 457.14
       },
       {
-        "date": "2025-09-23",
-        "equity": 467.48
+        "date": "2025-09-24",
+        "equity": 458.44
       },
       {
-        "date": "2025-09-30",
-        "equity": 468.27
+        "date": "2025-10-01",
+        "equity": 456.12
       },
       {
-        "date": "2025-10-07",
-        "equity": 466.49
+        "date": "2025-10-08",
+        "equity": 468.61
       },
       {
-        "date": "2025-10-14",
-        "equity": 469.62
+        "date": "2025-10-15",
+        "equity": 463.3
       },
       {
-        "date": "2025-10-21",
-        "equity": 467.67
+        "date": "2025-10-22",
+        "equity": 459.63
       },
       {
-        "date": "2025-10-28",
-        "equity": 506.76
+        "date": "2025-10-29",
+        "equity": 509.03
       },
       {
-        "date": "2025-11-04",
-        "equity": 491.94
+        "date": "2025-11-05",
+        "equity": 483.47
       },
       {
-        "date": "2025-11-11",
-        "equity": 484.18
+        "date": "2025-11-12",
+        "equity": 477.0
       },
       {
-        "date": "2025-11-18",
-        "equity": 462.73
+        "date": "2025-11-19",
+        "equity": 464.74
       },
       {
-        "date": "2025-11-25",
-        "equity": 482.71
+        "date": "2025-11-26",
+        "equity": 482.99
       },
       {
-        "date": "2025-12-03",
-        "equity": 478.93
+        "date": "2025-12-04",
+        "equity": 471.18
       },
       {
-        "date": "2025-12-10",
-        "equity": 500.29
+        "date": "2025-12-11",
+        "equity": 479.28
       },
       {
-        "date": "2025-12-17",
-        "equity": 428.57
+        "date": "2025-12-18",
+        "equity": 427.79
       },
       {
-        "date": "2025-12-24",
-        "equity": 461.16
+        "date": "2025-12-26",
+        "equity": 455.46
       },
       {
-        "date": "2026-01-02",
-        "equity": 459.28
+        "date": "2026-01-05",
+        "equity": 459.2
       },
       {
-        "date": "2026-01-09",
-        "equity": 481.18
+        "date": "2026-01-12",
+        "equity": 479.79
       },
       {
-        "date": "2026-01-16",
-        "equity": 498.65
+        "date": "2026-01-20",
+        "equity": 470.76
       },
       {
-        "date": "2026-01-26",
-        "equity": 482.13
+        "date": "2026-01-27",
+        "equity": 482.41
       },
       {
-        "date": "2026-02-02",
-        "equity": 490.53
+        "date": "2026-02-03",
+        "equity": 469.94
       },
       {
-        "date": "2026-02-09",
-        "equity": 482.66
+        "date": "2026-02-10",
+        "equity": 463.57
       },
       {
-        "date": "2026-02-17",
-        "equity": 470.65
+        "date": "2026-02-18",
+        "equity": 466.23
       },
       {
-        "date": "2026-02-24",
-        "equity": 487.34
+        "date": "2026-02-25",
+        "equity": 481.45
       },
       {
-        "date": "2026-03-03",
-        "equity": 465.06
+        "date": "2026-03-04",
+        "equity": 463.9
       },
       {
-        "date": "2026-03-10",
-        "equity": 471.48
+        "date": "2026-03-11",
+        "equity": 463.82
       },
       {
-        "date": "2026-03-17",
-        "equity": 467.09
+        "date": "2026-03-18",
+        "equity": 449.3
       },
       {
-        "date": "2026-03-24",
-        "equity": 451.95
+        "date": "2026-03-25",
+        "equity": 444.86
       },
       {
-        "date": "2026-03-31",
-        "equity": 448.65
+        "date": "2026-04-01",
+        "equity": 450.37
       },
       {
-        "date": "2026-04-08",
-        "equity": 470.06
+        "date": "2026-04-09",
+        "equity": 466.73
       },
       {
-        "date": "2026-04-15",
-        "equity": 473.57
+        "date": "2026-04-16",
+        "equity": 454.81
       },
       {
-        "date": "2026-04-22",
-        "equity": 474.18
+        "date": "2026-04-23",
+        "equity": 462.81
       },
       {
-        "date": "2026-04-29",
-        "equity": 461.73
+        "date": "2026-04-30",
+        "equity": 486.32
       },
       {
-        "date": "2026-05-06",
-        "equity": 510.43
+        "date": "2026-05-07",
+        "equity": 493.78
       },
       {
-        "date": "2026-05-13",
-        "equity": 519.21
+        "date": "2026-05-14",
+        "equity": 511.49
       },
       {
-        "date": "2026-05-20",
-        "equity": 520.58
+        "date": "2026-05-21",
+        "equity": 514.03
       },
       {
-        "date": "2026-05-28",
-        "equity": 517.92
+        "date": "2026-05-29",
+        "equity": 502.19
       },
       {
-        "date": "2026-06-04",
-        "equity": 536.9
+        "date": "2026-06-05",
+        "equity": 508.14
       },
       {
-        "date": "2026-06-11",
-        "equity": 547.77
+        "date": "2026-06-12",
+        "equity": 532.21
       },
       {
-        "date": "2026-06-18",
-        "equity": 547.63
+        "date": "2026-06-22",
+        "equity": 533.18
       },
       {
-        "date": "2026-06-26",
-        "equity": 522.92
+        "date": "2026-06-29",
+        "equity": 529.64
       },
       {
-        "date": "2026-07-06",
-        "equity": 534.31
+        "date": "2026-07-07",
+        "equity": 507.96
       },
       {
-        "date": "2026-07-13",
-        "equity": 507.1
+        "date": "2026-07-14",
+        "equity": 507.44
       },
       {
-        "date": "2026-07-20",
-        "equity": 501.28
+        "date": "2026-07-21",
+        "equity": 505.94
       },
       {
-        "date": "2026-07-27",
-        "equity": 480.35
+        "date": "2026-07-28",
+        "equity": 463.45
       },
       {
-        "date": "2026-08-03",
-        "equity": 492.96
+        "date": "2026-08-04",
+        "equity": 499.54
       },
       {
-        "date": "2026-08-10",
-        "equity": 502.32
+        "date": "2026-08-11",
+        "equity": 497.91
       },
       {
-        "date": "2026-08-17",
-        "equity": 520.23
+        "date": "2026-08-18",
+        "equity": 494.21
       },
       {
-        "date": "2026-08-24",
-        "equity": 491.46
+        "date": "2026-08-25",
+        "equity": 485.27
       },
       {
-        "date": "2026-08-31",
-        "equity": 487.87
+        "date": "2026-09-01",
+        "equity": 468.83
       },
       {
-        "date": "2026-09-08",
-        "equity": 499.62
+        "date": "2026-09-09",
+        "equity": 482.32
       },
       {
-        "date": "2026-09-15",
-        "equity": 467.51
+        "date": "2026-09-16",
+        "equity": 460.66
       },
       {
-        "date": "2026-09-22",
-        "equity": 507.75
+        "date": "2026-09-23",
+        "equity": 493.98
       },
       {
-        "date": "2026-09-29",
-        "equity": 520.97
+        "date": "2026-09-30",
+        "equity": 510.65
       },
       {
-        "date": "2026-10-06",
-        "equity": 535.9
+        "date": "2026-10-07",
+        "equity": 522.18
       },
       {
-        "date": "2026-10-13",
-        "equity": 527.99
+        "date": "2026-10-14",
+        "equity": 501.8
       },
       {
-        "date": "2026-10-20",
-        "equity": 512.13
+        "date": "2026-10-21",
+        "equity": 508.36
       },
       {
-        "date": "2026-10-27",
-        "equity": 509.63
+        "date": "2026-10-28",
+        "equity": 506.42
       },
       {
-        "date": "2026-11-03",
-        "equity": 477.93
+        "date": "2026-11-04",
+        "equity": 487.37
       },
       {
-        "date": "2026-11-10",
-        "equity": 490.6
+        "date": "2026-11-11",
+        "equity": 483.93
       },
       {
-        "date": "2026-11-17",
-        "equity": 492.04
+        "date": "2026-11-18",
+        "equity": 480.12
       },
       {
-        "date": "2026-11-24",
-        "equity": 493.09
+        "date": "2026-11-25",
+        "equity": 478.55
       },
       {
-        "date": "2026-11-30",
-        "equity": 487.72
+        "date": "2026-12-01",
+        "equity": 473.85
       }
     ],
     "caveats": [
