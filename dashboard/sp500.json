@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:19:20.881271+00:00",
+  "generated_at": "2026-12-03T12:19:32.035568+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -9,8 +9,8 @@
   "equity_liquidation": 200.0,
   "realized_pnl": 0,
   "max_drawdown_pct": 0.0,
-  "cycles": 127,
-  "decision": "WAIT_NO_NEW_CANDLE",
+  "cycles": 128,
+  "decision": "WAIT",
   "instrument": {
     "status": "PROVISIONAL_DEMO",
     "name": "State Street SPDR S&P 500 UCITS ETF (Acc)",
@@ -45,18 +45,18 @@
     "rejected_target_note": "€30 al giorno su €200 richiederebbero il 15% giornaliero; nessun segnale viene forzato."
   },
   "signal": {
-    "candle_ts": 1796112000,
-    "close": 16.899999618530273,
-    "open": 16.75,
-    "high": 16.899999618530273,
-    "low": 16.718000411987305,
-    "sma20": 16.58259997367859,
-    "sma50": 16.840400066375732,
-    "sma200": 15.90168999671936,
-    "atr": 0.3331425530569894,
-    "atr_pct": 1.9712577548919585,
-    "rsi": 48.5856728698744,
-    "high10": 16.75200080871582,
+    "candle_ts": 1796198400,
+    "close": 16.937999725341797,
+    "open": 16.8700008392334,
+    "high": 16.97599983215332,
+    "low": 16.854000091552734,
+    "sma20": 16.581399965286256,
+    "sma50": 16.843600063323976,
+    "sma200": 15.914579997062683,
+    "atr": 0.32571397508893696,
+    "atr_pct": 1.9229778035810206,
+    "rsi": 47.71572525555047,
+    "high10": 16.899999618530273,
     "trend_reentry": false,
     "breakout": true,
     "regime": "RISK_ON",
@@ -68,13 +68,13 @@
     "mode": "HISTORICAL_WALK_FORWARD",
     "uses_future_data": false,
     "from": "2024-08-21T07:00:00+00:00",
-    "to": "2026-12-01T08:00:00+00:00",
+    "to": "2026-12-02T08:00:00+00:00",
     "initial_capital": 200.0,
-    "equity_liquidation": 167.21147968111438,
+    "equity_liquidation": 167.28744189463063,
     "realized_pnl": -31.094890472312755,
     "commission_costs": 36.0,
     "pnl_before_commissions": 4.9051095276872445,
-    "return_pct": -16.39426015944281,
+    "return_pct": -16.356279052684684,
     "closed_trades": 18,
     "open_position": {
       "symbol": "SP5A",
@@ -84,9 +84,9 @@
       "entry_commission": 1.0,
       "entry_ts": "2026-11-30T08:00:00+00:00",
       "entry_candle_ts": 1796025600,
-      "high_water": 16.899999618530273,
+      "high_water": 16.97599983215332,
       "trailing_distance": 0.8369182271003723,
-      "trailing_stop": 16.0630813914299,
+      "trailing_stop": 16.139081605052947,
       "market_risk_eur": 1.6738364542007447,
       "risk_eur": 3.6738364542007447,
       "research_cost_override": true
@@ -97,13 +97,13 @@
       "mode": "BUY_AND_HOLD_SAME_WINDOW",
       "quantity": 5,
       "entry_price": 12.220106748104095,
-      "exit_price": 16.891549618721008,
+      "exit_price": 16.929530725479125,
       "costs": 2.0,
-      "pnl": 21.357214353084558,
-      "equity_liquidation": 221.35721435308454,
-      "return_pct": 10.678607176542279
+      "pnl": 21.54711988687515,
+      "equity_liquidation": 221.54711988687515,
+      "return_pct": 10.773559943437576
     },
-    "strategy_vs_buy_hold_eur": -54.14573467197016,
+    "strategy_vs_buy_hold_eur": -54.25967799224452,
     "events": [
       {
         "ts": "2026-11-30T08:00:00+00:00",
@@ -247,10 +247,6 @@
       }
     ],
     "equity_curve": [
-      {
-        "ts": "2026-03-20T08:00:00+00:00",
-        "equity": 178.59200601492324
-      },
       {
         "ts": "2026-03-23T08:00:00+00:00",
         "equity": 178.59200601492324
@@ -966,6 +962,10 @@
       {
         "ts": "2026-12-01T08:00:00+00:00",
         "equity": 167.21147968111438
+      },
+      {
+        "ts": "2026-12-02T08:00:00+00:00",
+        "equity": 167.28744189463063
       }
     ],
     "note": "Replay storico separato dal conto forward; ogni decisione usa solo candele già disponibili."
