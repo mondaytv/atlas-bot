@@ -1,6 +1,6 @@
 # ATLAS — laboratorio PAPER netto dei costi
 
-Aggiornato: 2026-12-03T16:19:40.631221+00:00
+Aggiornato: 2026-12-03T20:28:21.875413+00:00
 
 Ogni modello usa un conto PAPER isolato da **€1.000**. I non validati raccolgono dati nella corsia sperimentale con size **€100** e massimo 1 posizione; i validati possono usarne 2.
 
@@ -9,9 +9,9 @@ Ogni modello usa un conto PAPER isolato da **€1.000**. I non validati raccolgo
 | Donchian Trend 4H | 240m | AUTO_DEMOTED | 24 | 0 | €965.42 | 0 | €+0.00 |
 | Trend Pullback 4H | 240m | AUTO_DEMOTED | 24 | 0 | €973.98 | 0 | €+0.00 |
 | Volatility Breakout 4H | 240m | AUTO_DEMOTED | 24 | 0 | €967.77 | 0 | €+0.00 |
-| Momentum Daily | 1440m | AUTO_DEMOTED | 6 | 0 | €982.76 | 17 | €-33.30 |
-| Trend Daily | 1440m | VALIDATED_FORWARD | 6 | 0 | €994.05 | 14 | €+16.89 |
-| Daily Pullback | 1440m | AUTO_DEMOTED | 6 | 0 | €975.94 | 8 | €+13.75 |
+| Momentum Daily | 1440m | AUTO_DEMOTED | 5 | 0 | €982.76 | 17 | €-33.30 |
+| Trend Daily | 1440m | VALIDATED_FORWARD | 5 | 0 | €994.05 | 14 | €+16.89 |
+| Daily Pullback | 1440m | AUTO_DEMOTED | 5 | 0 | €975.94 | 8 | €+13.75 |
 | ATLAS Regime Portfolio AI | 240m | AUTO_DEMOTED | 24 | 0 | €992.76 | 0 | €+0.00 |
 
 PAPER ONLY — nessun ordine reale e nessuna API privata.
