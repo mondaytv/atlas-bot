@@ -13,8 +13,8 @@
       "entry_fx": 1.0972011089324951,
       "cost_eur": 66.66666666666667,
       "entry_date": "2026-11-19",
-      "high_close_usd": 1407.5899658203125,
-      "last_close_usd": 1376.93994140625,
+      "high_close_usd": 1410.550048828125,
+      "last_close_usd": 1410.550048828125,
       "stop_usd": null
     },
     "V": {
@@ -24,8 +24,8 @@
       "entry_fx": 1.0972011089324951,
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
-      "high_close_usd": 429.55999755859375,
-      "last_close_usd": 424.9700012207031,
+      "high_close_usd": 433.1099853515625,
+      "last_close_usd": 433.1099853515625,
       "stop_usd": null
     },
     "AAPL": {
@@ -36,15 +36,15 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 358.5400085449219,
-      "last_close_usd": 351.19000244140625,
+      "last_close_usd": 350.95001220703125,
       "stop_usd": null
     }
   },
   "trades": [],
-  "cycles": 8,
-  "last_date": "2026-12-01",
+  "cycles": 9,
+  "last_date": "2026-12-02",
   "last_rebalance_month": "2026-12",
-  "max_equity": 201.06753377246122,
+  "max_equity": 203.23910325140537,
   "max_drawdown_pct": 4.280388116838566,
   "fundamentals": {
     "NVDA": {
