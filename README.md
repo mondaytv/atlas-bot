@@ -2,7 +2,7 @@
 
 Ricerca separata dai sette conti originali. Nessun ordine reale.
 
-Snapshot: 2026-12-05T07:37:47+00:00 · codice: `f3c959428a9312069cf0434a0afbe21b087f3555`
+Snapshot: 2026-12-05T17:09:55+00:00 · codice: `cdc2c97b70a38a0e2656a404ac9812b916a71ee1`
 
 Tentativi registrati: **128** · idonee storiche: **0** · qualificate nel laboratorio: **0**
 
@@ -16,7 +16,7 @@ Tentativi registrati: **128** · idonee storiche: **0** · qualificate nel labor
 
 Stato: `ACTIVE` · slot dedicati: 1
 - `screen:0232d3e79342bbb3b313` · Fermata · 5 chiusure PAPER · ultima attività `PAPER_SELL_STOP`
-- `screen:4a316b82953516df67c8` · Osservazione · 3 chiusure PAPER · ultima attività `PAPER_BUY_BTC`
+- `screen:4a316b82953516df67c8` · Osservazione · 3 chiusure PAPER · ultima attività `WAIT`
 
 Il ciclo è previsto ogni quattro ore. Se lo snapshot ha più di otto ore, consideralo non aggiornato.
 
