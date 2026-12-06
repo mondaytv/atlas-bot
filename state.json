@@ -69,42 +69,42 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 177,
+  "cycles": 178,
   "max_equity": 1002.9243984776699,
   "max_drawdown_pct": 3.747699925497159,
-  "last_cycle": "2026-12-06T04:03:03.486143+00:00",
+  "last_cycle": "2026-12-06T08:03:27.108401+00:00",
   "last_signals": {
-    "SOL": 1796515200,
-    "XRP": 1796515200,
-    "BTC": 1796515200,
-    "LINK": 1796515200,
-    "ETH": 1796515200,
-    "HYPE": 1796515200,
-    "ZEC": 1796515200,
-    "SUI": 1796515200,
-    "AVAX": 1796515200,
-    "PAXG": 1796515200,
-    "TRX": 1796515200,
-    "ALGO": 1796515200,
-    "BNB": 1796515200,
-    "STRK": 1796515200,
-    "LTC": 1796515200,
-    "OP": 1796515200,
-    "NEAR": 1796515200,
-    "ENA": 1796515200,
-    "VIRTUAL": 1796515200,
-    "TAO": 1796515200,
-    "ADA": 1796515200,
-    "PEPE": 1796515200,
-    "INJ": 1796515200,
-    "HBAR": 1796515200,
-    "UNI": 1796515200
+    "SOL": 1796529600,
+    "ETH": 1796529600,
+    "HYPE": 1796529600,
+    "LINK": 1796529600,
+    "XRP": 1796529600,
+    "BTC": 1796529600,
+    "ZEC": 1796529600,
+    "TRX": 1796529600,
+    "SUI": 1796529600,
+    "AVAX": 1796529600,
+    "PAXG": 1796529600,
+    "HBAR": 1796529600,
+    "XLM": 1796529600,
+    "LTC": 1796529600,
+    "NEAR": 1796529600,
+    "ENA": 1796529600,
+    "ALGO": 1796529600,
+    "UNI": 1796529600,
+    "ADA": 1796529600,
+    "BNB": 1796529600,
+    "INJ": 1796529600,
+    "AAVE": 1796529600,
+    "PUMP": 1796529600,
+    "PEPE": 1796529600,
+    "TAO": 1796529600
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-06T04:03:03.486039+00:00",
+    "updated_at": "2026-12-06T08:03:27.108289+00:00",
     "closed_trades": 0,
     "wins": 0,
     "losses": 0,
@@ -128,7 +128,7 @@
     "reason": "LOSS_STREAK_5,PROFIT_FACTOR_0.00",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 3476,
+  "unique_market_candles": 3501,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
@@ -139,10 +139,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-12-05T04:20:25.440751+00:00",
-        "equity": 6852.674821648032
-      },
       {
         "ts": "2026-12-05T08:20:25.872368+00:00",
         "equity": 6852.674821648032
@@ -166,6 +162,10 @@
       {
         "ts": "2026-12-06T04:02:55.403378+00:00",
         "equity": 6852.674821648032
+      },
+      {
+        "ts": "2026-12-06T08:03:17.032578+00:00",
+        "equity": 6852.674821648032
       }
     ],
     "last_unlock_nonce": 0,
@@ -174,13 +174,13 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "updated_at": "2026-12-06T04:02:55.403378+00:00"
+    "updated_at": "2026-12-06T08:03:17.032578+00:00"
   },
   "scheduler": {
-    "last_signal_bucket_4h": 1796515200,
-    "last_signal_cycle_at": "2026-12-06T04:03:12.636088+00:00",
-    "last_check_at": "2026-12-06T04:03:12.636088+00:00",
-    "last_check_bucket_30m": 998072,
+    "last_signal_bucket_4h": 1796529600,
+    "last_signal_cycle_at": "2026-12-06T08:03:37.506060+00:00",
+    "last_check_at": "2026-12-06T08:03:37.506060+00:00",
+    "last_check_bucket_30m": 998080,
     "last_mode": "SIGNAL",
     "stop_checks": 991
   },
