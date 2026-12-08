@@ -21,10 +21,10 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 190,
+  "cycles": 191,
   "max_equity": 1017.0935066772173,
   "max_drawdown_pct": 2.2656193856117834,
-  "last_cycle": "2026-12-08T08:03:46.552287+00:00",
+  "last_cycle": "2026-12-08T12:03:57.380425+00:00",
   "last_signals": {
     "BTC": 1796601600,
     "ETH": 1796601600,
@@ -33,23 +33,23 @@
     "ZEC": 1796601600,
     "HYPE": 1796601600,
     "SUI": 1796601600,
-    "LINK": 1796601600,
-    "NEAR": 1796601600,
-    "AVAX": 1796601600,
     "TRX": 1796601600,
-    "ALGO": 1796601600,
-    "ADA": 1796601600,
+    "AVAX": 1796601600,
+    "NEAR": 1796601600,
+    "LINK": 1796601600,
     "LTC": 1796601600,
+    "ADA": 1796601600,
     "UNI": 1796601600,
-    "XLM": 1796601600,
     "TAO": 1796601600,
-    "ZRO": 1796601600
+    "STRK": 1796601600,
+    "ALGO": 1796601600,
+    "XDC": 1796601600
   },
   "forward_enabled_last_cycle": true,
   "execution_lane_last_cycle": "VALIDATED_FORWARD",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-08T08:03:46.552191+00:00",
+    "updated_at": "2026-12-08T12:03:57.380341+00:00",
     "closed_trades": 14,
     "wins": 7,
     "losses": 7,
@@ -73,7 +73,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 893,
+  "unique_market_candles": 895,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
