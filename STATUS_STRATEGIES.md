@@ -1,6 +1,6 @@
 # ATLAS — laboratorio PAPER netto dei costi
 
-Aggiornato: 2026-12-08T00:25:07.108429+00:00
+Aggiornato: 2026-12-08T01:59:38.323118+00:00
 
 Ogni modello usa un conto PAPER isolato da **€1.000**. I non validati raccolgono dati nella corsia sperimentale con size **€100** e massimo 1 posizione; i validati possono usarne 2.
 
