@@ -13,8 +13,8 @@
       "entry_fx": 1.0972011089324951,
       "cost_eur": 66.66666666666667,
       "entry_date": "2026-11-19",
-      "high_close_usd": 1424.0699462890625,
-      "last_close_usd": 1424.0699462890625,
+      "high_close_usd": 1428.5400390625,
+      "last_close_usd": 1428.5400390625,
       "stop_usd": null
     },
     "V": {
@@ -24,8 +24,8 @@
       "entry_fx": 1.0972011089324951,
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
-      "high_close_usd": 433.1099853515625,
-      "last_close_usd": 430.9700012207031,
+      "high_close_usd": 433.55999755859375,
+      "last_close_usd": 433.55999755859375,
       "stop_usd": null
     },
     "AAPL": {
@@ -36,124 +36,124 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 358.5400085449219,
-      "last_close_usd": 345.8699951171875,
+      "last_close_usd": 349.4599914550781,
       "stop_usd": null
     }
   },
   "trades": [],
-  "cycles": 11,
-  "last_date": "2026-12-04",
+  "cycles": 12,
+  "last_date": "2026-12-07",
   "last_rebalance_month": "2026-12",
-  "max_equity": 203.4501645120152,
+  "max_equity": 204.61541016265159,
   "max_drawdown_pct": 4.280388116838566,
   "fundamentals": {
     "NVDA": {
       "status": "PROFIT",
       "net_income_ttm": 226257000000.0,
       "as_of": "2026-10-31",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "AVGO": {
       "status": "PROFIT",
       "net_income_ttm": 38265000000.0,
       "as_of": "2026-07-31",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "TSM": {
       "status": "PROFIT",
       "net_income_ttm": 2527571475000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "ASML": {
       "status": "PROFIT",
       "net_income_ttm": 13474300000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "AAPL": {
       "status": "PROFIT",
       "net_income_ttm": 132175000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "MSFT": {
       "status": "PROFIT",
       "net_income_ttm": 142631000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "GOOGL": {
       "status": "PROFIT",
       "net_income_ttm": 235694000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "AMZN": {
       "status": "PROFIT",
       "net_income_ttm": 134779000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "META": {
       "status": "PROFIT",
       "net_income_ttm": 75249000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "JPM": {
       "status": "PROFIT",
       "net_income_ttm": 65979000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "V": {
       "status": "PROFIT",
       "net_income_ttm": 23504000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "MA": {
       "status": "PROFIT",
       "net_income_ttm": 16958000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "BRK-B": {
       "status": "PROFIT",
       "net_income_ttm": 77084000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "LLY": {
       "status": "PROFIT",
       "net_income_ttm": 27580000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "JNJ": {
       "status": "PROFIT",
       "net_income_ttm": 16095000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "COST": {
       "status": "PROFIT",
       "net_income_ttm": 9226000000.0,
       "as_of": "2026-08-31",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "WMT": {
       "status": "PROFIT",
       "net_income_ttm": 20878000000.0,
       "as_of": "2026-10-31",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     },
     "XOM": {
       "status": "PROFIT",
       "net_income_ttm": 40622000000.0,
       "as_of": "2026-09-30",
-      "checked_at": "2026-12-01T00:20:09.412676+00:00"
+      "checked_at": "2026-12-08T00:25:10.375658+00:00"
     }
   }
 }
