@@ -6,10 +6,10 @@
   "cash": 200.0,
   "position": null,
   "trades": [],
-  "cycles": 131,
-  "last_candle_ts": 1796630400,
+  "cycles": 132,
+  "last_candle_ts": 1796716800,
   "max_equity": 200.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-12-09T04:01:46.423339+00:00",
+  "last_cycle": "2026-12-09T12:27:31.465328+00:00",
   "test_plan_id": "sp500-cost-audit-trailing-fix-v2-2026-11"
 }
