@@ -1,7 +1,7 @@
 {
   "version": "bluechip-demo-v1",
   "test_plan_id": "bluechip-quality-momentum-v1-2026-11",
-  "generated_at": "2026-12-09T00:01:27.370452+00:00",
+  "generated_at": "2026-12-09T04:01:49.119060+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -9,17 +9,17 @@
   "capital": 200.0,
   "started_at": "2026-11-21T07:16:44.946890+00:00",
   "cash": 0.0,
-  "equity_liquidation": 205.91162019683117,
-  "pnl": 5.911620196831166,
+  "equity_liquidation": 204.95306264931486,
+  "pnl": 4.953062649314859,
   "realized_pnl": 0,
   "max_drawdown_pct": 4.280388116838566,
   "cycles": 13,
   "last_date": "2026-12-08",
-  "decision": "HOLD",
+  "decision": "WAIT_NO_NEW_CANDLE",
   "last_events": [],
   "last_rebalance_month": "2026-12",
   "next_rebalance_month": "2027-01",
-  "eurusd": 1.0821573734283447,
+  "eurusd": 1.0871455669403076,
   "holdings": [
     {
       "symbol": "AAPL",
@@ -31,9 +31,9 @@
       "close_usd": 354.04998779296875,
       "stop_usd": null,
       "cost_eur": 66.66666666666666,
-      "value_eur": 66.12494398219265,
-      "pnl_eur": -0.54172268447401,
-      "pnl_pct": -0.8125840267110163
+      "value_eur": 65.81695191540327,
+      "pnl_eur": -0.8497147512633916,
+      "pnl_pct": -1.2745721268950905
     },
     {
       "symbol": "LLY",
@@ -45,9 +45,9 @@
       "close_usd": 1424.0999755859375,
       "stop_usd": null,
       "cost_eur": 66.66666666666667,
-      "value_eur": 68.78278827009113,
-      "pnl_eur": 2.1161216034244603,
-      "pnl_pct": 3.174182405136694
+      "value_eur": 68.46260110998962,
+      "pnl_eur": 1.795934443322949,
+      "pnl_pct": 2.6939016649844216
     },
     {
       "symbol": "V",
@@ -59,9 +59,9 @@
       "close_usd": 437.4700012207031,
       "stop_usd": null,
       "cost_eur": 66.66666666666666,
-      "value_eur": 71.0038879445474,
-      "pnl_eur": 4.337221277880744,
-      "pnl_pct": 6.505831916821125
+      "value_eur": 70.673509623922,
+      "pnl_eur": 4.006842957255344,
+      "pnl_pct": 6.010264435883017
     }
   ],
   "positions": {
@@ -395,19 +395,19 @@
     "since": "2026-11-19",
     "trading_days": 12,
     "atlas": {
-      "equity": 205.91162019683117,
-      "pnl": 5.911620196831166,
-      "return_pct": 2.95581009841559
+      "equity": 204.95306264931486,
+      "pnl": 4.953062649314859,
+      "return_pct": 2.4765313246574383
     },
     "equal_weight_18": {
-      "equity": 202.61063746128914,
-      "pnl": 2.6106374612891443,
-      "return_pct": 1.3053187306445668
+      "equity": 201.68099096502135,
+      "pnl": 1.6809909650213513,
+      "return_pct": 0.8404954825106836
     },
     "sp500_fund": {
-      "equity": 202.01793911177003,
-      "pnl": 2.0179391117700334,
-      "return_pct": 1.0089695558850087
+      "equity": 201.0864237770393,
+      "pnl": 1.0864237770393004,
+      "return_pct": 0.5432118885196457
     },
     "notes": "Compra e tieni 18: peso uguale, cambio e spread, senza commissioni fisse. Fondo S&P 500 (SPY): un acquisto e una vendita con commissione, cambio e spread."
   },
@@ -417,10 +417,10 @@
     "uses_future_prices": false,
     "from": "2022-08-01",
     "to": "2026-12-08",
-    "equity_liquidation": 478.18,
-    "pnl": 278.18,
-    "return_pct": 139.09000000000003,
-    "annualized_pct": 22.236418802133052,
+    "equity_liquidation": 476.03,
+    "pnl": 276.03,
+    "return_pct": 138.015,
+    "annualized_pct": 22.109599990763694,
     "closed_trades": 27,
     "orders": 57,
     "commissions_eur": 57.0,
@@ -434,11 +434,11 @@
     "benchmark": {
       "mode": "EQUAL_WEIGHT_UNIVERSE_NO_FIXED_FEES",
       "names": 18,
-      "pnl": 349.1250009911512,
-      "equity": 549.1250009911512,
-      "return_pct": 174.5625004955756
+      "pnl": 346.60542877332034,
+      "equity": 546.6054287733203,
+      "return_pct": 173.30271438666017
     },
-    "strategy_vs_benchmark_eur": -70.94500099115118,
+    "strategy_vs_benchmark_eur": -70.57542877332037,
     "events": [
       {
         "date": "2026-11-02",
@@ -1480,7 +1480,7 @@
       },
       {
         "date": "2026-12-08",
-        "equity": 478.18
+        "equity": 476.03
       }
     ],
     "caveats": [
