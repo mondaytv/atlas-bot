@@ -10,6 +10,6 @@
   "last_candle_ts": 1796889600,
   "max_equity": 200.0,
   "max_drawdown_pct": 0.0,
-  "last_cycle": "2026-12-11T12:00:49.783528+00:00",
+  "last_cycle": "2026-12-11T16:15:36.405126+00:00",
   "test_plan_id": "sp500-cost-audit-trailing-fix-v2-2026-11"
 }
