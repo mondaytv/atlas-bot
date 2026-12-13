@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-12-13T20:24:23.635331+00:00",
+    "kind": "EXPERIMENTAL_START",
+    "title": "ATLAS PAPER experimental Trend Daily",
+    "message": "Experimental PAPER collection enabled with one position maximum; model is not validated.",
+    "priority": "default"
+  }
+]
