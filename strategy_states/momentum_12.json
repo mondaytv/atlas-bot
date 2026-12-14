@@ -69,26 +69,27 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 226,
+  "cycles": 227,
   "max_equity": 1006.1830924523323,
   "max_drawdown_pct": 2.4044140296152103,
-  "last_cycle": "2026-12-14T08:13:33.374988+00:00",
+  "last_cycle": "2026-12-14T12:13:52.607392+00:00",
   "last_signals": {
     "BTC": 1797120000,
     "ETH": 1797120000,
     "SOL": 1797120000,
     "XRP": 1797120000,
     "ZEC": 1797120000,
-    "NEAR": 1797120000,
-    "ADA": 1797120000,
+    "AVAX": 1797120000,
     "HYPE": 1797120000,
-    "LTC": 1797120000
+    "ADA": 1797120000,
+    "LTC": 1797120000,
+    "NEAR": 1797120000
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-14T08:13:33.374913+00:00",
+    "updated_at": "2026-12-14T12:13:52.607311+00:00",
     "closed_trades": 25,
     "wins": 10,
     "losses": 15,
@@ -116,7 +117,7 @@
     "reason": "PROFIT_FACTOR_0.24",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 1008,
+  "unique_market_candles": 1009,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/momentum_12-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
