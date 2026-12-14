@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:24:25.717904+00:00",
+  "generated_at": "2026-12-14T00:13:31.136681+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -15,7 +15,7 @@
   "test_plan_id": "definitive-paper-experimental-v1-2026-11",
   "test_until": "2027-02-28T08:00:00+00:00",
   "cycle_mode": "SIGNAL",
-  "last_signal_cycle_at": "2026-12-13T20:24:25.717916+00:00",
+  "last_signal_cycle_at": "2026-12-14T00:13:31.136702+00:00",
   "stale_after_minutes": 270,
   "global_risk": {
     "version": "global-24h-circuit-and-auto-demotion-v1",
@@ -78,49 +78,54 @@
       "agent": "ATLAS AI Market Scout",
       "eur_pairs_discovered": 478,
       "tickers_analyzed": 478,
-      "volume_eligible": 8,
+      "volume_eligible": 9,
       "managed_outside_filter": 0,
-      "execution_tradeable": 8,
-      "shortlist_size": 8,
+      "execution_tradeable": 9,
+      "shortlist_size": 9,
       "shortlist": [
         {
           "symbol": "BTC",
-          "score": 98.98,
+          "score": 95.3,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ETH",
-          "score": 97.21,
+          "score": 94.91,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "SOL",
-          "score": 90.95,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "ZEC",
-          "score": 82.97,
+          "score": 91.16,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "XRP",
-          "score": 82.1,
+          "score": 82.17,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "LTC",
-          "score": 76.71,
+          "symbol": "ZEC",
+          "score": 79.26,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "HYPE",
-          "score": 75.48,
+          "score": 76.02,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "NEAR",
-          "score": 74.29,
+          "score": 74.15,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "LTC",
+          "score": 71.99,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "UNI",
+          "score": 70.08,
           "reason": "EXECUTION_OK"
         }
       ],
@@ -137,74 +142,74 @@
       "preferred_model": {
         "id": "rsi_pullback",
         "name": "Trend Daily",
-        "weight": 0.9645,
-        "status": "NEUTRAL",
-        "replay_closed_trades": 14,
-        "replay_net_pnl": 16.89221269369314,
-        "max_consecutive_losses": 2,
+        "weight": 0.8564,
+        "status": "VETOED",
+        "replay_closed_trades": 25,
+        "replay_net_pnl": 49.62655804339889,
+        "max_consecutive_losses": 5,
         "top_error": "ATR_TRAILING_STOP"
       },
-      "penalized_models": 5,
+      "penalized_models": 6,
       "models": [
         {
           "id": "rsi_pullback",
           "name": "Trend Daily",
-          "weight": 0.9645,
-          "status": "NEUTRAL",
-          "replay_closed_trades": 14,
-          "replay_net_pnl": 16.89221269369314,
-          "max_consecutive_losses": 2,
+          "weight": 0.8564,
+          "status": "VETOED",
+          "replay_closed_trades": 25,
+          "replay_net_pnl": 49.62655804339889,
+          "max_consecutive_losses": 5,
           "top_error": "ATR_TRAILING_STOP"
+        },
+        {
+          "id": "momentum_12",
+          "name": "Momentum Daily",
+          "weight": 0.8491,
+          "status": "VETOED",
+          "replay_closed_trades": 25,
+          "replay_net_pnl": 79.98410605494375,
+          "max_consecutive_losses": 4,
+          "top_error": "MOMENTUM_LOST"
         },
         {
           "id": "ema_trend",
           "name": "Trend Pullback 4H",
-          "weight": 0.8646,
+          "weight": 0.8151,
           "status": "VETOED",
-          "replay_closed_trades": 0,
-          "replay_net_pnl": 0.0,
-          "max_consecutive_losses": 0,
-          "top_error": null
+          "replay_closed_trades": 2,
+          "replay_net_pnl": -5.024183910850866,
+          "max_consecutive_losses": 1,
+          "top_error": "ATR_TRAILING_STOP"
         },
         {
-          "id": "mean_reversion",
-          "name": "Daily Pullback",
-          "weight": 0.8585,
+          "id": "macd_trend",
+          "name": "Volatility Breakout 4H",
+          "weight": 0.7633,
           "status": "VETOED",
-          "replay_closed_trades": 8,
-          "replay_net_pnl": 13.752257758603903,
+          "replay_closed_trades": 2,
+          "replay_net_pnl": -18.990438755036635,
           "max_consecutive_losses": 2,
           "top_error": "ATR_TRAILING_STOP"
         },
         {
           "id": "baseline_breakout",
           "name": "Donchian Trend 4H",
-          "weight": 0.8542,
+          "weight": 0.7389,
           "status": "VETOED",
-          "replay_closed_trades": 0,
-          "replay_net_pnl": 0.0,
-          "max_consecutive_losses": 0,
-          "top_error": null
+          "replay_closed_trades": 3,
+          "replay_net_pnl": -24.233665650218256,
+          "max_consecutive_losses": 3,
+          "top_error": "ATR_TRAILING_STOP"
         },
         {
-          "id": "macd_trend",
-          "name": "Volatility Breakout 4H",
-          "weight": 0.8542,
+          "id": "mean_reversion",
+          "name": "Daily Pullback",
+          "weight": 0.7144,
           "status": "VETOED",
-          "replay_closed_trades": 0,
-          "replay_net_pnl": 0.0,
-          "max_consecutive_losses": 0,
-          "top_error": null
-        },
-        {
-          "id": "momentum_12",
-          "name": "Momentum Daily",
-          "weight": 0.7232,
-          "status": "VETOED",
-          "replay_closed_trades": 17,
-          "replay_net_pnl": -33.30177245707412,
+          "replay_closed_trades": 12,
+          "replay_net_pnl": -44.48821198442219,
           "max_consecutive_losses": 4,
-          "top_error": "MOMENTUM_LOST"
+          "top_error": "ATR_TRAILING_STOP"
         }
       ]
     },
@@ -251,9 +256,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.747699925497159,
-      "cycles": 223,
-      "new_candles": 8,
-      "unique_market_candles": 4320,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 4329,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -361,15 +366,15 @@
           "SOL": 0.0,
           "ZEC": -24.233665650218256
         },
-        "buy_hold_net_pnl": -183.80928233008012,
+        "buy_hold_net_pnl": -185.51294964872005,
         "buy_hold_by_asset": {
-          "BTC": -37.12747985822216,
-          "ETH": -34.287798933185044,
-          "XRP": -37.102499287462194,
-          "SOL": -36.9223150192435,
-          "ZEC": -38.36918923196724
+          "BTC": -37.423159316549686,
+          "ETH": -34.16357583639119,
+          "XRP": -37.338010432393645,
+          "SOL": -36.92888553909918,
+          "ZEC": -39.65931852428634
         },
-        "buy_hold_excess_eur": 159.57561667986187,
+        "buy_hold_excess_eur": 161.2792839985018,
         "events": [
           {
             "ts": "2026-12-05T00:00:00+00:00",
@@ -425,7 +430,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:19.441357+00:00",
+          "updated_at": "2026-12-14T00:13:21.891275+00:00",
           "closed_trades": 3,
           "wins": 0,
           "losses": 3,
@@ -537,9 +542,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.6024510140245183,
-      "cycles": 223,
-      "new_candles": 8,
-      "unique_market_candles": 4320,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 4329,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -647,15 +652,15 @@
           "SOL": 0.0,
           "ZEC": -5.024183910850866
         },
-        "buy_hold_net_pnl": -183.80928233008012,
+        "buy_hold_net_pnl": -185.51294964872005,
         "buy_hold_by_asset": {
-          "BTC": -37.12747985822216,
-          "ETH": -34.287798933185044,
-          "XRP": -37.102499287462194,
-          "SOL": -36.9223150192435,
-          "ZEC": -38.36918923196724
+          "BTC": -37.423159316549686,
+          "ETH": -34.16357583639119,
+          "XRP": -37.338010432393645,
+          "SOL": -36.92888553909918,
+          "ZEC": -39.65931852428634
         },
-        "buy_hold_excess_eur": 178.78509841922926,
+        "buy_hold_excess_eur": 180.4887657378692,
         "events": [
           {
             "ts": "2026-11-08T20:00:00+00:00",
@@ -694,7 +699,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:20.511651+00:00",
+          "updated_at": "2026-12-14T00:13:23.432239+00:00",
           "closed_trades": 2,
           "wins": 1,
           "losses": 1,
@@ -806,9 +811,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.5056733658836667,
-      "cycles": 223,
-      "new_candles": 8,
-      "unique_market_candles": 4320,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 4329,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -916,15 +921,15 @@
           "SOL": 0.0,
           "ZEC": -18.990438755036635
         },
-        "buy_hold_net_pnl": -183.80928233008012,
+        "buy_hold_net_pnl": -185.51294964872005,
         "buy_hold_by_asset": {
-          "BTC": -37.12747985822216,
-          "ETH": -34.287798933185044,
-          "XRP": -37.102499287462194,
-          "SOL": -36.9223150192435,
-          "ZEC": -38.36918923196724
+          "BTC": -37.423159316549686,
+          "ETH": -34.16357583639119,
+          "XRP": -37.338010432393645,
+          "SOL": -36.92888553909918,
+          "ZEC": -39.65931852428634
         },
-        "buy_hold_excess_eur": 164.8188435750435,
+        "buy_hold_excess_eur": 166.52251089368343,
         "events": [
           {
             "ts": "2026-12-05T00:00:00+00:00",
@@ -963,7 +968,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:21.556068+00:00",
+          "updated_at": "2026-12-14T00:13:24.965886+00:00",
           "closed_trades": 2,
           "wins": 0,
           "losses": 2,
@@ -1074,9 +1079,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.4044140296152103,
-      "cycles": 223,
-      "new_candles": 0,
-      "unique_market_candles": 998,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 1007,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -1184,15 +1189,15 @@
           "SOL": -1.482146177852556,
           "ZEC": 96.94722710150842
         },
-        "buy_hold_net_pnl": -13.567624006753654,
+        "buy_hold_net_pnl": -6.798183944362357,
         "buy_hold_by_asset": {
-          "BTC": -32.18440895712959,
-          "ETH": -33.57157704588266,
-          "XRP": -42.808502134947496,
-          "SOL": -31.382226897659336,
-          "ZEC": 126.37909102886543
+          "BTC": -34.1054909105374,
+          "ETH": -35.17679909425904,
+          "XRP": -43.25347007288081,
+          "SOL": -30.868061152060278,
+          "ZEC": 136.60563728537517
         },
-        "buy_hold_excess_eur": 93.55173006169741,
+        "buy_hold_excess_eur": 86.7822899993061,
         "events": [
           {
             "ts": "2026-12-07T00:00:00+00:00",
@@ -1305,7 +1310,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:22.598889+00:00",
+          "updated_at": "2026-12-14T00:13:26.504571+00:00",
           "closed_trades": 25,
           "wins": 10,
           "losses": 15,
@@ -1407,7 +1412,7 @@
       "max_positions": 1,
       "forward_validated_assets": [],
       "newly_forward_enabled": false,
-      "newly_experimental_enabled": true,
+      "newly_experimental_enabled": false,
       "retired_reason": null,
       "initial_capital": 1000.0,
       "trade_size": 100.0,
@@ -1418,9 +1423,9 @@
       "closed_trades": 1,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.2656193856117834,
-      "cycles": 223,
-      "new_candles": 0,
-      "unique_market_candles": 998,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 1007,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -1477,15 +1482,15 @@
           "SOL": 7.554665401064483,
           "ZEC": 46.77618240805994
         },
-        "buy_hold_net_pnl": -13.567624006753654,
+        "buy_hold_net_pnl": -6.798183944362357,
         "buy_hold_by_asset": {
-          "BTC": -32.18440895712959,
-          "ETH": -33.57157704588266,
-          "XRP": -42.808502134947496,
-          "SOL": -31.382226897659336,
-          "ZEC": 126.37909102886543
+          "BTC": -34.1054909105374,
+          "ETH": -35.17679909425904,
+          "XRP": -43.25347007288081,
+          "SOL": -30.868061152060278,
+          "ZEC": 136.60563728537517
         },
-        "buy_hold_excess_eur": 63.19418205015254,
+        "buy_hold_excess_eur": 56.424741987761244,
         "events": [
           {
             "ts": "2026-11-08T00:00:00+00:00",
@@ -1598,7 +1603,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:23.635208+00:00",
+          "updated_at": "2026-12-14T00:13:28.041729+00:00",
           "closed_trades": 25,
           "wins": 8,
           "losses": 17,
@@ -1648,13 +1653,6 @@
           "pair": "HYPEEUR",
           "interval_minutes": 1440,
           "candles": [
-            {
-              "ts": 1791936000,
-              "open": 72.78,
-              "high": 73.77,
-              "low": 71.1,
-              "close": 72.2
-            },
             {
               "ts": 1792022400,
               "open": 72.3,
@@ -2067,6 +2065,13 @@
               "high": 56.23,
               "low": 54.95,
               "close": 55.06
+            },
+            {
+              "ts": 1797120000,
+              "open": 55.0,
+              "high": 57.75,
+              "low": 54.8,
+              "close": 57.04
             }
           ]
         },
@@ -2075,13 +2080,6 @@
           "pair": "NEAREUR",
           "interval_minutes": 1440,
           "candles": [
-            {
-              "ts": 1791936000,
-              "open": 4.5013,
-              "high": 4.6194,
-              "low": 4.271,
-              "close": 4.3593
-            },
             {
               "ts": 1792022400,
               "open": 4.3655,
@@ -2494,6 +2492,13 @@
               "high": 2.4118,
               "low": 2.2878,
               "close": 2.2939
+            },
+            {
+              "ts": 1797120000,
+              "open": 2.2965,
+              "high": 2.3622,
+              "low": 2.2873,
+              "close": 2.3267
             }
           ]
         }
@@ -2562,9 +2567,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.8433765081330944,
-      "cycles": 223,
-      "new_candles": 0,
-      "unique_market_candles": 998,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 1007,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -2672,15 +2677,15 @@
           "SOL": 10.31503182378755,
           "ZEC": -51.98615037113919
         },
-        "buy_hold_net_pnl": -13.567624006753654,
+        "buy_hold_net_pnl": -6.798183944362357,
         "buy_hold_by_asset": {
-          "BTC": -32.18440895712959,
-          "ETH": -33.57157704588266,
-          "XRP": -42.808502134947496,
-          "SOL": -31.382226897659336,
-          "ZEC": 126.37909102886543
+          "BTC": -34.1054909105374,
+          "ETH": -35.17679909425904,
+          "XRP": -43.25347007288081,
+          "SOL": -30.868061152060278,
+          "ZEC": 136.60563728537517
         },
-        "buy_hold_excess_eur": -30.92058797766854,
+        "buy_hold_excess_eur": -37.690028040059836,
         "events": [
           {
             "ts": "2026-11-02T00:00:00+00:00",
@@ -2790,7 +2795,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:24.670927+00:00",
+          "updated_at": "2026-12-14T00:13:29.580367+00:00",
           "closed_trades": 12,
           "wins": 3,
           "losses": 9,
@@ -2901,9 +2906,9 @@
       "closed_trades": 5,
       "win_rate": 40.0,
       "max_drawdown_pct": 0.8711795056417776,
-      "cycles": 223,
-      "new_candles": 8,
-      "unique_market_candles": 4320,
+      "cycles": 224,
+      "new_candles": 9,
+      "unique_market_candles": 4329,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -3024,12 +3029,12 @@
         "learning_source": "closed_paper_trades_only",
         "external_api": false,
         "model_weights": {
-          "baseline_breakout": 0.8542,
-          "ema_trend": 0.8646,
-          "macd_trend": 0.8542,
-          "momentum_12": 0.7232,
-          "rsi_pullback": 0.9645,
-          "mean_reversion": 0.8585
+          "baseline_breakout": 0.7389,
+          "ema_trend": 0.8151,
+          "macd_trend": 0.7633,
+          "momentum_12": 0.8491,
+          "rsi_pullback": 0.8564,
+          "mean_reversion": 0.7144
         },
         "top_decisions": [
           {
@@ -3057,7 +3062,7 @@
             "threshold": null
           },
           {
-            "symbol": "ZEC",
+            "symbol": "XRP",
             "confidence": 0.0,
             "regime": "RISK_OFF",
             "votes": [],
@@ -3065,7 +3070,7 @@
             "threshold": null
           },
           {
-            "symbol": "XRP",
+            "symbol": "ZEC",
             "confidence": 0.0,
             "regime": "RISK_OFF",
             "votes": [],
@@ -3082,74 +3087,74 @@
           "preferred_model": {
             "id": "rsi_pullback",
             "name": "Trend Daily",
-            "weight": 0.9645,
-            "status": "NEUTRAL",
-            "replay_closed_trades": 14,
-            "replay_net_pnl": 16.89221269369314,
-            "max_consecutive_losses": 2,
+            "weight": 0.8564,
+            "status": "VETOED",
+            "replay_closed_trades": 25,
+            "replay_net_pnl": 49.62655804339889,
+            "max_consecutive_losses": 5,
             "top_error": "ATR_TRAILING_STOP"
           },
-          "penalized_models": 5,
+          "penalized_models": 6,
           "models": [
             {
               "id": "rsi_pullback",
               "name": "Trend Daily",
-              "weight": 0.9645,
-              "status": "NEUTRAL",
-              "replay_closed_trades": 14,
-              "replay_net_pnl": 16.89221269369314,
-              "max_consecutive_losses": 2,
+              "weight": 0.8564,
+              "status": "VETOED",
+              "replay_closed_trades": 25,
+              "replay_net_pnl": 49.62655804339889,
+              "max_consecutive_losses": 5,
               "top_error": "ATR_TRAILING_STOP"
+            },
+            {
+              "id": "momentum_12",
+              "name": "Momentum Daily",
+              "weight": 0.8491,
+              "status": "VETOED",
+              "replay_closed_trades": 25,
+              "replay_net_pnl": 79.98410605494375,
+              "max_consecutive_losses": 4,
+              "top_error": "MOMENTUM_LOST"
             },
             {
               "id": "ema_trend",
               "name": "Trend Pullback 4H",
-              "weight": 0.8646,
+              "weight": 0.8151,
               "status": "VETOED",
-              "replay_closed_trades": 0,
-              "replay_net_pnl": 0.0,
-              "max_consecutive_losses": 0,
-              "top_error": null
+              "replay_closed_trades": 2,
+              "replay_net_pnl": -5.024183910850866,
+              "max_consecutive_losses": 1,
+              "top_error": "ATR_TRAILING_STOP"
             },
             {
-              "id": "mean_reversion",
-              "name": "Daily Pullback",
-              "weight": 0.8585,
+              "id": "macd_trend",
+              "name": "Volatility Breakout 4H",
+              "weight": 0.7633,
               "status": "VETOED",
-              "replay_closed_trades": 8,
-              "replay_net_pnl": 13.752257758603903,
+              "replay_closed_trades": 2,
+              "replay_net_pnl": -18.990438755036635,
               "max_consecutive_losses": 2,
               "top_error": "ATR_TRAILING_STOP"
             },
             {
               "id": "baseline_breakout",
               "name": "Donchian Trend 4H",
-              "weight": 0.8542,
+              "weight": 0.7389,
               "status": "VETOED",
-              "replay_closed_trades": 0,
-              "replay_net_pnl": 0.0,
-              "max_consecutive_losses": 0,
-              "top_error": null
+              "replay_closed_trades": 3,
+              "replay_net_pnl": -24.233665650218256,
+              "max_consecutive_losses": 3,
+              "top_error": "ATR_TRAILING_STOP"
             },
             {
-              "id": "macd_trend",
-              "name": "Volatility Breakout 4H",
-              "weight": 0.8542,
+              "id": "mean_reversion",
+              "name": "Daily Pullback",
+              "weight": 0.7144,
               "status": "VETOED",
-              "replay_closed_trades": 0,
-              "replay_net_pnl": 0.0,
-              "max_consecutive_losses": 0,
-              "top_error": null
-            },
-            {
-              "id": "momentum_12",
-              "name": "Momentum Daily",
-              "weight": 0.7232,
-              "status": "VETOED",
-              "replay_closed_trades": 17,
-              "replay_net_pnl": -33.30177245707412,
+              "replay_closed_trades": 12,
+              "replay_net_pnl": -44.48821198442219,
               "max_consecutive_losses": 4,
-              "top_error": "MOMENTUM_LOST"
+              "top_error": "ATR_TRAILING_STOP"
             }
           ]
         }
@@ -3186,19 +3191,19 @@
           "SOL": 0.0,
           "ZEC": 0.0
         },
-        "buy_hold_net_pnl": -183.80928233008012,
+        "buy_hold_net_pnl": -185.51294964872005,
         "buy_hold_by_asset": {
-          "BTC": -37.12747985822216,
-          "ETH": -34.287798933185044,
-          "XRP": -37.102499287462194,
-          "SOL": -36.9223150192435,
-          "ZEC": -38.36918923196724
+          "BTC": -37.423159316549686,
+          "ETH": -34.16357583639119,
+          "XRP": -37.338010432393645,
+          "SOL": -36.92888553909918,
+          "ZEC": -39.65931852428634
         },
-        "buy_hold_excess_eur": 183.80928233008012,
+        "buy_hold_excess_eur": 185.51294964872005,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-13T20:24:25.716891+00:00",
+          "updated_at": "2026-12-14T00:13:31.126535+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -3287,187 +3292,210 @@
   "market": [
     {
       "symbol": "BTC",
-      "price": 44543.399999999994,
-      "volume_eur_24h": 23751206.519191492,
-      "slope_pct": -0.20417831226147154,
-      "adx": 26.373897094936115,
-      "atr_pct": 1.4915102426057754,
+      "price": 44257.0,
+      "volume_eur_24h": 22988341.208213113,
+      "slope_pct": -0.20153547805630279,
+      "adx": 29.203112382065363,
+      "atr_pct": 1.3659681944108646,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.641347000902492,
-      "required_edge_pct": 2.462020501353738,
+      "estimated_roundtrip_cost_pct": 1.6716334139232223,
+      "required_edge_pct": 2.507450120884833,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 98.98,
+      "scout_score": 95.3,
       "shortlisted": true,
-      "spread_pct": 0.001347000902487338,
-      "bid_depth_eur": 122285.668614923,
-      "ask_depth_eur": 97620.41367519299,
-      "buy_impact_pct": 0.020673635151347014,
-      "sell_impact_pct": 0.020673365751144868
+      "spread_pct": 0.031633413923221186,
+      "bid_depth_eur": 19502.437589062,
+      "ask_depth_eur": 60245.383312564,
+      "buy_impact_pct": 0.03581987030301104,
+      "sell_impact_pct": 0.03581354362021116
     },
     {
       "symbol": "ETH",
-      "price": 1371.3600000000001,
-      "volume_eur_24h": 5906648.274153177,
-      "slope_pct": -0.1618084243977913,
-      "adx": 28.80779269693256,
-      "atr_pct": 1.3225910711679203,
+      "price": 1365.67,
+      "volume_eur_24h": 5786516.594249672,
+      "slope_pct": -0.14725925466884116,
+      "adx": 31.24003978281573,
+      "atr_pct": 1.1929652464899052,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6502088437755567,
-      "required_edge_pct": 2.4753132656633348,
+      "estimated_roundtrip_cost_pct": 1.6678251700630184,
+      "required_edge_pct": 2.5017377550945277,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 97.21,
+      "scout_score": 94.91,
       "shortlisted": true,
-      "spread_pct": 0.010208843775529403,
-      "bid_depth_eur": 110938.9205018713,
-      "ask_depth_eur": 189748.47535842232,
-      "buy_impact_pct": 0.02510544277216642,
-      "sell_impact_pct": 0.025103401003390147
+      "spread_pct": 0.027825170063037318,
+      "bid_depth_eur": 39577.0008690773,
+      "ask_depth_eur": 114309.02199037219,
+      "buy_impact_pct": 0.03391536754850932,
+      "sell_impact_pct": 0.033909802514509035
     },
     {
       "symbol": "SOL",
-      "price": 53.785,
-      "volume_eur_24h": 3021098.6105665234,
-      "slope_pct": -0.17205433028423256,
-      "adx": 43.363455937786476,
-      "atr_pct": 1.4889823291462614,
+      "price": 53.345,
+      "volume_eur_24h": 3110374.7101056026,
+      "slope_pct": -0.161346379325511,
+      "adx": 43.117565076510985,
+      "atr_pct": 1.42803558032365,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6585925443896907,
-      "required_edge_pct": 2.487888816584536,
+      "estimated_roundtrip_cost_pct": 1.6587458993345114,
+      "required_edge_pct": 2.488118849001767,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 90.95,
+      "scout_score": 91.16,
       "shortlisted": true,
-      "spread_pct": 0.01859254438969603,
-      "bid_depth_eur": 126533.40213973839,
-      "ask_depth_eur": 114822.1330672812,
-      "buy_impact_pct": 0.029298131449295717,
-      "sell_impact_pct": 0.02929441294039492
-    },
-    {
-      "symbol": "ZEC",
-      "price": 678.4365,
-      "volume_eur_24h": 1545105.1746323647,
-      "slope_pct": -0.2302127502257778,
-      "adx": 33.36245890466145,
-      "atr_pct": 2.3910901407916945,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6811239666497655,
-      "required_edge_pct": 2.521685949974648,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 82.97,
-      "shortlisted": true,
-      "spread_pct": 0.04112396664978909,
-      "bid_depth_eur": 7358.56331879934,
-      "ask_depth_eur": 8516.43431862149,
-      "buy_impact_pct": 0.04056609572153924,
-      "sell_impact_pct": 0.04055787092822616
+      "spread_pct": 0.018745899334516845,
+      "bid_depth_eur": 218071.0374376035,
+      "ask_depth_eur": 150425.3702638,
+      "buy_impact_pct": 0.02937482425720006,
+      "sell_impact_pct": 0.029371075077311293
     },
     {
       "symbol": "XRP",
-      "price": 0.7336149999999999,
-      "volume_eur_24h": 1349223.7964448747,
-      "slope_pct": -0.1377511200448711,
-      "adx": 31.133005641539103,
-      "atr_pct": 1.209656969644957,
+      "price": 0.730145,
+      "volume_eur_24h": 1311247.9227190863,
+      "slope_pct": -0.12378930518555098,
+      "adx": 34.85678220999715,
+      "atr_pct": 1.1356040186228893,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6795302713276103,
-      "required_edge_pct": 2.5192954069914153,
+      "estimated_roundtrip_cost_pct": 1.6775019569207892,
+      "required_edge_pct": 2.5162529353811838,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 82.1,
+      "scout_score": 82.17,
       "shortlisted": true,
-      "spread_pct": 0.03953027132760542,
-      "bid_depth_eur": 22268.295652750752,
-      "ask_depth_eur": 24327.23692254234,
-      "buy_impact_pct": 0.03976908869094409,
-      "sell_impact_pct": 0.03976118263666617
+      "spread_pct": 0.036978956234719466,
+      "bid_depth_eur": 7819.965382895601,
+      "ask_depth_eur": 19506.426420925192,
+      "buy_impact_pct": 0.03849317601296587,
+      "sell_impact_pct": 0.039008780907823226
     },
     {
-      "symbol": "LTC",
-      "price": 37.55,
-      "volume_eur_24h": 837673.997904261,
-      "slope_pct": -0.10574273460932648,
-      "adx": 86.08396473380631,
-      "atr_pct": 2.8187995899927856,
+      "symbol": "ZEC",
+      "price": 670.648,
+      "volume_eur_24h": 1185746.9689326878,
+      "slope_pct": -0.20596078318561029,
+      "adx": 32.21838489597389,
+      "atr_pct": 2.190544212412485,
       "gate": "WAIT",
       "technical_gate": "WAIT",
-      "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6932623169108028,
-      "required_edge_pct": 2.5398934753662044,
+      "cost_edge": "WAIT",
+      "estimated_roundtrip_cost_pct": 1.6947093877141315,
+      "required_edge_pct": 2.5420640815711972,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 76.71,
+      "scout_score": 79.26,
       "shortlisted": true,
-      "spread_pct": 0.05326231691079395,
-      "bid_depth_eur": 115763.8245927228,
-      "ask_depth_eur": 59222.1454196029,
-      "buy_impact_pct": 0.046636484687101465,
-      "sell_impact_pct": 0.0466258322237012
+      "spread_pct": 0.05457408357290045,
+      "bid_depth_eur": 10041.88346605204,
+      "ask_depth_eur": 7404.9862242157305,
+      "buy_impact_pct": 0.04742780333604202,
+      "sell_impact_pct": 0.04728158437808938
     },
     {
       "symbol": "HYPE",
-      "price": 57.28,
-      "volume_eur_24h": 538230.6675918336,
-      "slope_pct": -0.07261701531328102,
-      "adx": 24.6353765991413,
-      "atr_pct": 1.9535058117735278,
+      "price": 56.980000000000004,
+      "volume_eur_24h": 578308.1996141943,
+      "slope_pct": -0.06179056652684256,
+      "adx": 29.804371191885014,
+      "atr_pct": 1.8658585453816858,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6749162011173144,
-      "required_edge_pct": 2.5123743016759716,
+      "estimated_roundtrip_cost_pct": 1.6751000351000287,
+      "required_edge_pct": 2.5126500526500433,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 75.48,
+      "scout_score": 76.02,
       "shortlisted": true,
-      "spread_pct": 0.03491620111731149,
-      "bid_depth_eur": 107257.3832945454,
-      "ask_depth_eur": 66689.9392443187,
-      "buy_impact_pct": 0.03746159217876688,
-      "sell_impact_pct": 0.03745460893854746
+      "spread_pct": 0.03510003510004058,
+      "bid_depth_eur": 103375.88442414999,
+      "ask_depth_eur": 57363.989534045504,
+      "buy_impact_pct": 0.03755352755352437,
+      "sell_impact_pct": 0.03754650754650424
     },
     {
       "symbol": "NEAR",
-      "price": 2.3360000000000003,
-      "volume_eur_24h": 779206.0316779703,
-      "slope_pct": -0.15765707641376414,
-      "adx": 44.44899756827586,
-      "atr_pct": 2.2504724799540017,
+      "price": 2.3247,
+      "volume_eur_24h": 688030.1501707968,
+      "slope_pct": -0.15537507841900666,
+      "adx": 45.1713674761473,
+      "atr_pct": 2.0353781259785437,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.7084931506849297,
-      "required_edge_pct": 2.5627397260273943,
+      "estimated_roundtrip_cost_pct": 1.7085912806767842,
+      "required_edge_pct": 2.5628869210151763,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 74.29,
+      "scout_score": 74.15,
       "shortlisted": true,
-      "spread_pct": 0.06849315068494297,
-      "bid_depth_eur": 6585.413436979673,
-      "ask_depth_eur": 7187.21120168588,
-      "buy_impact_pct": 0.05425342465752436,
-      "sell_impact_pct": 0.05423972602740523
+      "spread_pct": 0.0602228244504792,
+      "bid_depth_eur": 37038.55182912489,
+      "ask_depth_eur": 7466.108480343692,
+      "buy_impact_pct": 0.054307316607116185,
+      "sell_impact_pct": 0.054283964069667956
+    },
+    {
+      "symbol": "LTC",
+      "price": 37.105000000000004,
+      "volume_eur_24h": 703426.440792096,
+      "slope_pct": -0.10310008578555685,
+      "adx": 85.03202567404155,
+      "atr_pct": 2.6415094339622636,
+      "gate": "WAIT",
+      "technical_gate": "WAIT",
+      "cost_edge": "PASS",
+      "estimated_roundtrip_cost_pct": 1.7208516372456448,
+      "required_edge_pct": 2.5812774558684675,
+      "entry_block_reason": null,
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 71.99,
+      "shortlisted": true,
+      "spread_pct": 0.08085163724563812,
+      "bid_depth_eur": 105929.6212504026,
+      "ask_depth_eur": 61484.830223856596,
+      "buy_impact_pct": 0.06043390378653868,
+      "sell_impact_pct": 0.06041773345910606
+    },
+    {
+      "symbol": "UNI",
+      "price": 3.6834,
+      "volume_eur_24h": 510636.8317898033,
+      "slope_pct": -0.28026430856954443,
+      "adx": 40.09189155031394,
+      "atr_pct": 1.819731572681026,
+      "gate": "WAIT",
+      "technical_gate": "WAIT",
+      "cost_edge": "WAIT",
+      "estimated_roundtrip_cost_pct": 1.7160167236792132,
+      "required_edge_pct": 2.57402508551882,
+      "entry_block_reason": null,
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 70.08,
+      "shortlisted": true,
+      "spread_pct": 0.07601672367921311,
+      "bid_depth_eur": 8043.389510001308,
+      "ask_depth_eur": 7230.517979367272,
+      "buy_impact_pct": 0.05801596351198146,
+      "sell_impact_pct": 0.05800076016723166
     }
   ]
 }
