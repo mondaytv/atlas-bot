@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:25:38.916442+00:00",
+  "generated_at": "2026-12-16T12:19:48.729577+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -9,8 +9,8 @@
   "equity_liquidation": 200.0,
   "realized_pnl": 0,
   "max_drawdown_pct": 0.0,
-  "cycles": 136,
-  "decision": "WAIT_NO_NEW_CANDLE",
+  "cycles": 137,
+  "decision": "WAIT",
   "instrument": {
     "status": "PROVISIONAL_DEMO",
     "name": "State Street SPDR S&P 500 UCITS ETF (Acc)",
@@ -45,17 +45,17 @@
     "rejected_target_note": "€30 al giorno su €200 richiederebbero il 15% giornaliero; nessun segnale viene forzato."
   },
   "signal": {
-    "candle_ts": 1797235200,
-    "close": 16.329999923706055,
-    "open": 16.426000595092773,
-    "high": 16.43600082397461,
-    "low": 16.323999404907227,
-    "sma20": 16.48869996070862,
-    "sma50": 16.797320079803466,
-    "sma200": 16.001070008277892,
-    "atr": 0.25114291054861887,
-    "atr_pct": 1.5379235255478347,
-    "rsi": 52.85961499366146,
+    "candle_ts": 1797321600,
+    "close": 16.058000564575195,
+    "open": 16.290000915527344,
+    "high": 16.29599952697754,
+    "low": 16.052000045776367,
+    "sma20": 16.46710000038147,
+    "sma50": 16.773680095672606,
+    "sma200": 16.008660011291504,
+    "atr": 0.24328572409493582,
+    "atr_pct": 1.515043688761832,
+    "rsi": 54.65949759530752,
     "high10": 16.97800064086914,
     "trend_reentry": false,
     "breakout": false,
@@ -68,7 +68,7 @@
     "mode": "HISTORICAL_WALK_FORWARD",
     "uses_future_data": false,
     "from": "2024-08-21T07:00:00+00:00",
-    "to": "2026-12-14T08:00:00+00:00",
+    "to": "2026-12-15T08:00:00+00:00",
     "initial_capital": 200.0,
     "equity_liquidation": 166.94361593828603,
     "realized_pnl": -33.056384061714,
@@ -83,13 +83,13 @@
       "mode": "BUY_AND_HOLD_SAME_WINDOW",
       "quantity": 5,
       "entry_price": 12.220106748104095,
-      "exit_price": 16.321834923744202,
+      "exit_price": 16.049971564292907,
       "costs": 2.0,
-      "pnl": 18.508640878200538,
-      "equity_liquidation": 218.50864087820054,
-      "return_pct": 9.254320439100269
+      "pnl": 17.149324080944055,
+      "equity_liquidation": 217.14932408094404,
+      "return_pct": 8.574662040472028
     },
-    "strategy_vs_buy_hold_eur": -51.56502493991451,
+    "strategy_vs_buy_hold_eur": -50.20570814265801,
     "events": [
       {
         "ts": "2026-12-04T08:00:00+00:00",
@@ -233,10 +233,6 @@
       }
     ],
     "equity_curve": [
-      {
-        "ts": "2026-04-02T07:00:00+00:00",
-        "equity": 178.59200601492324
-      },
       {
         "ts": "2026-04-07T07:00:00+00:00",
         "equity": 178.59200601492324
@@ -951,6 +947,10 @@
       },
       {
         "ts": "2026-12-14T08:00:00+00:00",
+        "equity": 166.94361593828603
+      },
+      {
+        "ts": "2026-12-15T08:00:00+00:00",
         "equity": 166.94361593828603
       }
     ],
