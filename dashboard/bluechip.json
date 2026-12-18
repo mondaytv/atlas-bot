@@ -1,7 +1,7 @@
 {
   "version": "bluechip-demo-v1",
   "test_plan_id": "bluechip-quality-momentum-v1-2026-11",
-  "generated_at": "2026-12-18T00:28:02.425917+00:00",
+  "generated_at": "2026-12-18T04:28:33.239006+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -15,7 +15,7 @@
   "max_drawdown_pct": 5.674393209564955,
   "cycles": 20,
   "last_date": "2026-12-17",
-  "decision": "HOLD",
+  "decision": "WAIT_NO_NEW_CANDLE",
   "last_events": [],
   "last_rebalance_month": "2026-12",
   "next_rebalance_month": "2027-01",
@@ -180,8 +180,8 @@
       "symbol": "META",
       "name": "Meta Platforms",
       "sector": "Big Tech",
-      "close_usd": 703.7999877929688,
-      "sma200": 629.4729972330729,
+      "close_usd": 677.9099731445312,
+      "sma200": 629.3003971354167,
       "momentum_pct": 2.698264244018289,
       "above_trend": true,
       "profitable": true,
@@ -400,9 +400,9 @@
       "return_pct": -1.6271628512571135
     },
     "equal_weight_18": {
-      "equity": 203.55870805044233,
-      "pnl": 3.558708050442334,
-      "return_pct": 1.7793540252211582
+      "equity": 203.0654182465938,
+      "pnl": 3.0654182465937936,
+      "return_pct": 1.5327091232969048
     },
     "sp500_fund": {
       "equity": 203.386046067781,
@@ -434,11 +434,11 @@
     "benchmark": {
       "mode": "EQUAL_WEIGHT_UNIVERSE_NO_FIXED_FEES",
       "names": 18,
-      "pnl": 362.0453780802733,
-      "equity": 562.0453780802733,
-      "return_pct": 181.02268904013664
+      "pnl": 360.5110421255373,
+      "equity": 560.5110421255373,
+      "return_pct": 180.25552106276862
     },
-    "strategy_vs_benchmark_eur": -94.54537808027328,
+    "strategy_vs_benchmark_eur": -93.0110421255373,
     "events": [
       {
         "date": "2026-11-02",
