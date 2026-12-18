@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:22:57.436255+00:00",
+  "generated_at": "2026-12-18T16:19:45.727109+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -15,7 +15,7 @@
   "test_plan_id": "definitive-paper-experimental-v1-2026-11",
   "test_until": "2027-02-28T08:00:00+00:00",
   "cycle_mode": "SIGNAL",
-  "last_signal_cycle_at": "2026-12-18T12:22:57.436276+00:00",
+  "last_signal_cycle_at": "2026-12-18T16:19:45.727128+00:00",
   "stale_after_minutes": 270,
   "global_risk": {
     "version": "global-24h-circuit-and-auto-demotion-v1",
@@ -85,87 +85,87 @@
       "shortlist": [
         {
           "symbol": "BTC",
-          "score": 98.69,
+          "score": 99.11,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ETH",
-          "score": 98.6,
+          "score": 98.83,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "SOL",
-          "score": 92.77,
+          "score": 93.66,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "XRP",
-          "score": 90.93,
+          "score": 89.59,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ZEC",
-          "score": 87.27,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "LTC",
-          "score": 84.79,
+          "score": 85.02,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "HYPE",
-          "score": 84.53,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "LINK",
-          "score": 80.73,
+          "score": 83.87,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "SUI",
-          "score": 80.68,
+          "score": 80.09,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "EURCV",
-          "score": 79.95,
+          "symbol": "LTC",
+          "score": 78.82,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "ENA",
-          "score": 74.21,
+          "symbol": "LINK",
+          "score": 75.66,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "XLM",
-          "score": 74.12,
+          "symbol": "TRX",
+          "score": 75.1,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ADA",
-          "score": 73.45,
+          "score": 74.07,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "ALGO",
-          "score": 71.61,
+          "symbol": "ENA",
+          "score": 73.64,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "AVAX",
-          "score": 70.75,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "TAO",
-          "score": 70.46,
+          "score": 71.5,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "NEAR",
-          "score": 66.17,
+          "score": 70.46,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "ALGO",
+          "score": 70.34,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "XLM",
+          "score": 68.25,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "TAO",
+          "score": 67.94,
           "reason": "EXECUTION_OK"
         }
       ],
@@ -296,9 +296,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.747699925497159,
-      "cycles": 251,
+      "cycles": 252,
       "new_candles": 17,
-      "unique_market_candles": 4795,
+      "unique_market_candles": 4812,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -385,7 +385,7 @@
           "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 4,
+        "technical_setups": 5,
         "actionable_setups": 0,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 0,
@@ -406,19 +406,19 @@
           "SOL": 0.0,
           "LINK": 0.0
         },
-        "buy_hold_net_pnl": -174.16749134085856,
+        "buy_hold_net_pnl": -165.00557357508387,
         "buy_hold_by_asset": {
-          "BTC": -40.40149753700283,
-          "ETH": -34.53395648616156,
-          "XRP": -33.54906657204158,
-          "SOL": -37.24632822218754,
-          "LINK": -28.43664252346504
+          "BTC": -39.13893466782749,
+          "ETH": -31.792202051866596,
+          "XRP": -32.21151110366195,
+          "SOL": -35.899045802807194,
+          "LINK": -25.963879948920635
         },
-        "buy_hold_excess_eur": 174.16749134085856,
+        "buy_hold_excess_eur": 165.00557357508387,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:48.210125+00:00",
+          "updated_at": "2026-12-18T16:19:33.844417+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -528,10 +528,10 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.6024510140245183,
-      "cycles": 251,
+      "cycles": 252,
       "new_candles": 17,
-      "unique_market_candles": 4795,
-      "passes": 1,
+      "unique_market_candles": 4812,
+      "passes": 0,
       "positions": [],
       "trades": [
         {
@@ -638,19 +638,19 @@
           "SOL": 0.0,
           "LINK": 0.0
         },
-        "buy_hold_net_pnl": -174.16749134085856,
+        "buy_hold_net_pnl": -165.00557357508387,
         "buy_hold_by_asset": {
-          "BTC": -40.40149753700283,
-          "ETH": -34.53395648616156,
-          "XRP": -33.54906657204158,
-          "SOL": -37.24632822218754,
-          "LINK": -28.43664252346504
+          "BTC": -39.13893466782749,
+          "ETH": -31.792202051866596,
+          "XRP": -32.21151110366195,
+          "SOL": -35.899045802807194,
+          "LINK": -25.963879948920635
         },
-        "buy_hold_excess_eur": 174.16749134085856,
+        "buy_hold_excess_eur": 165.00557357508387,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:49.713443+00:00",
+          "updated_at": "2026-12-18T16:19:35.811833+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -760,9 +760,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.5056733658836667,
-      "cycles": 251,
+      "cycles": 252,
       "new_candles": 17,
-      "unique_market_candles": 4795,
+      "unique_market_candles": 4812,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -870,19 +870,19 @@
           "SOL": 0.0,
           "LINK": 0.0
         },
-        "buy_hold_net_pnl": -174.16749134085856,
+        "buy_hold_net_pnl": -165.00557357508387,
         "buy_hold_by_asset": {
-          "BTC": -40.40149753700283,
-          "ETH": -34.53395648616156,
-          "XRP": -33.54906657204158,
-          "SOL": -37.24632822218754,
-          "LINK": -28.43664252346504
+          "BTC": -39.13893466782749,
+          "ETH": -31.792202051866596,
+          "XRP": -32.21151110366195,
+          "SOL": -35.899045802807194,
+          "LINK": -25.963879948920635
         },
-        "buy_hold_excess_eur": 174.16749134085856,
+        "buy_hold_excess_eur": 165.00557357508387,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:51.231118+00:00",
+          "updated_at": "2026-12-18T16:19:37.801132+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -991,9 +991,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.4044140296152103,
-      "cycles": 251,
-      "new_candles": 0,
-      "unique_market_candles": 1099,
+      "cycles": 252,
+      "new_candles": 1,
+      "unique_market_candles": 1100,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -1219,7 +1219,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:52.705092+00:00",
+          "updated_at": "2026-12-18T16:19:39.780495+00:00",
           "closed_trades": 17,
           "wins": 6,
           "losses": 11,
@@ -1337,9 +1337,9 @@
       "closed_trades": 1,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.2656193856117834,
-      "cycles": 251,
-      "new_candles": 0,
-      "unique_market_candles": 1099,
+      "cycles": 252,
+      "new_candles": 1,
+      "unique_market_candles": 1100,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -1514,7 +1514,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:54.186701+00:00",
+          "updated_at": "2026-12-18T16:19:41.754409+00:00",
           "closed_trades": 14,
           "wins": 7,
           "losses": 7,
@@ -1987,429 +1987,429 @@
           ]
         },
         {
-          "symbol": "HYPE",
-          "pair": "HYPEEUR",
+          "symbol": "TRX",
+          "pair": "TRXEUR",
           "interval_minutes": 1440,
           "candles": [
             {
               "ts": 1792368000,
-              "open": 70.28,
-              "high": 71.62,
-              "low": 69.17,
-              "close": 70.58
+              "open": 0.295936,
+              "high": 0.296156,
+              "low": 0.294552,
+              "close": 0.29585
             },
             {
               "ts": 1792454400,
-              "open": 70.63,
-              "high": 72.66,
-              "low": 69.42,
-              "close": 71.56
+              "open": 0.295857,
+              "high": 0.2963,
+              "low": 0.293878,
+              "close": 0.294901
             },
             {
               "ts": 1792540800,
-              "open": 71.56,
-              "high": 73.45,
-              "low": 71.36,
-              "close": 71.74
+              "open": 0.294969,
+              "high": 0.296535,
+              "low": 0.294147,
+              "close": 0.294192
             },
             {
               "ts": 1792627200,
-              "open": 71.77,
-              "high": 72.09,
-              "low": 68.19,
-              "close": 68.97
+              "open": 0.294207,
+              "high": 0.295276,
+              "low": 0.291651,
+              "close": 0.292521
             },
             {
               "ts": 1792713600,
-              "open": 68.99,
-              "high": 70.36,
-              "low": 68.0,
-              "close": 68.79
+              "open": 0.292496,
+              "high": 0.295385,
+              "low": 0.292371,
+              "close": 0.29447
             },
             {
               "ts": 1792800000,
-              "open": 68.83,
-              "high": 69.51,
-              "low": 66.47,
-              "close": 68.47
+              "open": 0.2945,
+              "high": 0.295,
+              "low": 0.293393,
+              "close": 0.293814
             },
             {
               "ts": 1792886400,
-              "open": 68.42,
-              "high": 69.19,
-              "low": 67.08,
-              "close": 68.01
+              "open": 0.293819,
+              "high": 0.295517,
+              "low": 0.293245,
+              "close": 0.294195
             },
             {
               "ts": 1792972800,
-              "open": 67.95,
-              "high": 71.94,
-              "low": 66.75,
-              "close": 70.02
+              "open": 0.294241,
+              "high": 0.29608,
+              "low": 0.293654,
+              "close": 0.294343
             },
             {
               "ts": 1793059200,
-              "open": 70.03,
-              "high": 73.49,
-              "low": 69.12,
-              "close": 72.95
+              "open": 0.29425,
+              "high": 0.29899,
+              "low": 0.291659,
+              "close": 0.297494
             },
             {
               "ts": 1793145600,
-              "open": 72.93,
-              "high": 74.03,
-              "low": 71.34,
-              "close": 72.46
+              "open": 0.297623,
+              "high": 0.298477,
+              "low": 0.294861,
+              "close": 0.295445
             },
             {
               "ts": 1793232000,
-              "open": 72.38,
-              "high": 86.89,
-              "low": 70.09,
-              "close": 79.54
+              "open": 0.295394,
+              "high": 0.339999,
+              "low": 0.293832,
+              "close": 0.321546
             },
             {
               "ts": 1793318400,
-              "open": 79.45,
-              "high": 84.14,
-              "low": 79.08,
-              "close": 80.56
+              "open": 0.321825,
+              "high": 0.339221,
+              "low": 0.300169,
+              "close": 0.300697
             },
             {
               "ts": 1793404800,
-              "open": 80.64,
-              "high": 80.69,
-              "low": 77.32,
-              "close": 78.79
+              "open": 0.30077,
+              "high": 0.30647,
+              "low": 0.269702,
+              "close": 0.27192
             },
             {
               "ts": 1793491200,
-              "open": 78.71,
-              "high": 79.37,
-              "low": 77.68,
-              "close": 78.77
+              "open": 0.271029,
+              "high": 0.282671,
+              "low": 0.27001,
+              "close": 0.280635
             },
             {
               "ts": 1793577600,
-              "open": 78.69,
-              "high": 79.59,
-              "low": 73.93,
-              "close": 75.02
+              "open": 0.280518,
+              "high": 0.285216,
+              "low": 0.280119,
+              "close": 0.285094
             },
             {
               "ts": 1793664000,
-              "open": 74.97,
-              "high": 78.45,
-              "low": 73.76,
-              "close": 75.89
+              "open": 0.285236,
+              "high": 0.28945,
+              "low": 0.285236,
+              "close": 0.286813
             },
             {
               "ts": 1793750400,
-              "open": 76.0,
-              "high": 78.96,
-              "low": 72.0,
-              "close": 74.58
+              "open": 0.286852,
+              "high": 0.287448,
+              "low": 0.282661,
+              "close": 0.28468
             },
             {
               "ts": 1793836800,
-              "open": 74.44,
-              "high": 75.45,
-              "low": 67.93,
-              "close": 68.3
+              "open": 0.284624,
+              "high": 0.284625,
+              "low": 0.280996,
+              "close": 0.283326
             },
             {
               "ts": 1793923200,
-              "open": 68.24,
-              "high": 71.19,
-              "low": 68.18,
-              "close": 70.39
+              "open": 0.283382,
+              "high": 0.286425,
+              "low": 0.283329,
+              "close": 0.285312
             },
             {
               "ts": 1794009600,
-              "open": 70.53,
-              "high": 71.39,
-              "low": 68.94,
-              "close": 69.83
+              "open": 0.285299,
+              "high": 0.287384,
+              "low": 0.284394,
+              "close": 0.286974
             },
             {
               "ts": 1794096000,
-              "open": 69.79,
-              "high": 70.02,
-              "low": 66.23,
-              "close": 66.78
+              "open": 0.287083,
+              "high": 0.287825,
+              "low": 0.28614,
+              "close": 0.286279
             },
             {
               "ts": 1794182400,
-              "open": 66.82,
-              "high": 68.48,
-              "low": 64.8,
-              "close": 66.96
+              "open": 0.286304,
+              "high": 0.28634,
+              "low": 0.281843,
+              "close": 0.282847
             },
             {
               "ts": 1794268800,
-              "open": 67.02,
-              "high": 67.09,
-              "low": 63.11,
-              "close": 64.69
+              "open": 0.282883,
+              "high": 0.286329,
+              "low": 0.282354,
+              "close": 0.28427
             },
             {
               "ts": 1794355200,
-              "open": 64.64,
-              "high": 67.0,
-              "low": 63.59,
-              "close": 64.93
+              "open": 0.284178,
+              "high": 0.286514,
+              "low": 0.283901,
+              "close": 0.285415
             },
             {
               "ts": 1794441600,
-              "open": 65.01,
-              "high": 65.79,
-              "low": 62.62,
-              "close": 65.76
+              "open": 0.285418,
+              "high": 0.286525,
+              "low": 0.284182,
+              "close": 0.285561
             },
             {
               "ts": 1794528000,
-              "open": 65.89,
-              "high": 68.0,
-              "low": 63.21,
-              "close": 65.07
+              "open": 0.285591,
+              "high": 0.285597,
+              "low": 0.280658,
+              "close": 0.283068
             },
             {
               "ts": 1794614400,
-              "open": 65.13,
-              "high": 65.2,
-              "low": 54.55,
-              "close": 58.54
+              "open": 0.2831,
+              "high": 0.28493,
+              "low": 0.278011,
+              "close": 0.2789
             },
             {
               "ts": 1794700800,
-              "open": 58.49,
-              "high": 62.74,
-              "low": 56.74,
-              "close": 61.89
+              "open": 0.278888,
+              "high": 0.282022,
+              "low": 0.275985,
+              "close": 0.276958
             },
             {
               "ts": 1794787200,
-              "open": 61.83,
-              "high": 64.55,
-              "low": 50.82,
-              "close": 63.49
+              "open": 0.276865,
+              "high": 0.279499,
+              "low": 0.274142,
+              "close": 0.27726
             },
             {
               "ts": 1794873600,
-              "open": 63.46,
-              "high": 64.2,
-              "low": 61.07,
-              "close": 63.63
+              "open": 0.27736,
+              "high": 0.280538,
+              "low": 0.276726,
+              "close": 0.280002
             },
             {
               "ts": 1794960000,
-              "open": 63.44,
-              "high": 63.5,
-              "low": 59.34,
-              "close": 61.16
+              "open": 0.280098,
+              "high": 0.28296,
+              "low": 0.2794,
+              "close": 0.281998
             },
             {
               "ts": 1795046400,
-              "open": 60.83,
-              "high": 63.9,
-              "low": 60.14,
-              "close": 60.87
+              "open": 0.282097,
+              "high": 0.285366,
+              "low": 0.281769,
+              "close": 0.282882
             },
             {
               "ts": 1795132800,
-              "open": 60.89,
-              "high": 61.4,
-              "low": 54.54,
-              "close": 55.61
+              "open": 0.282961,
+              "high": 0.283131,
+              "low": 0.274363,
+              "close": 0.275393
             },
             {
               "ts": 1795219200,
-              "open": 55.63,
-              "high": 56.41,
-              "low": 50.99,
-              "close": 55.97
+              "open": 0.275295,
+              "high": 0.280027,
+              "low": 0.272496,
+              "close": 0.278486
             },
             {
               "ts": 1795305600,
-              "open": 55.92,
-              "high": 57.78,
-              "low": 54.32,
-              "close": 57.47
+              "open": 0.278423,
+              "high": 0.279732,
+              "low": 0.276773,
+              "close": 0.278322
             },
             {
               "ts": 1795392000,
-              "open": 57.51,
-              "high": 63.7,
-              "low": 55.87,
-              "close": 58.39
+              "open": 0.278111,
+              "high": 0.286735,
+              "low": 0.276579,
+              "close": 0.283906
             },
             {
               "ts": 1795478400,
-              "open": 58.47,
-              "high": 59.1,
-              "low": 53.95,
-              "close": 54.67
+              "open": 0.284052,
+              "high": 0.285148,
+              "low": 0.279773,
+              "close": 0.280855
             },
             {
               "ts": 1795564800,
-              "open": 54.51,
-              "high": 56.57,
-              "low": 51.22,
-              "close": 56.24
+              "open": 0.280833,
+              "high": 0.283965,
+              "low": 0.275666,
+              "close": 0.276802
             },
             {
               "ts": 1795651200,
-              "open": 56.28,
-              "high": 57.87,
-              "low": 54.22,
-              "close": 56.65
+              "open": 0.276396,
+              "high": 0.277701,
+              "low": 0.274723,
+              "close": 0.276892
             },
             {
               "ts": 1795737600,
-              "open": 56.89,
-              "high": 60.7,
-              "low": 56.89,
-              "close": 58.06
+              "open": 0.276906,
+              "high": 0.279369,
+              "low": 0.274403,
+              "close": 0.274814
             },
             {
               "ts": 1795824000,
-              "open": 58.05,
-              "high": 59.13,
-              "low": 56.66,
-              "close": 57.39
+              "open": 0.274829,
+              "high": 0.275261,
+              "low": 0.273176,
+              "close": 0.273932
             },
             {
               "ts": 1795910400,
-              "open": 57.35,
-              "high": 61.0,
-              "low": 55.72,
-              "close": 60.24
+              "open": 0.273956,
+              "high": 0.275294,
+              "low": 0.271549,
+              "close": 0.272768
             },
             {
               "ts": 1795996800,
-              "open": 60.26,
-              "high": 62.46,
-              "low": 58.35,
-              "close": 62.32
+              "open": 0.27261,
+              "high": 0.273454,
+              "low": 0.268812,
+              "close": 0.268926
             },
             {
               "ts": 1796083200,
-              "open": 62.43,
-              "high": 66.07,
-              "low": 61.35,
-              "close": 62.35
+              "open": 0.268934,
+              "high": 0.268934,
+              "low": 0.26173,
+              "close": 0.265568
             },
             {
               "ts": 1796169600,
-              "open": 62.41,
-              "high": 62.73,
-              "low": 59.18,
-              "close": 59.19
+              "open": 0.265546,
+              "high": 0.270933,
+              "low": 0.265546,
+              "close": 0.268471
             },
             {
               "ts": 1796256000,
-              "open": 59.24,
-              "high": 61.9,
-              "low": 52.6,
-              "close": 60.27
+              "open": 0.268537,
+              "high": 0.269238,
+              "low": 0.259337,
+              "close": 0.26142
             },
             {
               "ts": 1796342400,
-              "open": 60.35,
-              "high": 61.11,
-              "low": 53.47,
-              "close": 57.02
+              "open": 0.261297,
+              "high": 0.263501,
+              "low": 0.241952,
+              "close": 0.246125
             },
             {
               "ts": 1796428800,
-              "open": 56.97,
-              "high": 57.7,
-              "low": 50.55,
-              "close": 54.55
+              "open": 0.24612,
+              "high": 0.246384,
+              "low": 0.23509,
+              "close": 0.236215
             },
             {
               "ts": 1796515200,
-              "open": 54.47,
-              "high": 58.71,
-              "low": 54.38,
-              "close": 57.93
+              "open": 0.236306,
+              "high": 0.244456,
+              "low": 0.236118,
+              "close": 0.24414
             },
             {
               "ts": 1796601600,
-              "open": 57.63,
-              "high": 58.56,
-              "low": 52.71,
-              "close": 53.2
+              "open": 0.244022,
+              "high": 0.246109,
+              "low": 0.243,
+              "close": 0.244802
             },
             {
               "ts": 1796688000,
-              "open": 53.08,
-              "high": 55.78,
-              "low": 52.82,
-              "close": 54.6
+              "open": 0.24465,
+              "high": 0.247917,
+              "low": 0.244203,
+              "close": 0.247842
             },
             {
               "ts": 1796774400,
-              "open": 54.57,
-              "high": 59.69,
-              "low": 53.75,
-              "close": 59.15
+              "open": 0.247788,
+              "high": 0.250441,
+              "low": 0.246406,
+              "close": 0.24947
             },
             {
               "ts": 1796860800,
-              "open": 59.17,
-              "high": 59.36,
-              "low": 55.83,
-              "close": 55.95
+              "open": 0.249367,
+              "high": 0.251333,
+              "low": 0.248309,
+              "close": 0.249261
             },
             {
               "ts": 1796947200,
-              "open": 55.9,
-              "high": 56.21,
-              "low": 53.29,
-              "close": 55.56
+              "open": 0.249322,
+              "high": 0.249909,
+              "low": 0.231919,
+              "close": 0.248353
             },
             {
               "ts": 1797033600,
-              "open": 55.57,
-              "high": 56.23,
-              "low": 54.95,
-              "close": 55.06
+              "open": 0.248524,
+              "high": 0.253602,
+              "low": 0.24823,
+              "close": 0.253187
             },
             {
               "ts": 1797120000,
-              "open": 55.0,
-              "high": 57.75,
-              "low": 54.8,
-              "close": 57.04
+              "open": 0.253028,
+              "high": 0.256824,
+              "low": 0.252935,
+              "close": 0.256393
             },
             {
               "ts": 1797206400,
-              "open": 57.03,
-              "high": 59.02,
-              "low": 55.98,
-              "close": 56.76
+              "open": 0.256196,
+              "high": 0.259863,
+              "low": 0.255895,
+              "close": 0.259071
             },
             {
               "ts": 1797292800,
-              "open": 56.74,
-              "high": 60.62,
-              "low": 55.19,
-              "close": 57.58
+              "open": 0.259239,
+              "high": 0.260447,
+              "low": 0.257553,
+              "close": 0.259161
             },
             {
               "ts": 1797379200,
-              "open": 57.51,
-              "high": 60.29,
-              "low": 56.92,
-              "close": 59.58
+              "open": 0.259234,
+              "high": 0.263758,
+              "low": 0.259052,
+              "close": 0.262196
             },
             {
               "ts": 1797465600,
-              "open": 59.62,
-              "high": 62.55,
-              "low": 58.04,
-              "close": 58.26
+              "open": 0.262268,
+              "high": 0.262734,
+              "low": 0.25916,
+              "close": 0.259449
             }
           ]
         }
@@ -2478,9 +2478,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.8433765081330944,
-      "cycles": 251,
-      "new_candles": 0,
-      "unique_market_candles": 1099,
+      "cycles": 252,
+      "new_candles": 1,
+      "unique_market_candles": 1100,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -2709,7 +2709,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:55.804756+00:00",
+          "updated_at": "2026-12-18T16:19:43.747119+00:00",
           "closed_trades": 8,
           "wins": 3,
           "losses": 5,
@@ -2820,9 +2820,9 @@
       "closed_trades": 5,
       "win_rate": 40.0,
       "max_drawdown_pct": 0.8711795056417776,
-      "cycles": 251,
+      "cycles": 252,
       "new_candles": 17,
-      "unique_market_candles": 4795,
+      "unique_market_candles": 4812,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -2952,7 +2952,7 @@
         },
         "top_decisions": [
           {
-            "symbol": "LTC",
+            "symbol": "HYPE",
             "confidence": 1.0,
             "regime": "TREND",
             "votes": [
@@ -2962,7 +2962,7 @@
             "threshold": 0.4
           },
           {
-            "symbol": "HYPE",
+            "symbol": "LTC",
             "confidence": 1.0,
             "regime": "TREND",
             "votes": [
@@ -2992,10 +2992,10 @@
           {
             "symbol": "ETH",
             "confidence": 0.0,
-            "regime": "RISK_OFF",
+            "regime": "TRANSITION",
             "votes": [],
             "decision": "WAIT",
-            "threshold": null
+            "threshold": 0.5
           }
         ],
         "learning": {
@@ -3111,19 +3111,19 @@
           "SOL": 0.0,
           "LINK": 0.0
         },
-        "buy_hold_net_pnl": -174.16749134085856,
+        "buy_hold_net_pnl": -165.00557357508387,
         "buy_hold_by_asset": {
-          "BTC": -40.40149753700283,
-          "ETH": -34.53395648616156,
-          "XRP": -33.54906657204158,
-          "SOL": -37.24632822218754,
-          "LINK": -28.43664252346504
+          "BTC": -39.13893466782749,
+          "ETH": -31.792202051866596,
+          "XRP": -32.21151110366195,
+          "SOL": -35.899045802807194,
+          "LINK": -25.963879948920635
         },
-        "buy_hold_excess_eur": 174.16749134085856,
+        "buy_hold_excess_eur": 165.00557357508387,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-18T12:22:57.433821+00:00",
+          "updated_at": "2026-12-18T16:19:45.725265+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -3212,394 +3212,394 @@
   "market": [
     {
       "symbol": "BTC",
-      "price": 41532.65,
-      "volume_eur_24h": 64679223.59060876,
-      "slope_pct": -0.173092553642884,
-      "adx": 28.60960147296088,
-      "atr_pct": 2.5077320332597886,
+      "price": 42325.75,
+      "volume_eur_24h": 54917936.06526432,
+      "slope_pct": -0.15713540714241692,
+      "adx": 25.538762063280977,
+      "atr_pct": 2.5338878464276147,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6438298921659698,
-      "required_edge_pct": 2.4657448382489546,
+      "estimated_roundtrip_cost_pct": 1.6402362627951126,
+      "required_edge_pct": 2.460354394192669,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 98.69,
+      "scout_score": 99.11,
       "shortlisted": true,
-      "spread_pct": 0.0036116164029986043,
-      "bid_depth_eur": 71172.635561477,
-      "ask_depth_eur": 112984.24130924401,
-      "buy_impact_pct": 0.021806169363136618,
-      "sell_impact_pct": 0.022023722802833046
+      "spread_pct": 0.0002362627951207498,
+      "bid_depth_eur": 42698.514533348,
+      "ask_depth_eur": 144071.65355791402,
+      "buy_impact_pct": 0.02011815502382941,
+      "sell_impact_pct": 0.02011810777128309
     },
     {
       "symbol": "ETH",
-      "price": 1343.28,
-      "volume_eur_24h": 18782967.36392505,
-      "slope_pct": -0.10578068259229356,
-      "adx": 33.56676551678957,
-      "atr_pct": 2.802265294727608,
+      "price": 1393.795,
+      "volume_eur_24h": 14579590.415523821,
+      "slope_pct": -0.07575542714610695,
+      "adx": 32.13518323461888,
+      "atr_pct": 2.940912319662963,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6444666785778037,
-      "required_edge_pct": 2.466700017866706,
+      "estimated_roundtrip_cost_pct": 1.6459191860676556,
+      "required_edge_pct": 2.4688787791014835,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 98.6,
+      "scout_score": 98.83,
       "shortlisted": true,
-      "spread_pct": 0.004466678577805479,
-      "bid_depth_eur": 119766.7411186274,
-      "ask_depth_eur": 179423.9692260972,
-      "buy_impact_pct": 0.022233785956760066,
-      "sell_impact_pct": 0.022232892621043554
+      "spread_pct": 0.0007174656244276171,
+      "bid_depth_eur": 56475.3644151552,
+      "ask_depth_eur": 86356.3375271163,
+      "buy_impact_pct": 0.020358804558773258,
+      "sell_impact_pct": 0.02556038150888229
     },
     {
       "symbol": "SOL",
-      "price": 51.635000000000005,
-      "volume_eur_24h": 3860220.034928866,
-      "slope_pct": -0.10971789427696166,
-      "adx": 27.944352588010386,
-      "atr_pct": 2.4109566277073036,
+      "price": 52.644999999999996,
+      "volume_eur_24h": 4299849.551938532,
+      "slope_pct": -0.09053799282323638,
+      "adx": 26.372671144440822,
+      "atr_pct": 2.4351881982861454,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6593667086278727,
-      "required_edge_pct": 2.489050062941809,
+      "estimated_roundtrip_cost_pct": 1.6589951562351533,
+      "required_edge_pct": 2.4884927343527297,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 92.77,
+      "scout_score": 93.66,
       "shortlisted": true,
-      "spread_pct": 0.01936670862786484,
-      "bid_depth_eur": 156306.95512082608,
-      "ask_depth_eur": 145878.5912539967,
-      "buy_impact_pct": 0.029685290984793333,
-      "sell_impact_pct": 0.0296814176430793
+      "spread_pct": 0.018995156235156255,
+      "bid_depth_eur": 121735.4464122638,
+      "ask_depth_eur": 95659.241769824,
+      "buy_impact_pct": 0.029499477633199156,
+      "sell_impact_pct": 0.029495678601954012
     },
     {
       "symbol": "XRP",
-      "price": 0.71092,
-      "volume_eur_24h": 3817630.4468474304,
-      "slope_pct": -0.10662271092529707,
-      "adx": 36.69006737688546,
-      "atr_pct": 2.1469964408080418,
+      "price": 0.714385,
+      "volume_eur_24h": 3740147.708071822,
+      "slope_pct": -0.09049863331151986,
+      "adx": 35.541352241622626,
+      "atr_pct": 2.191664840528322,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.673759072750801,
-      "required_edge_pct": 2.510638609126201,
+      "estimated_roundtrip_cost_pct": 1.6836882425089836,
+      "required_edge_pct": 2.5255323637634755,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 90.93,
+      "scout_score": 89.59,
       "shortlisted": true,
-      "spread_pct": 0.03375907275080431,
-      "bid_depth_eur": 13013.624049712218,
-      "ask_depth_eur": 20640.416679433514,
-      "buy_impact_pct": 0.03688291228267637,
-      "sell_impact_pct": 0.036876160468124475
+      "spread_pct": 0.043393968238403864,
+      "bid_depth_eur": 21077.166012936636,
+      "ask_depth_eur": 32832.58792512408,
+      "buy_impact_pct": 0.041995597786592676,
+      "sell_impact_pct": 0.04169264472239087
     },
     {
       "symbol": "ZEC",
-      "price": 601.309,
-      "volume_eur_24h": 3144308.0342087825,
-      "slope_pct": -0.16108761724035192,
-      "adx": 44.36934648116626,
-      "atr_pct": 3.617035401981316,
+      "price": 618.023,
+      "volume_eur_24h": 3003547.7925171023,
+      "slope_pct": -0.13721012000560417,
+      "adx": 40.37867708943403,
+      "atr_pct": 3.6899376622110935,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6856340988051985,
-      "required_edge_pct": 2.5284511482077976,
+      "estimated_roundtrip_cost_pct": 1.7069877981887513,
+      "required_edge_pct": 2.560481697283127,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 87.27,
+      "scout_score": 85.02,
       "shortlisted": true,
-      "spread_pct": 0.043904215636221974,
-      "bid_depth_eur": 6037.86941494651,
-      "ask_depth_eur": 10194.64267426656,
-      "buy_impact_pct": 0.043535619949897075,
-      "sell_impact_pct": 0.04209847885530138
-    },
-    {
-      "symbol": "LTC",
-      "price": 37.995000000000005,
-      "volume_eur_24h": 1550684.054741544,
-      "slope_pct": -0.03872008604461907,
-      "adx": 42.99361284816195,
-      "atr_pct": 2.906494876431584,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6663192525332313,
-      "required_edge_pct": 2.499478878799847,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 84.79,
-      "shortlisted": true,
-      "spread_pct": 0.026319252533222818,
-      "bid_depth_eur": 110256.21160542121,
-      "ask_depth_eur": 39885.1705655739,
-      "buy_impact_pct": 0.03316225819185448,
-      "sell_impact_pct": 0.033156994341376755
+      "spread_pct": 0.06698779818873848,
+      "bid_depth_eur": 9462.611530109021,
+      "ask_depth_eur": 8187.91194453205,
+      "buy_impact_pct": 0.053500597874189815,
+      "sell_impact_pct": 0.053487200314561445
     },
     {
       "symbol": "HYPE",
-      "price": 60.075,
-      "volume_eur_24h": 1290023.6493625655,
-      "slope_pct": -0.006026793401514574,
-      "adx": 23.34323956839632,
-      "atr_pct": 2.9408933384674603,
+      "price": 61.239999999999995,
+      "volume_eur_24h": 1520648.2801817267,
+      "slope_pct": 0.016445527419262085,
+      "adx": 22.12560130394891,
+      "atr_pct": 2.954130159771352,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6566458593424747,
-      "required_edge_pct": 2.484968789013712,
+      "estimated_roundtrip_cost_pct": 1.6726583932070591,
+      "required_edge_pct": 2.5089875898105887,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 84.53,
+      "scout_score": 83.87,
       "shortlisted": true,
-      "spread_pct": 0.016645859342485244,
-      "bid_depth_eur": 61046.6971010843,
-      "ask_depth_eur": 42220.5952103857,
-      "buy_impact_pct": 0.02832459425716749,
-      "sell_impact_pct": 0.02832126508530708
-    },
-    {
-      "symbol": "LINK",
-      "price": 7.058845,
-      "volume_eur_24h": 1004492.5713602332,
-      "slope_pct": -0.0801684133457603,
-      "adx": 40.935347526713265,
-      "atr_pct": 2.2948890281309935,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6718749030471645,
-      "required_edge_pct": 2.5078123545707465,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 80.73,
-      "shortlisted": true,
-      "spread_pct": 0.0318749030471711,
-      "bid_depth_eur": 27791.818846985952,
-      "ask_depth_eur": 21596.903117345486,
-      "buy_impact_pct": 0.03594063901388722,
-      "sell_impact_pct": 0.03593426403327715
+      "spread_pct": 0.03265839320705932,
+      "bid_depth_eur": 68540.8962629038,
+      "ask_depth_eur": 47254.8525970118,
+      "buy_impact_pct": 0.03633246244285626,
+      "sell_impact_pct": 0.03632593076420276
     },
     {
       "symbol": "SUI",
-      "price": 0.52405,
-      "volume_eur_24h": 818222.717621739,
-      "slope_pct": -0.11440171344521133,
-      "adx": 44.77269812851807,
-      "atr_pct": 2.3969227399660507,
+      "price": 0.53925,
+      "volume_eur_24h": 752659.1867250002,
+      "slope_pct": -0.09352071923117711,
+      "adx": 45.108297965760315,
+      "atr_pct": 2.458170073069997,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.659082148649936,
-      "required_edge_pct": 2.488623222974904,
+      "estimated_roundtrip_cost_pct": 1.6585442744552412,
+      "required_edge_pct": 2.4878164116828616,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 80.68,
+      "scout_score": 80.09,
       "shortlisted": true,
-      "spread_pct": 0.019082148649935883,
-      "bid_depth_eur": 48022.374912016996,
-      "ask_depth_eur": 36504.564171573,
-      "buy_impact_pct": 0.029542982539831897,
-      "sell_impact_pct": 0.029539166110104098
+      "spread_pct": 0.018544274455259895,
+      "bid_depth_eur": 72759.210963255,
+      "ask_depth_eur": 20953.514412943998,
+      "buy_impact_pct": 0.0292739916550655,
+      "sell_impact_pct": 0.02927028280017563
     },
     {
-      "symbol": "EURCV",
-      "price": 0.99971,
-      "volume_eur_24h": 756614.3706971025,
-      "slope_pct": 0.0,
-      "adx": 19.679571666231958,
-      "atr_pct": 0.015075197370770078,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6600058016824946,
-      "required_edge_pct": 2.490008702523742,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 79.95,
-      "shortlisted": true,
-      "spread_pct": 0.020005801682485717,
-      "bid_depth_eur": 470252.18400999997,
-      "ask_depth_eur": 561843.87947,
-      "buy_impact_pct": 0.030004901421420982,
-      "sell_impact_pct": 0.030000900261073493
-    },
-    {
-      "symbol": "ENA",
-      "price": 0.10643,
-      "volume_eur_24h": 854651.5493834331,
-      "slope_pct": -0.011680666576729948,
-      "adx": 34.91799258315993,
-      "atr_pct": 3.417229934020452,
+      "symbol": "LTC",
+      "price": 38.2,
+      "volume_eur_24h": 1082502.8537729587,
+      "slope_pct": -0.03348970830330256,
+      "adx": 41.52656569937313,
+      "atr_pct": 2.91358301562383,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.7151667762848808,
-      "required_edge_pct": 2.572750164427321,
+      "estimated_roundtrip_cost_pct": 1.692356020942408,
+      "required_edge_pct": 2.538534031413612,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 74.21,
+      "scout_score": 78.82,
       "shortlisted": true,
-      "spread_pct": 0.07516677628487903,
-      "bid_depth_eur": 9763.3269315198,
-      "ask_depth_eur": 10448.1094106852,
-      "buy_impact_pct": 0.057590904820070676,
-      "sell_impact_pct": 0.057575871464810024
+      "spread_pct": 0.05235602094241656,
+      "bid_depth_eur": 73128.29199829159,
+      "ask_depth_eur": 62697.2518385811,
+      "buy_impact_pct": 0.04618324607328361,
+      "sell_impact_pct": 0.0461727748691243
     },
     {
-      "symbol": "XLM",
-      "price": 0.108515,
-      "volume_eur_24h": 740486.8308776178,
-      "slope_pct": -0.07145937175123684,
-      "adx": 40.29081448981064,
-      "atr_pct": 2.1540886699507396,
+      "symbol": "LINK",
+      "price": 7.208830000000001,
+      "volume_eur_24h": 948999.2397156141,
+      "slope_pct": -0.06198718094954092,
+      "adx": 43.455797617766635,
+      "atr_pct": 2.4109410910850357,
+      "gate": "WAIT",
+      "technical_gate": "PASS",
+      "cost_edge": "WAIT",
+      "estimated_roundtrip_cost_pct": 1.7099142579308988,
+      "required_edge_pct": 2.564871386896348,
+      "entry_block_reason": "EDGE_BELOW_COST",
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 75.66,
+      "shortlisted": true,
+      "spread_pct": 0.06991425793090078,
+      "bid_depth_eur": 26447.382759121116,
+      "ask_depth_eur": 19447.360295783506,
+      "buy_impact_pct": 0.05496412039123211,
+      "sell_impact_pct": 0.0549501375396666
+    },
+    {
+      "symbol": "TRX",
+      "price": 0.26272700000000004,
+      "volume_eur_24h": 508135.0013892537,
+      "slope_pct": -0.02776282316578893,
+      "adx": 22.458285728757495,
+      "atr_pct": 0.7246034820024958,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.708021371942968,
-      "required_edge_pct": 2.562032057914452,
+      "estimated_roundtrip_cost_pct": 1.6744974931426224,
+      "required_edge_pct": 2.5117462397139336,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 74.12,
+      "scout_score": 75.1,
       "shortlisted": true,
-      "spread_pct": 0.0663502741556363,
-      "bid_depth_eur": 8486.65202351001,
-      "ask_depth_eur": 10151.34255441027,
-      "buy_impact_pct": 0.05401748058404543,
-      "sell_impact_pct": 0.05400389135892247
+      "spread_pct": 0.03425609092326977,
+      "bid_depth_eur": 14648.90631003872,
+      "ask_depth_eur": 22889.44680517764,
+      "buy_impact_pct": 0.037131471070717126,
+      "sell_impact_pct": 0.0373660220719052
     },
     {
       "symbol": "ADA",
-      "price": 0.11802499999999999,
-      "volume_eur_24h": 628810.9699973726,
-      "slope_pct": -0.07503760545122251,
-      "adx": 37.827514013284315,
-      "atr_pct": 2.192196558053321,
+      "price": 0.121071,
+      "volume_eur_24h": 596564.1965908792,
+      "slope_pct": -0.05867749819045143,
+      "adx": 40.3651334533371,
+      "atr_pct": 2.242352119752515,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6789747934759722,
-      "required_edge_pct": 2.5184621902139583,
+      "estimated_roundtrip_cost_pct": 1.6936100717618516,
+      "required_edge_pct": 2.5404151076427777,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 73.45,
+      "scout_score": 74.07,
       "shortlisted": true,
-      "spread_pct": 0.03897479347596219,
-      "bid_depth_eur": 5561.808377438467,
-      "ask_depth_eur": 10264.268548180171,
-      "buy_impact_pct": 0.03949129421734199,
-      "sell_impact_pct": 0.03948349925863015
+      "spread_pct": 0.05286154405267033,
+      "bid_depth_eur": 11403.182479571149,
+      "ask_depth_eur": 9395.520749967643,
+      "buy_impact_pct": 0.046436058180732154,
+      "sell_impact_pct": 0.04717401358111939
     },
     {
-      "symbol": "ALGO",
-      "price": 0.09709,
-      "volume_eur_24h": 706106.902273994,
-      "slope_pct": 0.15763776661303908,
-      "adx": 27.987163953043616,
-      "atr_pct": 3.3898305084745757,
+      "symbol": "ENA",
+      "price": 0.10694500000000001,
+      "volume_eur_24h": 683265.2308498715,
+      "slope_pct": -0.0025604451760474767,
+      "adx": 38.114539223102796,
+      "atr_pct": 3.5613700981707006,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.7276964372232126,
-      "required_edge_pct": 2.591544655834819,
+      "estimated_roundtrip_cost_pct": 1.7054542054326869,
+      "required_edge_pct": 2.55818130814903,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 71.61,
+      "scout_score": 73.64,
       "shortlisted": true,
-      "spread_pct": 0.08239777526006463,
-      "bid_depth_eur": 8896.759527695745,
-      "ask_depth_eur": 8854.380686468237,
-      "buy_impact_pct": 0.06120712740758094,
-      "sell_impact_pct": 0.06648930981563161
+      "spread_pct": 0.06545420543269961,
+      "bid_depth_eur": 12051.6580644472,
+      "ask_depth_eur": 9225.2703308459,
+      "buy_impact_pct": 0.0527336481368712,
+      "sell_impact_pct": 0.052720557295815595
     },
     {
       "symbol": "AVAX",
-      "price": 5.479,
-      "volume_eur_24h": 531181.6496285449,
-      "slope_pct": -0.09004995731961563,
-      "adx": 41.45333251210578,
-      "atr_pct": 1.8776404318573012,
+      "price": 5.5920000000000005,
+      "volume_eur_24h": 571276.6127305458,
+      "slope_pct": -0.0792667133691416,
+      "adx": 44.053093703499144,
+      "atr_pct": 1.917246299268773,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.7130060229968866,
-      "required_edge_pct": 2.56950903449533,
+      "estimated_roundtrip_cost_pct": 1.7115307582260084,
+      "required_edge_pct": 2.567296137339013,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 70.75,
+      "scout_score": 71.5,
       "shortlisted": true,
-      "spread_pct": 0.0730060229968892,
-      "bid_depth_eur": 61971.40788816655,
-      "ask_depth_eur": 65890.65673105686,
-      "buy_impact_pct": 0.056510312100743754,
-      "sell_impact_pct": 0.0564957108961428
+      "spread_pct": 0.0715307582260452,
+      "bid_depth_eur": 78048.17788073736,
+      "ask_depth_eur": 44290.8097899755,
+      "buy_impact_pct": 0.055772532188802515,
+      "sell_impact_pct": 0.055758226037205816
     },
     {
-      "symbol": "TAO",
-      "price": 146.9518,
-      "volume_eur_24h": 620213.263503048,
-      "slope_pct": -0.08215017810877523,
-      "adx": 49.07179493722324,
-      "atr_pct": 2.6691692387347694,
+      "symbol": "NEAR",
+      "price": 2.16205,
+      "volume_eur_24h": 558565.9318768064,
+      "slope_pct": -0.12898298884730375,
+      "adx": 36.82316407097148,
+      "atr_pct": 2.679194381134006,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.7253341027466105,
-      "required_edge_pct": 2.5880011541199157,
+      "estimated_roundtrip_cost_pct": 1.7186290788834588,
+      "required_edge_pct": 2.5779436183251883,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
       "scout_score": 70.46,
       "shortlisted": true,
-      "spread_pct": 0.08533410274660458,
-      "bid_depth_eur": 14480.568350154,
-      "ask_depth_eur": 8165.262035266001,
-      "buy_impact_pct": 0.06267558478358914,
-      "sell_impact_pct": 0.06265851796302124
+      "spread_pct": 0.07862907888346869,
+      "bid_depth_eur": 10656.358216758552,
+      "ask_depth_eur": 7398.244559522752,
+      "buy_impact_pct": 0.05932240234962638,
+      "sell_impact_pct": 0.05930667653383237
     },
     {
-      "symbol": "NEAR",
-      "price": 2.1129499999999997,
-      "volume_eur_24h": 581797.4079308576,
-      "slope_pct": -0.14200571677565055,
-      "adx": 40.69546439296944,
-      "atr_pct": 2.7673145154123286,
+      "symbol": "ALGO",
+      "price": 0.09774,
+      "volume_eur_24h": 645559.8783293763,
+      "slope_pct": 0.16781725968806338,
+      "adx": 27.156675507665454,
+      "atr_pct": 3.5601874011864867,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6835768490203171,
-      "required_edge_pct": 2.5253652735304755,
+      "estimated_roundtrip_cost_pct": 1.7419506874295152,
+      "required_edge_pct": 2.612926031144273,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 66.17,
+      "scout_score": 70.34,
       "shortlisted": true,
-      "spread_pct": 0.02366359828676339,
-      "bid_depth_eur": 7158.063825045677,
-      "ask_depth_eur": 3596.83579995469,
-      "buy_impact_pct": 0.0474569946983916,
-      "sell_impact_pct": 0.03611985432192544
+      "spread_pct": 0.08184980560672254,
+      "bid_depth_eur": 16109.376061188554,
+      "ask_depth_eur": 11355.030690128986,
+      "buy_impact_pct": 0.06093308778394313,
+      "sell_impact_pct": 0.08101759964557198
+    },
+    {
+      "symbol": "XLM",
+      "price": 0.1089305,
+      "volume_eur_24h": 807364.3424135853,
+      "slope_pct": -0.06944981605466749,
+      "adx": 36.207548674422505,
+      "atr_pct": 2.2363997764974215,
+      "gate": "WAIT",
+      "technical_gate": "WAIT",
+      "cost_edge": "WAIT",
+      "estimated_roundtrip_cost_pct": 1.7023390601695763,
+      "required_edge_pct": 2.5535085902543644,
+      "entry_block_reason": null,
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 68.25,
+      "shortlisted": true,
+      "spread_pct": 0.061507107743021004,
+      "bid_depth_eur": 4467.30383856717,
+      "ask_depth_eur": 6839.299575566839,
+      "buy_impact_pct": 0.05075970458228163,
+      "sell_impact_pct": 0.05157935558729454
+    },
+    {
+      "symbol": "TAO",
+      "price": 151.3342,
+      "volume_eur_24h": 612133.8149166959,
+      "slope_pct": -0.060398757760182775,
+      "adx": 49.53163177981467,
+      "atr_pct": 2.7743163219719507,
+      "gate": "WAIT",
+      "technical_gate": "WAIT",
+      "cost_edge": "PASS",
+      "estimated_roundtrip_cost_pct": 1.7461337485688109,
+      "required_edge_pct": 2.6192006228532163,
+      "entry_block_reason": null,
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 67.94,
+      "shortlisted": true,
+      "spread_pct": 0.10480116193167634,
+      "bid_depth_eur": 14429.282117292001,
+      "ask_depth_eur": 9926.27699134,
+      "buy_impact_pct": 0.07374364771914887,
+      "sell_impact_pct": 0.07239010084966191
     }
   ]
 }
