@@ -14,7 +14,7 @@
       "cost_eur": 66.66666666666667,
       "entry_date": "2026-11-19",
       "high_close_usd": 1428.5400390625,
-      "last_close_usd": 1325.0,
+      "last_close_usd": 1315.0,
       "stop_usd": null
     },
     "V": {
@@ -25,7 +25,7 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 439.7200012207031,
-      "last_close_usd": 423.6400146484375,
+      "last_close_usd": 428.2099914550781,
       "stop_usd": null
     },
     "AAPL": {
@@ -36,13 +36,13 @@
       "cost_eur": 66.66666666666666,
       "entry_date": "2026-11-19",
       "high_close_usd": 358.5400085449219,
-      "last_close_usd": 328.7300109863281,
+      "last_close_usd": 337.760009765625,
       "stop_usd": null
     }
   },
   "trades": [],
-  "cycles": 20,
-  "last_date": "2026-12-17",
+  "cycles": 21,
+  "last_date": "2026-12-18",
   "last_rebalance_month": "2026-12",
   "max_equity": 205.91162019683117,
   "max_drawdown_pct": 5.674393209564955,
