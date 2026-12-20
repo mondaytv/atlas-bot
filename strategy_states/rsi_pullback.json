@@ -21,28 +21,29 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 264,
+  "cycles": 265,
   "max_equity": 1017.0935066772173,
   "max_drawdown_pct": 2.2656193856117834,
-  "last_cycle": "2026-12-20T16:21:29.584531+00:00",
+  "last_cycle": "2026-12-20T20:21:31.435535+00:00",
   "last_signals": {
     "BTC": 1797638400,
     "ETH": 1797638400,
     "SOL": 1797638400,
-    "XRP": 1797638400,
     "ZEC": 1797638400,
-    "ENA": 1797638400,
-    "LINK": 1797638400,
+    "XRP": 1797638400,
     "HYPE": 1797638400,
+    "LTC": 1797638400,
+    "LINK": 1797638400,
+    "ENA": 1797638400,
     "TAO": 1797638400,
-    "SUI": 1797638400,
-    "LTC": 1797638400
+    "STRK": 1797638400,
+    "VVV": 1797638400
   },
   "forward_enabled_last_cycle": true,
   "execution_lane_last_cycle": "VALIDATED_FORWARD",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-20T16:21:29.584462+00:00",
+    "updated_at": "2026-12-20T20:21:31.435454+00:00",
     "closed_trades": 14,
     "wins": 7,
     "losses": 7,
@@ -66,7 +67,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 1132,
+  "unique_market_candles": 1134,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
