@@ -21,40 +21,40 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 263,
+  "cycles": 264,
   "max_equity": 1017.0935066772173,
   "max_drawdown_pct": 2.2656193856117834,
-  "last_cycle": "2026-12-20T12:07:40.325850+00:00",
+  "last_cycle": "2026-12-20T16:21:29.584531+00:00",
   "last_signals": {
     "BTC": 1797638400,
     "ETH": 1797638400,
     "SOL": 1797638400,
     "XRP": 1797638400,
-    "ENA": 1797638400,
-    "HYPE": 1797638400,
     "ZEC": 1797638400,
-    "SUI": 1797638400,
+    "ENA": 1797638400,
+    "LINK": 1797638400,
+    "HYPE": 1797638400,
     "TAO": 1797638400,
-    "LTC": 1797638400,
-    "XLM": 1797638400
+    "SUI": 1797638400,
+    "LTC": 1797638400
   },
   "forward_enabled_last_cycle": true,
   "execution_lane_last_cycle": "VALIDATED_FORWARD",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-20T12:07:40.325772+00:00",
-    "closed_trades": 17,
-    "wins": 6,
-    "losses": 11,
-    "win_rate": 35.294117647058826,
-    "net_pnl": 32.67399282853313,
-    "average_trade_return_pct": 1.9219995781490078,
-    "profit_factor": 1.3936559357303118,
-    "max_consecutive_losses": 4,
-    "stop_loss_rate": 0.6470588235294118,
+    "updated_at": "2026-12-20T16:21:29.584462+00:00",
+    "closed_trades": 14,
+    "wins": 7,
+    "losses": 7,
+    "win_rate": 50.0,
+    "net_pnl": 16.89221269369314,
+    "average_trade_return_pct": 1.2065866209780813,
+    "profit_factor": 1.480553996998494,
+    "max_consecutive_losses": 2,
+    "stop_loss_rate": 0.5,
     "error_reasons": {
-      "ATR_TRAILING_STOP": 9,
-      "HARD_STOP_6PCT": 2
+      "ATR_TRAILING_STOP": 6,
+      "HARD_STOP_6PCT": 1
     },
     "used_after_next_cycle": true
   },
@@ -66,7 +66,7 @@
     "minimum_trades": 5,
     "recovery_required": 6
   },
-  "unique_market_candles": 1131,
+  "unique_market_candles": 1132,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/rsi_pullback-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
