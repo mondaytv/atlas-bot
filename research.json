@@ -1,6 +1,6 @@
 {
   "candle_revisions": {},
-  "cycles": 154,
+  "cycles": 155,
   "epochs": [
     {
       "created_at": 1794206422,
@@ -161,7 +161,7 @@
   ],
   "errors": {},
   "failure_memory": {},
-  "generated_at": "2026-12-23T00:26:38+00:00",
+  "generated_at": "2026-12-23T11:26:09+00:00",
   "historical_eligible": 0,
   "mass_screening": {
     "candidates_rechecked": 24,
@@ -500,15 +500,15 @@
       },
       {
         "epoch": 1,
-        "equity_eur": 993.7722970076101,
+        "equity_eur": 992.8410731603299,
         "equity_stale": false,
         "forward": {
-          "buy_hold_excess_eur": 4.960780960679099,
-          "buy_hold_pnl_eur": -11.188483953069035,
+          "buy_hold_excess_eur": 5.2024489244665855,
+          "buy_hold_pnl_eur": -12.361375764136715,
           "closed_trades": 4,
           "fees_eur": 6.330811319353075,
           "max_drawdown_pct": 2.081411800335786,
-          "net_pnl_eur": -6.227702992389936,
+          "net_pnl_eur": -7.15892683967013,
           "profit_factor": 0.1366558460319233,
           "profit_factor_no_losses": false,
           "realized_pnl_eur": -14.97939640021869,
@@ -709,15 +709,15 @@
   "shadow": [
     {
       "benchmark_available": true,
-      "equity_eur": 982.9103553599665,
+      "equity_eur": 982.0674689610128,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 10.59910524084571,
-        "buy_hold_pnl_eur": -27.688749880879207,
+        "buy_hold_excess_eur": 10.712327883916146,
+        "buy_hold_pnl_eur": -28.64485892290338,
         "closed_trades": 3,
         "fees_eur": 4.714120309886895,
-        "max_drawdown_pct": 1.7648862204455162,
-        "net_pnl_eur": -17.089644640033498,
+        "max_drawdown_pct": 1.7932531038987287,
+        "net_pnl_eur": -17.932531038987236,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -15.449081574025058,
@@ -756,7 +756,7 @@
         "status": "INSUFFICIENT_SAMPLE"
       },
       "id": "1:3f487aff9ef01dc2ab94",
-      "last_action": "PAPER_BUY_BTC",
+      "last_action": "WAIT",
       "position": {
         "cost_total": 100.8,
         "entry_at": 1797985598,
@@ -877,15 +877,15 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 987.601447390232,
+      "equity_eur": 985.9710414094914,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 15.290197271111218,
-        "buy_hold_pnl_eur": -27.688749880879207,
+        "buy_hold_excess_eur": 14.615900332394745,
+        "buy_hold_pnl_eur": -28.64485892290338,
         "closed_trades": 2,
         "fees_eur": 3.1180999372012743,
         "max_drawdown_pct": 1.682471625763704,
-        "net_pnl_eur": -12.39855260976799,
+        "net_pnl_eur": -14.028958590508637,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -13.355607787042004,
@@ -1027,15 +1027,15 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 967.9238899612468,
+      "equity_eur": 967.0810035622931,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": -4.387360157873992,
-        "buy_hold_pnl_eur": -27.688749880879207,
+        "buy_hold_excess_eur": -4.274137514803556,
+        "buy_hold_pnl_eur": -28.64485892290338,
         "closed_trades": 4,
         "fees_eur": 6.206164943768187,
-        "max_drawdown_pct": 3.263532760317489,
-        "net_pnl_eur": -32.0761100387532,
+        "max_drawdown_pct": 3.2918996437706904,
+        "net_pnl_eur": -32.91899643770694,
         "profit_factor": 0.0,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -30.43554697274479,
@@ -1074,7 +1074,7 @@
         "status": "INSUFFICIENT_SAMPLE"
       },
       "id": "1:c98b020c8230a5e06f11",
-      "last_action": "PAPER_BUY_BTC",
+      "last_action": "WAIT",
       "position": {
         "cost_total": 100.8,
         "entry_at": 1797985598,
@@ -1212,7 +1212,7 @@
       }
     }
   ],
-  "source_commit": "eb2b1b96cedd9fcdc6c8a88399d3cd8c53f6ac03",
+  "source_commit": "0756553b531bfc77e20eb159b97e30b1e372e19e",
   "stale_after_minutes": 480,
   "trial_counts": {
     "DUPLICATE_TRAIN_BEHAVIOR": 12,
