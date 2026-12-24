@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": "2026-12-24T08:11:31.398988+00:00",
+    "kind": "PROMOTION",
+    "title": "ATLAS PAPER promoted Trend Daily",
+    "message": "Replay validation passed; forward PAPER entries are now enabled.",
+    "priority": "default"
+  }
+]

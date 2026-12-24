@@ -1,7 +1,7 @@
 {
   "version": "bluechip-demo-v1",
   "test_plan_id": "bluechip-quality-momentum-v1-2026-11",
-  "generated_at": "2026-12-24T04:30:31.094904+00:00",
+  "generated_at": "2026-12-24T08:11:38.073750+00:00",
   "mode": "DEMO_ONLY",
   "paper_only": true,
   "real_trading_enabled": false,
@@ -270,8 +270,8 @@
       "symbol": "META",
       "name": "Meta Platforms",
       "sector": "Big Tech",
-      "close_usd": 732.0399780273438,
-      "sma200": 632.5791304524739,
+      "close_usd": 730.219970703125,
+      "sma200": 632.5669970703125,
       "momentum_pct": -2.407167688388001,
       "above_trend": true,
       "profitable": true,
@@ -400,9 +400,9 @@
       "return_pct": 0.9231987292179777
     },
     "equal_weight_18": {
-      "equity": 208.54002668878042,
-      "pnl": 8.540026688780415,
-      "return_pct": 4.270013344390211
+      "equity": 208.5054509698064,
+      "pnl": 8.50545096980639,
+      "return_pct": 4.252725484903186
     },
     "sp500_fund": {
       "equity": 207.12409012901864,
@@ -434,11 +434,11 @@
     "benchmark": {
       "mode": "EQUAL_WEIGHT_UNIVERSE_NO_FIXED_FEES",
       "names": 18,
-      "pnl": 359.2481462471168,
-      "equity": 559.2481462471168,
-      "return_pct": 179.62407312355836
+      "pnl": 359.1417618251105,
+      "equity": 559.1417618251105,
+      "return_pct": 179.57088091255525
     },
-    "strategy_vs_benchmark_eur": -84.58814624711675,
+    "strategy_vs_benchmark_eur": -84.48176182511048,
     "events": [
       {
         "date": "2026-11-02",
