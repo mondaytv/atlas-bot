@@ -69,39 +69,37 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 299,
+  "cycles": 300,
   "max_equity": 1006.1830924523323,
   "max_drawdown_pct": 2.4044140296152103,
-  "last_cycle": "2026-12-26T12:06:54.694695+00:00",
+  "last_cycle": "2026-12-26T16:14:22.200502+00:00",
   "last_signals": {
     "BTC": 1798156800,
     "ETH": 1798156800,
     "SOL": 1798156800,
     "XRP": 1798156800,
     "HYPE": 1798156800,
-    "ADA": 1798156800,
-    "LINK": 1798156800,
     "ZEC": 1798156800,
-    "NEAR": 1798156800,
+    "ADA": 1798156800,
     "TAO": 1798156800
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-26T12:06:54.694606+00:00",
+    "updated_at": "2026-12-26T16:14:22.200438+00:00",
     "closed_trades": 17,
-    "wins": 6,
-    "losses": 11,
-    "win_rate": 35.294117647058826,
-    "net_pnl": -33.30177245707412,
-    "average_trade_return_pct": -1.9589277915925956,
-    "profit_factor": 0.39151995583618754,
-    "max_consecutive_losses": 4,
-    "stop_loss_rate": 0.6470588235294118,
+    "wins": 5,
+    "losses": 12,
+    "win_rate": 29.411764705882355,
+    "net_pnl": -51.369871334918685,
+    "average_trade_return_pct": -3.0217571373481578,
+    "profit_factor": 0.27652714084532765,
+    "max_consecutive_losses": 5,
+    "stop_loss_rate": 0.7058823529411765,
     "error_reasons": {
-      "MOMENTUM_LOST": 8,
-      "ATR_TRAILING_STOP": 3
+      "ATR_TRAILING_STOP": 6,
+      "MOMENTUM_LOST": 6
     },
     "used_after_next_cycle": true
   },

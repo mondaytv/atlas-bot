@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:14:05.662279+00:00",
+  "generated_at": "2026-12-26T16:14:25.895293+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -8,14 +8,14 @@
   "strategy_count": 7,
   "active_strategy_count": 7,
   "active_capital": 7000.0,
-  "forward_strategy_count": 1,
-  "forward_capital": 1000.0,
-  "experimental_strategy_count": 0,
-  "experimental_capital": 0,
+  "forward_strategy_count": 0,
+  "forward_capital": 0,
+  "experimental_strategy_count": 1,
+  "experimental_capital": 1000.0,
   "test_plan_id": "definitive-paper-experimental-v1-2026-11",
   "test_until": "2027-02-28T08:00:00+00:00",
-  "cycle_mode": "STOP_ONLY",
-  "last_signal_cycle_at": "2026-12-26T12:07:00.617751+00:00",
+  "cycle_mode": "SIGNAL",
+  "last_signal_cycle_at": "2026-12-26T16:14:25.895313+00:00",
   "stale_after_minutes": 270,
   "global_risk": {
     "version": "global-24h-circuit-and-auto-demotion-v1",
@@ -28,7 +28,7 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "history_points": 11,
+    "history_points": 12,
     "entries_allowed": true
   },
   "evaluation_policy": {
@@ -78,64 +78,54 @@
       "agent": "ATLAS AI Market Scout",
       "eur_pairs_discovered": 479,
       "tickers_analyzed": 479,
-      "volume_eligible": 11,
+      "volume_eligible": 9,
       "managed_outside_filter": 0,
-      "execution_tradeable": 11,
-      "shortlist_size": 11,
+      "execution_tradeable": 9,
+      "shortlist_size": 9,
       "shortlist": [
         {
           "symbol": "BTC",
-          "score": 98.98,
+          "score": 98.93,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ETH",
-          "score": 97.91,
+          "score": 97.82,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "SOL",
-          "score": 91.89,
+          "score": 91.29,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "XRP",
-          "score": 91.02,
+          "score": 85.99,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "EURCV",
-          "score": 82.88,
+          "score": 81.99,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "HYPE",
-          "score": 78.55,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "ADA",
-          "score": 76.62,
-          "reason": "EXECUTION_OK"
-        },
-        {
-          "symbol": "LINK",
-          "score": 76.33,
+          "score": 79.26,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ZEC",
-          "score": 71.44,
+          "score": 70.75,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "NEAR",
-          "score": 61.02,
+          "symbol": "ADA",
+          "score": 70.21,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "TAO",
-          "score": 60.83,
+          "score": 68.64,
           "reason": "EXECUTION_OK"
         }
       ],
@@ -266,9 +256,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.747699925497159,
-      "cycles": 299,
-      "new_candles": 11,
-      "unique_market_candles": 5524,
+      "cycles": 300,
+      "new_candles": 9,
+      "unique_market_candles": 5533,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -352,10 +342,10 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
-        "evaluated_candles": 1205,
-        "technical_setups": 14,
+        "evaluated_candles": 1074,
+        "technical_setups": 8,
         "actionable_setups": 3,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 1,
@@ -374,17 +364,17 @@
           "ETH": -2.5621527262951105,
           "XRP": 0.0,
           "SOL": 0.0,
-          "LINK": 0.0
+          "EURCV": 0.0
         },
-        "buy_hold_net_pnl": -78.68850655293332,
+        "buy_hold_net_pnl": -66.07032802669839,
         "buy_hold_by_asset": {
-          "BTC": -22.81758444883114,
-          "ETH": -11.967319108670821,
-          "XRP": -15.049441129721984,
-          "SOL": -15.05023710367037,
-          "LINK": -13.803924762039003
+          "BTC": -22.77672332925887,
+          "ETH": -12.539983048854594,
+          "XRP": -14.674558155993296,
+          "SOL": -14.37000100043305,
+          "EURCV": -1.70906249215858
         },
-        "buy_hold_excess_eur": 76.12635382663821,
+        "buy_hold_excess_eur": 63.50817530040328,
         "events": [
           {
             "ts": "2026-12-21T00:00:00+00:00",
@@ -406,7 +396,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:48.833195+00:00",
+          "updated_at": "2026-12-26T16:14:18.523863+00:00",
           "closed_trades": 1,
           "wins": 0,
           "losses": 1,
@@ -444,7 +434,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -518,9 +508,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.6024510140245183,
-      "cycles": 299,
-      "new_candles": 11,
-      "unique_market_candles": 5524,
+      "cycles": 300,
+      "new_candles": 9,
+      "unique_market_candles": 5533,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -604,10 +594,10 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
-        "evaluated_candles": 1205,
-        "technical_setups": 10,
+        "evaluated_candles": 1074,
+        "technical_setups": 9,
         "actionable_setups": 0,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 0,
@@ -626,21 +616,21 @@
           "ETH": 0.0,
           "XRP": 0.0,
           "SOL": 0.0,
-          "LINK": 0.0
+          "EURCV": 0.0
         },
-        "buy_hold_net_pnl": -78.68850655293332,
+        "buy_hold_net_pnl": -66.07032802669839,
         "buy_hold_by_asset": {
-          "BTC": -22.81758444883114,
-          "ETH": -11.967319108670821,
-          "XRP": -15.049441129721984,
-          "SOL": -15.05023710367037,
-          "LINK": -13.803924762039003
+          "BTC": -22.77672332925887,
+          "ETH": -12.539983048854594,
+          "XRP": -14.674558155993296,
+          "SOL": -14.37000100043305,
+          "EURCV": -1.70906249215858
         },
-        "buy_hold_excess_eur": 78.68850655293332,
+        "buy_hold_excess_eur": 66.07032802669839,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:50.785315+00:00",
+          "updated_at": "2026-12-26T16:14:19.744217+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -676,7 +666,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -750,9 +740,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.5056733658836667,
-      "cycles": 299,
-      "new_candles": 11,
-      "unique_market_candles": 5524,
+      "cycles": 300,
+      "new_candles": 9,
+      "unique_market_candles": 5533,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -836,10 +826,10 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
-        "evaluated_candles": 1205,
-        "technical_setups": 12,
+        "evaluated_candles": 1074,
+        "technical_setups": 8,
         "actionable_setups": 2,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 1,
@@ -858,17 +848,17 @@
           "ETH": -5.190524829669599,
           "XRP": 0.0,
           "SOL": 0.0,
-          "LINK": 0.0
+          "EURCV": 0.0
         },
-        "buy_hold_net_pnl": -78.68850655293332,
+        "buy_hold_net_pnl": -66.07032802669839,
         "buy_hold_by_asset": {
-          "BTC": -22.81758444883114,
-          "ETH": -11.967319108670821,
-          "XRP": -15.049441129721984,
-          "SOL": -15.05023710367037,
-          "LINK": -13.803924762039003
+          "BTC": -22.77672332925887,
+          "ETH": -12.539983048854594,
+          "XRP": -14.674558155993296,
+          "SOL": -14.37000100043305,
+          "EURCV": -1.70906249215858
         },
-        "buy_hold_excess_eur": 73.49798172326372,
+        "buy_hold_excess_eur": 60.87980319702879,
         "events": [
           {
             "ts": "2026-12-21T00:00:00+00:00",
@@ -890,7 +880,7 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:52.737740+00:00",
+          "updated_at": "2026-12-26T16:14:20.960232+00:00",
           "closed_trades": 1,
           "wins": 0,
           "losses": 1,
@@ -928,7 +918,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -1001,7 +991,7 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.4044140296152103,
-      "cycles": 299,
+      "cycles": 300,
       "new_candles": 0,
       "unique_market_candles": 1248,
       "passes": 1,
@@ -1087,40 +1077,98 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
-        "evaluated_candles": 1205,
-        "technical_setups": 96,
-        "actionable_setups": 94,
+        "evaluated_candles": 1087,
+        "technical_setups": 99,
+        "actionable_setups": 97,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 17,
-        "open_positions": 0,
-        "realized_pnl": -33.30177245707412,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -33.30177245707412,
-        "fees": 27.150792157604243,
-        "win_rate": 35.294117647058826,
-        "profit_factor": 0.39151995583618754,
-        "max_drawdown_pct": 5.338410635042021,
-        "max_single_trade_profit_share": 0.27584412564556343,
-        "max_single_asset_contribution_share": 0.49062407808983516,
+        "open_positions": 1,
+        "realized_pnl": -51.76374573689165,
+        "unrealized_pnl": 0.3938744019729654,
+        "net_pnl": -51.369871334918685,
+        "fees": 27.00190527631539,
+        "win_rate": 29.411764705882355,
+        "profit_factor": 0.27652714084532765,
+        "max_drawdown_pct": 5.176374573689179,
+        "max_single_trade_profit_share": 0.2987427929910853,
+        "max_single_asset_contribution_share": 0.6697846304506124,
         "asset_contributions": {
           "BTC": -0.21077611846628486,
           "ETH": -7.506523111718394,
           "XRP": -7.763675638527431,
           "SOL": -1.482146177852556,
-          "LINK": -16.338651410509456
+          "HYPE": -34.40675028835402
         },
-        "buy_hold_net_pnl": -117.4034404088794,
+        "buy_hold_net_pnl": -117.05904598681855,
         "buy_hold_by_asset": {
           "BTC": -29.569678965711702,
           "ETH": -24.526050802885564,
           "XRP": -36.06217546740456,
           "SOL": -20.86106532998626,
-          "LINK": -6.3844698428913205
+          "HYPE": -6.040075420830462
         },
-        "buy_hold_excess_eur": 84.10166795180528,
+        "buy_hold_excess_eur": 65.68917465189986,
         "events": [
+          {
+            "ts": "2026-12-22T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 63.95196,
+            "qty": 1.5636737325955294
+          },
+          {
+            "ts": "2026-11-07T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-11-06T00:00:00+00:00",
+            "exit_ts": "2026-11-07T00:00:00+00:00",
+            "pnl": -2.4875646279715653,
+            "fees": 1.5928422207421646,
+            "reason": "MOMENTUM_LOST"
+          },
+          {
+            "ts": "2026-11-06T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 70.425195,
+            "qty": 1.4199463700455497
+          },
+          {
+            "ts": "2026-11-05T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-11-03T00:00:00+00:00",
+            "exit_ts": "2026-11-05T00:00:00+00:00",
+            "pnl": -11.610541230899884,
+            "fees": 1.5192698287830655,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
+            "ts": "2026-11-03T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 75.927945,
+            "qty": 1.3170381471538577
+          },
+          {
+            "ts": "2026-11-02T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-10-29T00:00:00+00:00",
+            "exit_ts": "2026-11-02T00:00:00+00:00",
+            "pnl": -7.330730008392834,
+            "fees": 1.553784435416187,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
+            "ts": "2026-10-29T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 79.57977,
+            "qty": 1.256600766752656
+          },
           {
             "ts": "2026-10-07T00:00:00+00:00",
             "side": "SELL",
@@ -1130,16 +1178,6 @@
             "pnl": 4.186226560189297,
             "fees": 1.6466631174208817,
             "reason": "MOMENTUM_LOST"
-          },
-          {
-            "ts": "2026-10-07T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "LINK",
-            "entry_ts": "2026-09-21T00:00:00+00:00",
-            "exit_ts": "2026-10-07T00:00:00+00:00",
-            "pnl": 1.6424330802269225,
-            "fees": 1.6261486538727978,
-            "reason": "ATR_TRAILING_STOP"
           },
           {
             "ts": "2026-10-03T00:00:00+00:00",
@@ -1172,76 +1210,31 @@
             "reason": "MOMENTUM_LOST"
           },
           {
-            "ts": "2026-09-21T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "LINK",
-            "price": 11.509051649999998,
-            "qty": 8.688813209036212
-          },
-          {
-            "ts": "2026-09-19T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "BTC",
-            "price": 70690.1274,
-            "qty": 0.0014146246962344561
-          },
-          {
-            "ts": "2026-09-19T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "XRP",
-            "price": 1.2276135,
-            "qty": 81.45886307050225
-          },
-          {
-            "ts": "2026-09-18T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "ETH",
-            "price": 2272.0654649999997,
-            "qty": 0.04401281632965625
-          },
-          {
-            "ts": "2026-09-18T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "SOL",
-            "price": 98.04899999999999,
-            "qty": 1.0198982141582271
-          },
-          {
-            "ts": "2026-09-15T00:00:00+00:00",
+            "ts": "2026-09-29T00:00:00+00:00",
             "side": "SELL",
-            "symbol": "ETH",
-            "entry_ts": "2026-09-11T00:00:00+00:00",
-            "exit_ts": "2026-09-15T00:00:00+00:00",
-            "pnl": -5.86279058734371,
-            "fees": 1.5656226565536797,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
-            "ts": "2026-09-15T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "XRP",
-            "entry_ts": "2026-09-14T00:00:00+00:00",
-            "exit_ts": "2026-09-15T00:00:00+00:00",
-            "pnl": -11.370469170064737,
-            "fees": 1.5212058937898005,
+            "symbol": "HYPE",
+            "entry_ts": "2026-09-18T00:00:00+00:00",
+            "exit_ts": "2026-09-29T00:00:00+00:00",
+            "pnl": -7.371215972205505,
+            "fees": 1.5534579357080203,
             "reason": "ATR_TRAILING_STOP"
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:54.694606+00:00",
+          "updated_at": "2026-12-26T16:14:22.200438+00:00",
           "closed_trades": 17,
-          "wins": 6,
-          "losses": 11,
-          "win_rate": 35.294117647058826,
-          "net_pnl": -33.30177245707412,
-          "average_trade_return_pct": -1.9589277915925956,
-          "profit_factor": 0.39151995583618754,
-          "max_consecutive_losses": 4,
-          "stop_loss_rate": 0.6470588235294118,
+          "wins": 5,
+          "losses": 12,
+          "win_rate": 29.411764705882355,
+          "net_pnl": -51.369871334918685,
+          "average_trade_return_pct": -3.0217571373481578,
+          "profit_factor": 0.27652714084532765,
+          "max_consecutive_losses": 5,
+          "stop_loss_rate": 0.7058823529411765,
           "error_reasons": {
-            "MOMENTUM_LOST": 8,
-            "ATR_TRAILING_STOP": 3
+            "ATR_TRAILING_STOP": 6,
+            "MOMENTUM_LOST": 6
           },
           "used_after_next_cycle": true
         },
@@ -1252,7 +1245,7 @@
           "minimum_profit_factor": false,
           "maximum_drawdown": true,
           "single_trade_independence": true,
-          "single_asset_independence": true,
+          "single_asset_independence": false,
           "beats_buy_hold": true
         },
         "promotion_thresholds": {
@@ -1268,7 +1261,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -1322,21 +1315,15 @@
       "name": "Trend Daily",
       "description": "1d · EMA20/50 + SMA200 + ADX",
       "interval_minutes": 1440,
-      "status": "VALIDATED_FORWARD",
+      "status": "PAPER_EXPERIMENTAL",
       "active": true,
-      "forward_enabled": true,
-      "experimental_enabled": false,
-      "execution_lane": "VALIDATED_FORWARD",
-      "max_positions": 2,
-      "forward_validated_assets": [
-        "BTC",
-        "ETH",
-        "LINK",
-        "SOL",
-        "XRP"
-      ],
+      "forward_enabled": false,
+      "experimental_enabled": true,
+      "execution_lane": "PAPER_EXPERIMENTAL",
+      "max_positions": 1,
+      "forward_validated_assets": [],
       "newly_forward_enabled": false,
-      "newly_experimental_enabled": false,
+      "newly_experimental_enabled": true,
       "retired_reason": null,
       "initial_capital": 1000.0,
       "trade_size": 100.0,
@@ -1347,7 +1334,7 @@
       "closed_trades": 1,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.2656193856117834,
-      "cycles": 299,
+      "cycles": 300,
       "new_candles": 0,
       "unique_market_candles": 1248,
       "passes": 0,
@@ -1382,39 +1369,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
-        "evaluated_candles": 1205,
+        "evaluated_candles": 1087,
         "technical_setups": 169,
         "actionable_setups": 158,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 14,
+        "closed_trades": 15,
         "open_positions": 0,
-        "realized_pnl": 16.89221269369314,
+        "realized_pnl": -20.64832999111239,
         "unrealized_pnl": 0.0,
-        "net_pnl": 16.89221269369314,
-        "fees": 22.716872683013655,
-        "win_rate": 50.0,
-        "profit_factor": 1.480553996998494,
-        "max_drawdown_pct": 1.9581867465063159,
-        "max_single_trade_profit_share": 0.33800389969035566,
-        "max_single_asset_contribution_share": 0.38273482152304295,
+        "net_pnl": -20.64832999111239,
+        "fees": 24.027029596845868,
+        "win_rate": 33.33333333333333,
+        "profit_factor": 0.6408492781484206,
+        "max_drawdown_pct": 3.3493263332762915,
+        "max_single_trade_profit_share": 0.3216349358700155,
+        "max_single_asset_contribution_share": 0.5092358903925082,
         "asset_contributions": {
           "BTC": -2.316522089936228,
           "ETH": 5.193684787196233,
           "XRP": -7.581452462985538,
           "SOL": 7.554665401064483,
-          "LINK": 14.04183705835419
+          "HYPE": -23.49870562645134
         },
-        "buy_hold_net_pnl": -117.4034404088794,
+        "buy_hold_net_pnl": -117.05904598681855,
         "buy_hold_by_asset": {
           "BTC": -29.569678965711702,
           "ETH": -24.526050802885564,
           "XRP": -36.06217546740456,
           "SOL": -20.86106532998626,
-          "LINK": -6.3844698428913205
+          "HYPE": -6.040075420830462
         },
-        "buy_hold_excess_eur": 134.29565310257254,
+        "buy_hold_excess_eur": 96.41071599570616,
         "events": [
           {
             "ts": "2026-11-05T00:00:00+00:00",
@@ -1427,6 +1414,16 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
+            "ts": "2026-11-05T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-11-03T00:00:00+00:00",
+            "exit_ts": "2026-11-05T00:00:00+00:00",
+            "pnl": -11.610541230899884,
+            "fees": 1.5192698287830655,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
             "ts": "2026-11-04T00:00:00+00:00",
             "side": "BUY",
             "symbol": "BTC",
@@ -1434,21 +1431,28 @@
             "qty": 0.0013962562319881071
           },
           {
-            "ts": "2026-10-14T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "LINK",
-            "entry_ts": "2026-10-11T00:00:00+00:00",
-            "exit_ts": "2026-10-14T00:00:00+00:00",
-            "pnl": -8.415005190591387,
-            "fees": 1.5450402807210373,
-            "reason": "HARD_STOP_6PCT"
+            "ts": "2026-11-03T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 75.927945,
+            "qty": 1.3170381471538577
           },
           {
-            "ts": "2026-10-11T00:00:00+00:00",
+            "ts": "2026-11-02T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-10-29T00:00:00+00:00",
+            "exit_ts": "2026-11-02T00:00:00+00:00",
+            "pnl": -7.330730008392834,
+            "fees": 1.553784435416187,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
+            "ts": "2026-10-29T00:00:00+00:00",
             "side": "BUY",
-            "symbol": "LINK",
-            "price": 11.912183115,
-            "qty": 8.394766856301805
+            "symbol": "HYPE",
+            "price": 79.57977,
+            "qty": 1.256600766752656
           },
           {
             "ts": "2026-10-08T00:00:00+00:00",
@@ -1468,6 +1472,16 @@
             "exit_ts": "2026-10-08T00:00:00+00:00",
             "pnl": 11.850244298376765,
             "fees": 1.7084697120836836,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
+            "ts": "2026-10-08T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-09-30T00:00:00+00:00",
+            "exit_ts": "2026-10-08T00:00:00+00:00",
+            "pnl": -7.937735445416138,
+            "fees": 1.5488892302789021,
             "reason": "ATR_TRAILING_STOP"
           },
           {
@@ -1491,60 +1505,35 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
-            "ts": "2026-10-07T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "LINK",
-            "entry_ts": "2026-09-11T00:00:00+00:00",
-            "exit_ts": "2026-10-07T00:00:00+00:00",
-            "pnl": 17.590991116026856,
-            "fees": 1.7547660573873134,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
-            "ts": "2026-09-18T00:00:00+00:00",
+            "ts": "2026-09-30T00:00:00+00:00",
             "side": "BUY",
-            "symbol": "XRP",
-            "price": 1.2148971450000001,
-            "qty": 82.31149477267064
-          },
-          {
-            "ts": "2026-09-16T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "ETH",
-            "price": 2108.2936199999995,
-            "qty": 0.047431723480717086
-          },
-          {
-            "ts": "2026-09-16T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "SOL",
-            "price": 85.98297,
-            "qty": 1.163021002879989
+            "symbol": "HYPE",
+            "price": 80.26011,
+            "qty": 1.2459489527238377
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:56.689975+00:00",
-          "closed_trades": 14,
-          "wins": 7,
-          "losses": 7,
-          "win_rate": 50.0,
-          "net_pnl": 16.89221269369314,
-          "average_trade_return_pct": 1.2065866209780813,
-          "profit_factor": 1.480553996998494,
-          "max_consecutive_losses": 2,
-          "stop_loss_rate": 0.5,
+          "updated_at": "2026-12-26T16:14:23.406629+00:00",
+          "closed_trades": 15,
+          "wins": 5,
+          "losses": 10,
+          "win_rate": 33.33333333333333,
+          "net_pnl": -20.64832999111239,
+          "average_trade_return_pct": -1.376555332740826,
+          "profit_factor": 0.6408492781484206,
+          "max_consecutive_losses": 3,
+          "stop_loss_rate": 0.6666666666666666,
           "error_reasons": {
-            "ATR_TRAILING_STOP": 6,
-            "HARD_STOP_6PCT": 1
+            "ATR_TRAILING_STOP": 10
           },
           "used_after_next_cycle": true
         },
-        "eligible": true,
+        "eligible": false,
         "promotion_gates": {
           "minimum_closed_trades": true,
-          "positive_net_pnl": true,
-          "minimum_profit_factor": true,
+          "positive_net_pnl": false,
+          "minimum_profit_factor": false,
           "maximum_drawdown": true,
           "single_trade_independence": true,
           "single_asset_independence": true,
@@ -1563,7 +1552,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -2488,7 +2477,7 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.8433765081330944,
-      "cycles": 299,
+      "cycles": 300,
       "new_candles": 0,
       "unique_market_candles": 1248,
       "passes": 0,
@@ -2574,39 +2563,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
-        "evaluated_candles": 1205,
-        "technical_setups": 14,
-        "actionable_setups": 9,
+        "evaluated_candles": 1087,
+        "technical_setups": 16,
+        "actionable_setups": 11,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 8,
+        "closed_trades": 9,
         "open_positions": 0,
-        "realized_pnl": 13.752257758603903,
+        "realized_pnl": 9.115430582608951,
         "unrealized_pnl": 0.0,
-        "net_pnl": 13.752257758603903,
-        "fees": 13.014131110956484,
-        "win_rate": 37.5,
-        "profit_factor": 1.4312573466086578,
-        "max_drawdown_pct": 2.2751651070675227,
-        "max_single_trade_profit_share": 0.41675448910432683,
-        "max_single_asset_contribution_share": 0.31753218923460547,
+        "net_pnl": 9.115430582608951,
+        "fees": 14.58964056921459,
+        "win_rate": 33.33333333333333,
+        "profit_factor": 1.249540092516884,
+        "max_drawdown_pct": 2.7224648615294114,
+        "max_single_trade_profit_share": 0.41672395001276796,
+        "max_single_asset_contribution_share": 0.3620848348401524,
         "asset_contributions": {
           "BTC": 9.148810287785935,
           "ETH": 0.0,
           "XRP": -11.965903724856489,
           "SOL": 10.31503182378755,
-          "LINK": 6.254319371886908
+          "HYPE": 1.6174921958919555
         },
-        "buy_hold_net_pnl": -117.4034404088794,
+        "buy_hold_net_pnl": -117.05904598681855,
         "buy_hold_by_asset": {
           "BTC": -29.569678965711702,
           "ETH": -24.526050802885564,
           "XRP": -36.06217546740456,
           "SOL": -20.86106532998626,
-          "LINK": -6.3844698428913205
+          "HYPE": -6.040075420830462
         },
-        "buy_hold_excess_eur": 131.1556981674833,
+        "buy_hold_excess_eur": 126.1744765694275,
         "events": [
           {
             "ts": "2026-10-29T00:00:00+00:00",
@@ -2643,30 +2632,47 @@
             "qty": 82.29116408624
           },
           {
-            "ts": "2026-10-14T00:00:00+00:00",
+            "ts": "2026-10-12T00:00:00+00:00",
             "side": "SELL",
-            "symbol": "LINK",
+            "symbol": "HYPE",
             "entry_ts": "2026-10-11T00:00:00+00:00",
-            "exit_ts": "2026-10-14T00:00:00+00:00",
-            "pnl": -8.415005190591387,
-            "fees": 1.5450402807210373,
+            "exit_ts": "2026-10-12T00:00:00+00:00",
+            "pnl": -7.821705174296653,
+            "fees": 1.5498249582718011,
             "reason": "HARD_STOP_6PCT"
           },
           {
             "ts": "2026-10-11T00:00:00+00:00",
             "side": "BUY",
-            "symbol": "LINK",
-            "price": 11.912183115,
-            "qty": 8.394766856301805
+            "symbol": "HYPE",
+            "price": 77.408685,
+            "qty": 1.2918447070893917
+          },
+          {
+            "ts": "2026-10-08T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "HYPE",
+            "entry_ts": "2026-10-01T00:00:00+00:00",
+            "exit_ts": "2026-10-08T00:00:00+00:00",
+            "pnl": -5.233471936257629,
+            "fees": 1.5706978069656643,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
+            "ts": "2026-10-01T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "HYPE",
+            "price": 77.988975,
+            "qty": 1.2822325206864176
           },
           {
             "ts": "2026-09-24T00:00:00+00:00",
             "side": "SELL",
-            "symbol": "LINK",
+            "symbol": "HYPE",
             "entry_ts": "2026-09-14T00:00:00+00:00",
             "exit_ts": "2026-09-24T00:00:00+00:00",
-            "pnl": 14.669324562478295,
-            "fees": 1.731204230342567,
+            "pnl": 14.672669306446238,
+            "fees": 1.731231204084244,
             "reason": "DAILY_PULLBACK_COMPLETE"
           },
           {
@@ -2695,42 +2701,22 @@
             "symbol": "BTC",
             "price": 66439.30305,
             "qty": 0.0015051331878774125
-          },
-          {
-            "ts": "2026-09-15T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "BTC",
-            "entry_ts": "2026-09-13T00:00:00+00:00",
-            "exit_ts": "2026-09-15T00:00:00+00:00",
-            "pnl": -2.801778101175202,
-            "fees": 1.5903082411195548,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
-            "ts": "2026-09-15T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "XRP",
-            "entry_ts": "2026-09-13T00:00:00+00:00",
-            "exit_ts": "2026-09-15T00:00:00+00:00",
-            "pnl": -5.485461024397722,
-            "fees": 1.5686656369000185,
-            "reason": "ATR_TRAILING_STOP"
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:06:58.628343+00:00",
-          "closed_trades": 8,
+          "updated_at": "2026-12-26T16:14:24.637387+00:00",
+          "closed_trades": 9,
           "wins": 3,
-          "losses": 5,
-          "win_rate": 37.5,
-          "net_pnl": 13.752257758603903,
-          "average_trade_return_pct": 1.719032219825488,
-          "profit_factor": 1.4312573466086578,
+          "losses": 6,
+          "win_rate": 33.33333333333333,
+          "net_pnl": 9.115430582608951,
+          "average_trade_return_pct": 1.0128256202898835,
+          "profit_factor": 1.249540092516884,
           "max_consecutive_losses": 2,
-          "stop_loss_rate": 0.625,
+          "stop_loss_rate": 0.6666666666666666,
           "error_reasons": {
-            "ATR_TRAILING_STOP": 4,
+            "ATR_TRAILING_STOP": 5,
             "HARD_STOP_6PCT": 1
           },
           "used_after_next_cycle": true
@@ -2758,7 +2744,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "HYPE"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -2830,9 +2816,9 @@
       "closed_trades": 5,
       "win_rate": 40.0,
       "max_drawdown_pct": 0.8711795056417776,
-      "cycles": 299,
-      "new_candles": 11,
-      "unique_market_candles": 5524,
+      "cycles": 300,
+      "new_candles": 9,
+      "unique_market_candles": 5533,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -3099,9 +3085,9 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
-        "evaluated_candles": 1205,
+        "evaluated_candles": 1074,
         "technical_setups": 0,
         "actionable_setups": 0,
         "required_edge_pct": 2.5500000000000003,
@@ -3121,21 +3107,21 @@
           "ETH": 0.0,
           "XRP": 0.0,
           "SOL": 0.0,
-          "LINK": 0.0
+          "EURCV": 0.0
         },
-        "buy_hold_net_pnl": -78.68850655293332,
+        "buy_hold_net_pnl": -66.07032802669839,
         "buy_hold_by_asset": {
-          "BTC": -22.81758444883114,
-          "ETH": -11.967319108670821,
-          "XRP": -15.049441129721984,
-          "SOL": -15.05023710367037,
-          "LINK": -13.803924762039003
+          "BTC": -22.77672332925887,
+          "ETH": -12.539983048854594,
+          "XRP": -14.674558155993296,
+          "SOL": -14.37000100043305,
+          "EURCV": -1.70906249215858
         },
-        "buy_hold_excess_eur": 78.68850655293332,
+        "buy_hold_excess_eur": 66.07032802669839,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-26T12:07:00.615648+00:00",
+          "updated_at": "2026-12-26T16:14:25.893589+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -3171,7 +3157,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "LINK"
+          "EURCV"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -3224,256 +3210,210 @@
   "market": [
     {
       "symbol": "BTC",
-      "price": 46091.2,
-      "volume_eur_24h": 30309919.02861223,
-      "slope_pct": -0.10302348110009518,
-      "adx": 66.2392076234017,
-      "atr_pct": 2.04372471645969,
+      "price": 46082.2,
+      "volume_eur_24h": 26776267.429099407,
+      "slope_pct": -0.10306393780029621,
+      "adx": 65.48846907980698,
+      "atr_pct": 1.9713470386116112,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.641301766931634,
-      "required_edge_pct": 2.461952650397451,
+      "estimated_roundtrip_cost_pct": 1.6417360282278124,
+      "required_edge_pct": 2.4626040423417184,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 98.98,
+      "scout_score": 98.93,
       "shortlisted": true,
-      "spread_pct": 0.0013017669316454006,
-      "bid_depth_eur": 61228.943794226005,
-      "ask_depth_eur": 157926.593457288,
-      "buy_impact_pct": 0.020651013642525307,
-      "sell_impact_pct": 0.020650753289108703
+      "spread_pct": 0.001736028227809511,
+      "bid_depth_eur": 108434.360343024,
+      "ask_depth_eur": 82215.953692493,
+      "buy_impact_pct": 0.020868187716738262,
+      "sell_impact_pct": 0.020867840511074043
     },
     {
       "symbol": "ETH",
-      "price": 1472.745,
-      "volume_eur_24h": 18814940.0305025,
-      "slope_pct": -0.03700493860628873,
-      "adx": 47.962784084389206,
-      "atr_pct": 2.0669493147743068,
+      "price": 1470.56,
+      "volume_eur_24h": 16314882.373445213,
+      "slope_pct": -0.03268479951906711,
+      "adx": 47.38221352902611,
+      "atr_pct": 1.9883195327036574,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6501850625871937,
-      "required_edge_pct": 2.4752775938807905,
+      "estimated_roundtrip_cost_pct": 1.650880208899995,
+      "required_edge_pct": 2.4763203133499925,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 97.91,
+      "scout_score": 97.82,
       "shortlisted": true,
-      "spread_pct": 0.010185062587200337,
-      "bid_depth_eur": 139149.381604142,
-      "ask_depth_eur": 193569.39848868508,
-      "buy_impact_pct": 0.02509354979987055,
-      "sell_impact_pct": 0.025091512787323023
+      "spread_pct": 0.010880208900016446,
+      "bid_depth_eur": 167874.8479996126,
+      "ask_depth_eur": 107362.0683105304,
+      "buy_impact_pct": 0.0254411924708986,
+      "sell_impact_pct": 0.025439016429096295
     },
     {
       "symbol": "SOL",
-      "price": 56.155,
-      "volume_eur_24h": 3365467.0567366923,
-      "slope_pct": -0.07645154624974504,
-      "adx": 52.276212721516266,
-      "atr_pct": 1.9618334225075802,
+      "price": 56.015,
+      "volume_eur_24h": 3122635.2616369673,
+      "slope_pct": -0.08073187711521435,
+      "adx": 49.85438873544645,
+      "atr_pct": 1.9159723814619496,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.657807853263281,
-      "required_edge_pct": 2.4867117798949216,
+      "estimated_roundtrip_cost_pct": 1.6578523609747418,
+      "required_edge_pct": 2.4867785414621126,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 91.89,
+      "scout_score": 91.29,
       "shortlisted": true,
-      "spread_pct": 0.01780785326328557,
-      "bid_depth_eur": 91803.1066348782,
-      "ask_depth_eur": 125283.5395909313,
-      "buy_impact_pct": 0.028905707416959636,
-      "sell_impact_pct": 0.028902145846321226
+      "spread_pct": 0.01785236097474804,
+      "bid_depth_eur": 103219.81453993979,
+      "ask_depth_eur": 130515.6452670691,
+      "buy_impact_pct": 0.028927965723468674,
+      "sell_impact_pct": 0.028924395251272994
     },
     {
       "symbol": "XRP",
-      "price": 0.75197,
-      "volume_eur_24h": 3313067.398649736,
-      "slope_pct": -0.06398899892727794,
-      "adx": 60.89010206486241,
-      "atr_pct": 2.028019110509261,
+      "price": 0.75091,
+      "volume_eur_24h": 2150117.58022527,
+      "slope_pct": -0.06456513135705277,
+      "adx": 60.31949380531074,
+      "atr_pct": 1.9712451997820817,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.663937125151259,
-      "required_edge_pct": 2.4959056877268884,
+      "estimated_roundtrip_cost_pct": 1.6613074802572778,
+      "required_edge_pct": 2.4919612203859165,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 91.02,
+      "scout_score": 85.99,
       "shortlisted": true,
-      "spread_pct": 0.02393712515126374,
-      "bid_depth_eur": 9919.471616123888,
-      "ask_depth_eur": 6969.851361861304,
-      "buy_impact_pct": 0.03197095628812985,
-      "sell_impact_pct": 0.031966168863128974
+      "spread_pct": 0.02130748025729435,
+      "bid_depth_eur": 17224.809068043018,
+      "ask_depth_eur": 5759.142450288252,
+      "buy_impact_pct": 0.03065587087667243,
+      "sell_impact_pct": 0.030651609380605294
     },
     {
       "symbol": "EURCV",
-      "price": 0.9996050000000001,
-      "volume_eur_24h": 819335.3661559935,
-      "slope_pct": -8.501834696250654e-05,
-      "adx": 26.016574380035085,
-      "atr_pct": 0.02215105303248148,
+      "price": 0.99961,
+      "volume_eur_24h": 951935.4171249651,
+      "slope_pct": -6.501408530423802e-05,
+      "adx": 28.821018526114866,
+      "atr_pct": 0.023364152102776037,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6410003951560879,
-      "required_edge_pct": 2.461500592734132,
+      "estimated_roundtrip_cost_pct": 1.6580070227388708,
+      "required_edge_pct": 2.487010534108306,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 82.88,
+      "scout_score": 81.99,
       "shortlisted": true,
-      "spread_pct": 0.0010003951560821013,
-      "bid_depth_eur": 534344.4442041737,
-      "ask_depth_eur": 921302.58959,
-      "buy_impact_pct": 0.020500297617553898,
-      "sell_impact_pct": 0.02050009753853388
+      "spread_pct": 0.01800702273887506,
+      "bid_depth_eur": 605144.0198535138,
+      "ask_depth_eur": 938537.262884999,
+      "buy_impact_pct": 0.02900531207170598,
+      "sell_impact_pct": 0.029001710667164726
     },
     {
       "symbol": "HYPE",
-      "price": 64.765,
-      "volume_eur_24h": 951449.4563319901,
-      "slope_pct": 0.06365345326357907,
-      "adx": 40.45745408050418,
-      "atr_pct": 1.7859902421793958,
+      "price": 65.21000000000001,
+      "volume_eur_24h": 817625.6265979575,
+      "slope_pct": 0.0696430285205274,
+      "adx": 37.852346287638625,
+      "atr_pct": 1.7414674649303006,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6863213155253618,
-      "required_edge_pct": 2.5294819732880427,
+      "estimated_roundtrip_cost_pct": 1.6706701426161583,
+      "required_edge_pct": 2.5060052139242375,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 78.55,
+      "scout_score": 79.26,
       "shortlisted": true,
-      "spread_pct": 0.04632131552536268,
-      "bid_depth_eur": 71751.24211323781,
-      "ask_depth_eur": 77709.6527941276,
-      "buy_impact_pct": 0.04316528989423141,
-      "sell_impact_pct": 0.0431560256311303
-    },
-    {
-      "symbol": "ADA",
-      "price": 0.118865,
-      "volume_eur_24h": 772493.4273987068,
-      "slope_pct": -0.051350741329203586,
-      "adx": 33.02086827481586,
-      "atr_pct": 2.181655366816837,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6887948513018878,
-      "required_edge_pct": 2.533192276952832,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 76.62,
-      "shortlisted": true,
-      "spread_pct": 0.04879485130189921,
-      "bid_depth_eur": 7894.390345967259,
-      "ask_depth_eur": 7770.44063752847,
-      "buy_impact_pct": 0.04440230513607091,
-      "sell_impact_pct": 0.04439254616581678
-    },
-    {
-      "symbol": "LINK",
-      "price": 7.3031749999999995,
-      "volume_eur_24h": 550898.0038513407,
-      "slope_pct": -0.051365430813477,
-      "adx": 39.332568741678465,
-      "atr_pct": 1.9081342587171806,
-      "gate": "WAIT",
-      "technical_gate": "WAIT",
-      "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6694392507368359,
-      "required_edge_pct": 2.5041588761052536,
-      "entry_block_reason": null,
-      "liquidity": "TRADEABLE",
-      "liquidity_reason": "OK",
-      "scout_score": 76.33,
-      "shortlisted": true,
-      "spread_pct": 0.02943925073682926,
-      "bid_depth_eur": 23339.886525521855,
-      "ask_depth_eur": 20508.116151001934,
-      "buy_impact_pct": 0.03472256929348827,
-      "sell_impact_pct": 0.0347166814433475
+      "spread_pct": 0.03067014261615706,
+      "bid_depth_eur": 74703.1724341586,
+      "ask_depth_eur": 91934.68013466371,
+      "buy_impact_pct": 0.03533813832232724,
+      "sell_impact_pct": 0.03533200429383099
     },
     {
       "symbol": "ZEC",
-      "price": 755.7915,
-      "volume_eur_24h": 2577454.5754441777,
-      "slope_pct": 0.023696465068789863,
-      "adx": 64.88025691104866,
-      "atr_pct": 3.8622581850171116,
+      "price": 749.0075,
+      "volume_eur_24h": 1641459.4598031258,
+      "slope_pct": 0.025395354942658876,
+      "adx": 64.16833156265113,
+      "atr_pct": 3.75323890940784,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.6833858296270918,
-      "required_edge_pct": 2.5250787444406377,
+      "estimated_roundtrip_cost_pct": 1.6951396347833478,
+      "required_edge_pct": 2.5427094521750218,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 71.44,
+      "scout_score": 70.75,
       "shortlisted": true,
-      "spread_pct": 0.04326590071468099,
-      "bid_depth_eur": 2434.1599680609797,
-      "ask_depth_eur": 6015.27020432832,
-      "buy_impact_pct": 0.041637276947414925,
-      "sell_impact_pct": 0.04174855267967681
+      "spread_pct": 0.055139634783364776,
+      "bid_depth_eur": 6733.243580125691,
+      "ask_depth_eur": 3503.3974543571003,
+      "buy_impact_pct": 0.04757533135515413,
+      "sell_impact_pct": 0.04756430342819362
     },
     {
-      "symbol": "NEAR",
-      "price": 2.0843499999999997,
-      "volume_eur_24h": 539114.7545027266,
-      "slope_pct": -0.13393751302199774,
-      "adx": 21.45368794650771,
-      "atr_pct": 2.4024229799364107,
+      "symbol": "ADA",
+      "price": 0.11871999999999999,
+      "volume_eur_24h": 625596.5823949316,
+      "slope_pct": -0.05633641529845246,
+      "adx": 30.86961840328292,
+      "atr_pct": 2.123599189568639,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.725908784931339,
-      "required_edge_pct": 2.5888631773970086,
+      "estimated_roundtrip_cost_pct": 1.683800539083545,
+      "required_edge_pct": 2.5257008086253174,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 61.02,
+      "scout_score": 70.21,
       "shortlisted": true,
-      "spread_pct": 0.08156019862307362,
-      "bid_depth_eur": 4093.2879652210104,
-      "ask_depth_eur": 6197.292691416177,
-      "buy_impact_pct": 0.060788255331400975,
-      "sell_impact_pct": 0.06512052959993797
+      "spread_pct": 0.04380053908356669,
+      "bid_depth_eur": 11122.404435980508,
+      "ask_depth_eur": 4907.59905895684,
+      "buy_impact_pct": 0.041904649595680965,
+      "sell_impact_pct": 0.041895889487864046
     },
     {
       "symbol": "TAO",
-      "price": 164.50225,
-      "volume_eur_24h": 913291.230617925,
-      "slope_pct": -0.03042986048288343,
-      "adx": 19.85625021240565,
-      "atr_pct": 2.0597142470844485,
+      "price": 166.28265,
+      "volume_eur_24h": 1103121.8472523561,
+      "slope_pct": -0.02606311620798607,
+      "adx": 21.179394927415306,
+      "atr_pct": 2.150092605180186,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.7629236159564452,
-      "required_edge_pct": 2.6443854239346676,
+      "estimated_roundtrip_cost_pct": 1.762706044303651,
+      "required_edge_pct": 2.6440590664554766,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 60.83,
+      "scout_score": 68.64,
       "shortlisted": true,
-      "spread_pct": 0.1203023058955146,
-      "bid_depth_eur": 8055.000362133,
-      "ask_depth_eur": 4174.6412726809995,
-      "buy_impact_pct": 0.08016318317836113,
-      "sell_impact_pct": 0.08276043277808398
+      "spread_pct": 0.11636812379403397,
+      "bid_depth_eur": 14705.320780877,
+      "ask_depth_eur": 5677.767486094,
+      "buy_impact_pct": 0.08453361921902935,
+      "sell_impact_pct": 0.07817242508462163
     }
   ]
 }
