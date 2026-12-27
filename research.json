@@ -1,6 +1,6 @@
 {
   "candle_revisions": {},
-  "cycles": 166,
+  "cycles": 167,
   "epochs": [
     {
       "created_at": 1794206422,
@@ -161,7 +161,7 @@
   ],
   "errors": {},
   "failure_memory": {},
-  "generated_at": "2026-12-26T20:06:31+00:00",
+  "generated_at": "2026-12-27T05:37:34+00:00",
   "historical_eligible": 0,
   "mass_screening": {
     "candidates_rechecked": 24,
@@ -500,15 +500,15 @@
       },
       {
         "epoch": 1,
-        "equity_eur": 997.0224192395516,
+        "equity_eur": 996.6053261626369,
         "equity_stale": false,
         "forward": {
-          "buy_hold_excess_eur": 6.251566342961809,
-          "buy_hold_pnl_eur": -9.229147103410213,
+          "buy_hold_excess_eur": 6.233257179476013,
+          "buy_hold_pnl_eur": -9.627931016839156,
           "closed_trades": 5,
           "fees_eur": 8.051520555147471,
           "max_drawdown_pct": 2.081411800335786,
-          "net_pnl_eur": -2.9775807604484044,
+          "net_pnl_eur": -3.3946738373631433,
           "profit_factor": 0.9071232977151114,
           "profit_factor_no_losses": false,
           "realized_pnl_eur": -1.611451161713532,
@@ -727,22 +727,22 @@
   "shadow": [
     {
       "benchmark_available": true,
-      "equity_eur": 986.664585636913,
+      "equity_eur": 986.2328959325863,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 12.744914476258053,
-        "buy_hold_pnl_eur": -26.080328839345064,
-        "closed_trades": 3,
-        "fees_eur": 4.714120309886895,
+        "buy_hold_excess_eur": 12.64118988659493,
+        "buy_hold_pnl_eur": -26.408293954008627,
+        "closed_trades": 4,
+        "fees_eur": 6.3405878704240815,
         "max_drawdown_pct": 1.837068049637136,
-        "net_pnl_eur": -13.335414363087011,
-        "profit_factor": 0.0,
+        "net_pnl_eur": -13.767104067413698,
+        "profit_factor": 0.10887232995384749,
         "profit_factor_no_losses": false,
-        "realized_pnl_eur": -15.449081574025058,
-        "single_asset_profit_share": null,
-        "single_trade_profit_share": null,
-        "trade_fingerprint": "e6e406f8df1a1904d159758b21848a00203310105763507aa8a068c54ef13c07",
-        "wins": 0
+        "realized_pnl_eur": -13.767104067413896,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "c08db7fd13e320a634e187d52549866f86c347565bdcc262535c50eb990a8d73",
+        "wins": 1
       },
       "historical_eligible": false,
       "holdout": {
@@ -774,27 +774,8 @@
         "status": "INSUFFICIENT_SAMPLE"
       },
       "id": "1:3f487aff9ef01dc2ab94",
-      "last_action": "WAIT",
-      "position": {
-        "cost_total": 100.8,
-        "entry_at": 1797985598,
-        "entry_context": {
-          "atr": 1029.1500000000003,
-          "c": 44833.1,
-          "rsi": 58.37070162290991,
-          "sma20": 43026.38,
-          "sma50": 42553.46
-        },
-        "entry_fee": 0.8,
-        "entry_notional": 100.0,
-        "entry_price": 44525.30328,
-        "lane": "FUTURE_SHADOW_PAPER",
-        "qty": 0.0022459139552883918,
-        "signal_t": 1797969600,
-        "stop": 42981.57828,
-        "symbol": "BTC",
-        "target": 49671.05328
-      },
+      "last_action": "PAPER_SELL_MAX_HOLD",
+      "position": null,
       "recipe": {
         "family": "breakout",
         "lookback": 40,
@@ -862,6 +843,24 @@
           "pnl": -1.2693278401649195,
           "reason": "MAX_HOLD",
           "symbol": "LINK"
+        },
+        {
+          "entry_at": 1797985598,
+          "entry_context": {
+            "atr": 1029.1500000000003,
+            "c": 44833.1,
+            "rsi": 58.37070162290991,
+            "sma20": 43026.38,
+            "sma50": 42553.46
+          },
+          "entry_price": 44525.30328,
+          "exit_at": 1798349854,
+          "exit_price": 45998.398479999996,
+          "fees": 1.6264675605371868,
+          "lane": "FUTURE_SHADOW_PAPER",
+          "pnl": 1.6819775066111617,
+          "reason": "MAX_HOLD",
+          "symbol": "BTC"
         }
       ],
       "validation": {
@@ -895,15 +894,15 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 986.3375489541369,
+      "equity_eur": 985.9204558772221,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": 12.417877793481942,
-        "buy_hold_pnl_eur": -26.080328839345064,
+        "buy_hold_excess_eur": 12.328749831230766,
+        "buy_hold_pnl_eur": -26.408293954008627,
         "closed_trades": 3,
         "fees_eur": 4.739545794781225,
         "max_drawdown_pct": 1.682471625763704,
-        "net_pnl_eur": -13.662451045863122,
+        "net_pnl_eur": -14.079544122777861,
         "profit_factor": 0.07931397483397334,
         "profit_factor_no_losses": false,
         "realized_pnl_eur": -12.296321447128136,
@@ -1063,22 +1062,22 @@
     },
     {
       "benchmark_available": true,
-      "equity_eur": 971.6781202381933,
+      "equity_eur": 971.2464305338666,
       "equity_stale": false,
       "forward": {
-        "buy_hold_excess_eur": -2.2415509224616486,
-        "buy_hold_pnl_eur": -26.080328839345064,
-        "closed_trades": 4,
-        "fees_eur": 6.206164943768187,
+        "buy_hold_excess_eur": -2.345275512124772,
+        "buy_hold_pnl_eur": -26.408293954008627,
+        "closed_trades": 5,
+        "fees_eur": 7.832632504305375,
         "max_drawdown_pct": 3.335714589509109,
-        "net_pnl_eur": -28.321879761806713,
-        "profit_factor": 0.0,
+        "net_pnl_eur": -28.7535694661334,
+        "profit_factor": 0.05526358728224541,
         "profit_factor_no_losses": false,
-        "realized_pnl_eur": -30.43554697274479,
-        "single_asset_profit_share": null,
-        "single_trade_profit_share": null,
-        "trade_fingerprint": "1d1e176673d2af7e68f74cf2b0bddd7eee155ecb7c6d3b240379080fbf3593fa",
-        "wins": 0
+        "realized_pnl_eur": -28.753569466133627,
+        "single_asset_profit_share": 1.0,
+        "single_trade_profit_share": 1.0,
+        "trade_fingerprint": "8e2d0510ed0709a5f68aea47ef261b0235c59165f1e506790267cce2fcb41cb5",
+        "wins": 1
       },
       "historical_eligible": false,
       "holdout": {
@@ -1110,27 +1109,8 @@
         "status": "INSUFFICIENT_SAMPLE"
       },
       "id": "1:c98b020c8230a5e06f11",
-      "last_action": "WAIT",
-      "position": {
-        "cost_total": 100.8,
-        "entry_at": 1797985598,
-        "entry_context": {
-          "atr": 1029.1500000000003,
-          "c": 44833.1,
-          "rsi": 58.37070162290991,
-          "sma20": 43026.38,
-          "sma50": 42553.46
-        },
-        "entry_fee": 0.8,
-        "entry_notional": 100.0,
-        "entry_price": 44525.30328,
-        "lane": "FUTURE_SHADOW_PAPER",
-        "qty": 0.0022459139552883918,
-        "signal_t": 1797969600,
-        "stop": 41437.853279999996,
-        "symbol": "BTC",
-        "target": 52758.503280000004
-      },
+      "last_action": "PAPER_SELL_MAX_HOLD",
+      "position": null,
       "recipe": {
         "family": "breakout",
         "lookback": 20,
@@ -1216,6 +1196,24 @@
           "pnl": -1.2693278401649195,
           "reason": "MAX_HOLD",
           "symbol": "LINK"
+        },
+        {
+          "entry_at": 1797985598,
+          "entry_context": {
+            "atr": 1029.1500000000003,
+            "c": 44833.1,
+            "rsi": 58.37070162290991,
+            "sma20": 43026.38,
+            "sma50": 42553.46
+          },
+          "entry_price": 44525.30328,
+          "exit_at": 1798349854,
+          "exit_price": 45998.398479999996,
+          "fees": 1.6264675605371868,
+          "lane": "FUTURE_SHADOW_PAPER",
+          "pnl": 1.6819775066111617,
+          "reason": "MAX_HOLD",
+          "symbol": "BTC"
         }
       ],
       "validation": {
@@ -1248,7 +1246,7 @@
       }
     }
   ],
-  "source_commit": "12f5be321a8eac7dfc9d048fa150ea3af18b2302",
+  "source_commit": "e22752c7c7499f972ff955c84d2f28ab63820615",
   "stale_after_minutes": 480,
   "trial_counts": {
     "DUPLICATE_TRAIN_BEHAVIOR": 12,
