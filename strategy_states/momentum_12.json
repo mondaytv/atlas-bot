@@ -69,37 +69,37 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 301,
+  "cycles": 302,
   "max_equity": 1006.1830924523323,
   "max_drawdown_pct": 2.4044140296152103,
-  "last_cycle": "2026-12-26T20:14:42.121832+00:00",
+  "last_cycle": "2026-12-27T00:24:12.808843+00:00",
   "last_signals": {
-    "BTC": 1798156800,
-    "ETH": 1798156800,
-    "SOL": 1798156800,
-    "XRP": 1798156800,
-    "HYPE": 1798156800,
-    "ZEC": 1798156800,
-    "TAO": 1798156800,
-    "ADA": 1798156800
+    "BTC": 1798243200,
+    "ETH": 1798243200,
+    "SOL": 1798243200,
+    "XRP": 1798243200,
+    "ZEC": 1798243200,
+    "HYPE": 1798243200,
+    "TAO": 1798243200
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-26T20:14:42.121774+00:00",
-    "closed_trades": 17,
-    "wins": 5,
-    "losses": 12,
-    "win_rate": 29.411764705882355,
-    "net_pnl": -51.369871334918685,
-    "average_trade_return_pct": -3.0217571373481578,
-    "profit_factor": 0.27652714084532765,
-    "max_consecutive_losses": 5,
-    "stop_loss_rate": 0.7058823529411765,
+    "updated_at": "2026-12-27T00:24:12.808802+00:00",
+    "closed_trades": 25,
+    "wins": 10,
+    "losses": 15,
+    "win_rate": 40.0,
+    "net_pnl": 77.90047825503336,
+    "average_trade_return_pct": 3.1160191302013347,
+    "profit_factor": 1.8220540042028086,
+    "max_consecutive_losses": 4,
+    "stop_loss_rate": 0.6,
     "error_reasons": {
-      "ATR_TRAILING_STOP": 6,
-      "MOMENTUM_LOST": 6
+      "MOMENTUM_LOST": 9,
+      "HARD_STOP_6PCT": 4,
+      "ATR_TRAILING_STOP": 2
     },
     "used_after_next_cycle": true
   },
@@ -114,7 +114,7 @@
     "reason": "PROFIT_FACTOR_0.24",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 1248,
+  "unique_market_candles": 1255,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/momentum_12-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
