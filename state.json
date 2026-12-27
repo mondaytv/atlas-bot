@@ -69,24 +69,24 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 306,
+  "cycles": 307,
   "max_equity": 1002.9243984776699,
   "max_drawdown_pct": 3.747699925497159,
-  "last_cycle": "2026-12-27T16:26:35.429081+00:00",
+  "last_cycle": "2026-12-27T20:26:46.253534+00:00",
   "last_signals": {
-    "ETH": 1798372800,
-    "BTC": 1798372800,
-    "SOL": 1798372800,
-    "XRP": 1798372800,
-    "LINK": 1798372800,
-    "TAO": 1798372800,
-    "ZEC": 1798372800
+    "BTC": 1798387200,
+    "ETH": 1798387200,
+    "SOL": 1798387200,
+    "XRP": 1798387200,
+    "LINK": 1798387200,
+    "ZEC": 1798387200,
+    "TAO": 1798387200
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T16:26:35.429011+00:00",
+    "updated_at": "2026-12-27T20:26:46.253447+00:00",
     "closed_trades": 1,
     "wins": 0,
     "losses": 1,
@@ -112,7 +112,7 @@
     "reason": "LOSS_STREAK_5,PROFIT_FACTOR_0.00",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 5576,
+  "unique_market_candles": 5583,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/baseline_breakout-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
@@ -123,10 +123,6 @@
     "locked_at": null,
     "lock_reason": null,
     "history": [
-      {
-        "ts": "2026-12-26T20:14:34.305426+00:00",
-        "equity": 6852.674821648032
-      },
       {
         "ts": "2026-12-27T00:24:06.453294+00:00",
         "equity": 6852.674821648032
@@ -150,6 +146,10 @@
       {
         "ts": "2026-12-27T18:04:03.238529+00:00",
         "equity": 6852.674821648032
+      },
+      {
+        "ts": "2026-12-27T20:26:42.327104+00:00",
+        "equity": 6852.674821648032
       }
     ],
     "last_unlock_nonce": 0,
@@ -158,14 +158,14 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "updated_at": "2026-12-27T18:04:03.238529+00:00"
+    "updated_at": "2026-12-27T20:26:42.327104+00:00"
   },
   "scheduler": {
-    "last_signal_bucket_4h": 1798372800,
-    "last_signal_cycle_at": "2026-12-27T16:26:43.992656+00:00",
-    "last_check_at": "2026-12-27T18:04:03.238577+00:00",
-    "last_check_bucket_30m": 999108,
-    "last_mode": "STOP_ONLY",
+    "last_signal_bucket_4h": 1798387200,
+    "last_signal_cycle_at": "2026-12-27T20:26:52.640424+00:00",
+    "last_check_at": "2026-12-27T20:26:52.640424+00:00",
+    "last_check_bucket_30m": 999112,
+    "last_mode": "SIGNAL",
     "stop_checks": 1016
   },
   "last_stop_check": "2026-12-27T18:04:03.238577+00:00"
