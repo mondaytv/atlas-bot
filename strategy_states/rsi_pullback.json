@@ -21,10 +21,10 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 304,
+  "cycles": 305,
   "max_equity": 1017.0935066772173,
   "max_drawdown_pct": 2.2656193856117834,
-  "last_cycle": "2026-12-27T08:30:12.124737+00:00",
+  "last_cycle": "2026-12-27T12:30:37.454027+00:00",
   "last_signals": {
     "BTC": 1798243200,
     "ETH": 1798243200,
@@ -37,7 +37,7 @@
   "execution_lane_last_cycle": "PAPER_EXPERIMENTAL",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T08:30:12.124682+00:00",
+    "updated_at": "2026-12-27T12:30:37.453947+00:00",
     "closed_trades": 16,
     "wins": 5,
     "losses": 11,

@@ -69,23 +69,23 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 304,
+  "cycles": 305,
   "max_equity": 1000.0,
   "max_drawdown_pct": 2.6024510140245183,
-  "last_cycle": "2026-12-27T08:30:08.910622+00:00",
+  "last_cycle": "2026-12-27T12:30:33.008479+00:00",
   "last_signals": {
-    "BTC": 1798344000,
-    "ETH": 1798344000,
-    "SOL": 1798344000,
-    "XRP": 1798344000,
-    "TAO": 1798344000,
-    "ZEC": 1798344000
+    "BTC": 1798358400,
+    "ETH": 1798358400,
+    "SOL": 1798358400,
+    "XRP": 1798358400,
+    "TAO": 1798358400,
+    "ZEC": 1798358400
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T08:30:08.910537+00:00",
+    "updated_at": "2026-12-27T12:30:33.008383+00:00",
     "closed_trades": 0,
     "wins": 0,
     "losses": 0,
@@ -109,7 +109,7 @@
     "reason": "LOSS_STREAK_5,PROFIT_FACTOR_0.00",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 5563,
+  "unique_market_candles": 5569,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/ema_trend-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
