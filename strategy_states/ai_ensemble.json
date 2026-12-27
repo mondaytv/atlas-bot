@@ -109,25 +109,24 @@
       }
     }
   ],
-  "cycles": 302,
+  "cycles": 303,
   "max_equity": 1000.3194691376452,
   "max_drawdown_pct": 0.8711795056417776,
-  "last_cycle": "2026-12-27T00:24:15.790548+00:00",
+  "last_cycle": "2026-12-27T04:24:37.206398+00:00",
   "last_signals": {
-    "BTC": 1798315200,
-    "ETH": 1798315200,
-    "SOL": 1798315200,
-    "XRP": 1798315200,
-    "ZEC": 1798315200,
-    "EURCV": 1798315200,
-    "HYPE": 1798315200,
-    "TAO": 1798315200
+    "BTC": 1798329600,
+    "ETH": 1798329600,
+    "SOL": 1798329600,
+    "XRP": 1798329600,
+    "ZEC": 1798329600,
+    "HYPE": 1798329600,
+    "TAO": 1798329600
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T00:24:15.790511+00:00",
+    "updated_at": "2026-12-27T04:24:37.206326+00:00",
     "closed_trades": 0,
     "wins": 0,
     "losses": 0,
@@ -151,7 +150,7 @@
     "reason": "PROFIT_FACTOR_0.30",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 5550,
+  "unique_market_candles": 5557,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
