@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:30:40.445631+00:00",
+  "generated_at": "2026-12-27T16:26:43.731605+00:00",
   "mode": "PAPER",
   "paper_only": true,
   "account_capital": 1000.0,
@@ -8,14 +8,14 @@
   "strategy_count": 7,
   "active_strategy_count": 7,
   "active_capital": 7000.0,
-  "forward_strategy_count": 0,
-  "forward_capital": 0,
-  "experimental_strategy_count": 1,
-  "experimental_capital": 1000.0,
+  "forward_strategy_count": 1,
+  "forward_capital": 1000.0,
+  "experimental_strategy_count": 0,
+  "experimental_capital": 0,
   "test_plan_id": "definitive-paper-experimental-v1-2026-11",
   "test_until": "2027-02-28T08:00:00+00:00",
   "cycle_mode": "SIGNAL",
-  "last_signal_cycle_at": "2026-12-27T12:30:40.445652+00:00",
+  "last_signal_cycle_at": "2026-12-27T16:26:43.731622+00:00",
   "stale_after_minutes": 270,
   "global_risk": {
     "version": "global-24h-circuit-and-auto-demotion-v1",
@@ -28,7 +28,7 @@
     "peak_equity_24h": 6852.674821648032,
     "drawdown_24h_pct": 0.0,
     "threshold_pct": 7.0,
-    "history_points": 10,
+    "history_points": 7,
     "entries_allowed": true
   },
   "evaluation_policy": {
@@ -78,39 +78,44 @@
       "agent": "ATLAS AI Market Scout",
       "eur_pairs_discovered": 479,
       "tickers_analyzed": 479,
-      "volume_eligible": 6,
+      "volume_eligible": 7,
       "managed_outside_filter": 0,
-      "execution_tradeable": 6,
-      "shortlist_size": 6,
+      "execution_tradeable": 7,
+      "shortlist_size": 7,
       "shortlist": [
         {
-          "symbol": "BTC",
-          "score": 98.59,
+          "symbol": "ETH",
+          "score": 98.74,
           "reason": "EXECUTION_OK"
         },
         {
-          "symbol": "ETH",
-          "score": 96.63,
+          "symbol": "BTC",
+          "score": 97.98,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "SOL",
-          "score": 87.3,
+          "score": 88.06,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "XRP",
-          "score": 81.07,
+          "score": 83.12,
+          "reason": "EXECUTION_OK"
+        },
+        {
+          "symbol": "LINK",
+          "score": 78.22,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "TAO",
-          "score": 74.04,
+          "score": 75.08,
           "reason": "EXECUTION_OK"
         },
         {
           "symbol": "ZEC",
-          "score": 70.67,
+          "score": 68.77,
           "reason": "EXECUTION_OK"
         }
       ],
@@ -169,10 +174,10 @@
         {
           "id": "macd_trend",
           "name": "Volatility Breakout 4H",
-          "weight": 0.8271,
+          "weight": 0.8282,
           "status": "VETOED",
           "replay_closed_trades": 2,
-          "replay_net_pnl": -2.6055973751586947,
+          "replay_net_pnl": -1.0667458491536763,
           "max_consecutive_losses": 1,
           "top_error": "ATR_TRAILING_STOP"
         },
@@ -241,9 +246,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.747699925497159,
-      "cycles": 305,
-      "new_candles": 6,
-      "unique_market_candles": 5569,
+      "cycles": 306,
+      "new_candles": 7,
+      "unique_market_candles": 5576,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -327,39 +332,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 15,
-        "actionable_setups": 9,
+        "technical_setups": 14,
+        "actionable_setups": 3,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 2,
+        "closed_trades": 1,
         "open_positions": 0,
-        "realized_pnl": 3.2207723685318257,
+        "realized_pnl": -2.5621527262951105,
         "unrealized_pnl": 0.0,
-        "net_pnl": 3.2207723685318257,
-        "fees": 3.2517804223268696,
-        "win_rate": 50.0,
-        "profit_factor": 2.2570571361641987,
-        "max_drawdown_pct": 0.2547421180423787,
+        "net_pnl": -2.5621527262951105,
+        "fees": 1.5922407038202007,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 0.2562152726295153,
         "max_single_trade_profit_share": 1.0,
-        "max_single_asset_contribution_share": 0.6929743758877717,
+        "max_single_asset_contribution_share": 1.0,
         "asset_contributions": {
           "BTC": 0.0,
           "ETH": -2.5621527262951105,
           "XRP": 0.0,
           "SOL": 0.0,
-          "TAO": 5.782925094826936
+          "LINK": 0.0
         },
-        "buy_hold_net_pnl": -70.44680954725723,
+        "buy_hold_net_pnl": -74.44693732197716,
         "buy_hold_by_asset": {
-          "BTC": -22.43489365777613,
-          "ETH": -11.484783430901203,
-          "XRP": -15.904349943772942,
-          "SOL": -16.869009637033926,
-          "TAO": -3.753772877773031
+          "BTC": -21.411117523813203,
+          "ETH": -9.578043253176347,
+          "XRP": -15.48785502290849,
+          "SOL": -15.422195491989783,
+          "LINK": -12.547726030089336
         },
-        "buy_hold_excess_eur": 73.66758191578906,
+        "buy_hold_excess_eur": 71.88478459568205,
         "events": [
           {
             "ts": "2026-12-21T00:00:00+00:00",
@@ -372,42 +377,25 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
-            "ts": "2026-12-20T08:00:00+00:00",
-            "side": "SELL",
-            "symbol": "TAO",
-            "entry_ts": "2026-12-17T08:00:00+00:00",
-            "exit_ts": "2026-12-20T08:00:00+00:00",
-            "pnl": 5.782925094826936,
-            "fees": 1.659539718506669,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
             "ts": "2026-12-18T20:00:00+00:00",
             "side": "BUY",
             "symbol": "ETH",
             "price": 1421.19024,
             "qty": 0.07036355667626876
-          },
-          {
-            "ts": "2026-12-17T08:00:00+00:00",
-            "side": "BUY",
-            "symbol": "TAO",
-            "price": 150.81787125,
-            "qty": 0.6630513955089391
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:31.387035+00:00",
-          "closed_trades": 2,
-          "wins": 1,
+          "updated_at": "2026-12-27T16:26:35.429011+00:00",
+          "closed_trades": 1,
+          "wins": 0,
           "losses": 1,
-          "win_rate": 50.0,
-          "net_pnl": 3.2207723685318257,
-          "average_trade_return_pct": 1.6103861842659126,
-          "profit_factor": 2.2570571361641987,
+          "win_rate": 0.0,
+          "net_pnl": -2.5621527262951105,
+          "average_trade_return_pct": -2.5621527262951105,
+          "profit_factor": 0.0,
           "max_consecutive_losses": 1,
-          "stop_loss_rate": 0.5,
+          "stop_loss_rate": 1.0,
           "error_reasons": {
             "ATR_TRAILING_STOP": 1
           },
@@ -416,8 +404,8 @@
         "eligible": false,
         "promotion_gates": {
           "minimum_closed_trades": false,
-          "positive_net_pnl": true,
-          "minimum_profit_factor": true,
+          "positive_net_pnl": false,
+          "minimum_profit_factor": false,
           "maximum_drawdown": true,
           "single_trade_independence": false,
           "single_asset_independence": false,
@@ -436,7 +424,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -510,9 +498,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.6024510140245183,
-      "cycles": 305,
-      "new_candles": 6,
-      "unique_market_candles": 5569,
+      "cycles": 306,
+      "new_candles": 7,
+      "unique_market_candles": 5576,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -596,10 +584,10 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 13,
+        "technical_setups": 21,
         "actionable_setups": 0,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 0,
@@ -618,21 +606,21 @@
           "ETH": 0.0,
           "XRP": 0.0,
           "SOL": 0.0,
-          "TAO": 0.0
+          "LINK": 0.0
         },
-        "buy_hold_net_pnl": -70.44680954725723,
+        "buy_hold_net_pnl": -74.44693732197716,
         "buy_hold_by_asset": {
-          "BTC": -22.43489365777613,
-          "ETH": -11.484783430901203,
-          "XRP": -15.904349943772942,
-          "SOL": -16.869009637033926,
-          "TAO": -3.753772877773031
+          "BTC": -21.411117523813203,
+          "ETH": -9.578043253176347,
+          "XRP": -15.48785502290849,
+          "SOL": -15.422195491989783,
+          "LINK": -12.547726030089336
         },
-        "buy_hold_excess_eur": 70.44680954725723,
+        "buy_hold_excess_eur": 74.44693732197716,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:33.008383+00:00",
+          "updated_at": "2026-12-27T16:26:36.809689+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -668,7 +656,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -742,9 +730,9 @@
       "closed_trades": 5,
       "win_rate": 0.0,
       "max_drawdown_pct": 3.5056733658836667,
-      "cycles": 305,
-      "new_candles": 6,
-      "unique_market_candles": 5569,
+      "cycles": 306,
+      "new_candles": 7,
+      "unique_market_candles": 5576,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -828,47 +816,40 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 17,
-        "actionable_setups": 9,
+        "technical_setups": 12,
+        "actionable_setups": 2,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 2,
-        "open_positions": 1,
-        "realized_pnl": 0.5924002651573375,
-        "unrealized_pnl": -1.6591461143110138,
-        "net_pnl": -1.0667458491536763,
-        "fees": 3.2305838731061076,
-        "win_rate": 50.0,
-        "profit_factor": 1.1141310916713303,
-        "max_drawdown_pct": 0.516068099801974,
+        "closed_trades": 1,
+        "open_positions": 0,
+        "realized_pnl": -5.190524829669599,
+        "unrealized_pnl": 0.0,
+        "net_pnl": -5.190524829669599,
+        "fees": 1.5710441545994387,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 0.5190524829669584,
         "max_single_trade_profit_share": 1.0,
-        "max_single_asset_contribution_share": 0.5572638530421968,
+        "max_single_asset_contribution_share": 1.0,
         "asset_contributions": {
           "BTC": 0.0,
           "ETH": -5.190524829669599,
           "XRP": 0.0,
           "SOL": 0.0,
-          "TAO": 4.123778980515922
+          "LINK": 0.0
         },
-        "buy_hold_net_pnl": -70.44680954725723,
+        "buy_hold_net_pnl": -74.44693732197716,
         "buy_hold_by_asset": {
-          "BTC": -22.43489365777613,
-          "ETH": -11.484783430901203,
-          "XRP": -15.904349943772942,
-          "SOL": -16.869009637033926,
-          "TAO": -3.753772877773031
+          "BTC": -21.411117523813203,
+          "ETH": -9.578043253176347,
+          "XRP": -15.48785502290849,
+          "SOL": -15.422195491989783,
+          "LINK": -12.547726030089336
         },
-        "buy_hold_excess_eur": 69.38006369810356,
+        "buy_hold_excess_eur": 69.25641249230756,
         "events": [
-          {
-            "ts": "2026-12-26T20:00:00+00:00",
-            "side": "BUY",
-            "symbol": "TAO",
-            "price": 173.4945039,
-            "qty": 0.5763871347627167
-          },
           {
             "ts": "2026-12-21T00:00:00+00:00",
             "side": "SELL",
@@ -880,42 +861,25 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
-            "ts": "2026-12-20T08:00:00+00:00",
-            "side": "SELL",
-            "symbol": "TAO",
-            "entry_ts": "2026-12-17T08:00:00+00:00",
-            "exit_ts": "2026-12-20T08:00:00+00:00",
-            "pnl": 5.782925094826936,
-            "fees": 1.659539718506669,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
             "ts": "2026-12-19T00:00:00+00:00",
             "side": "BUY",
             "symbol": "ETH",
             "price": 1460.2597649999998,
             "qty": 0.06848096646694912
-          },
-          {
-            "ts": "2026-12-17T08:00:00+00:00",
-            "side": "BUY",
-            "symbol": "TAO",
-            "price": 150.81787125,
-            "qty": 0.6630513955089391
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:34.497380+00:00",
-          "closed_trades": 2,
-          "wins": 1,
+          "updated_at": "2026-12-27T16:26:38.191721+00:00",
+          "closed_trades": 1,
+          "wins": 0,
           "losses": 1,
-          "win_rate": 50.0,
-          "net_pnl": -1.0667458491536763,
-          "average_trade_return_pct": -0.5333729245768382,
-          "profit_factor": 1.1141310916713303,
+          "win_rate": 0.0,
+          "net_pnl": -5.190524829669599,
+          "average_trade_return_pct": -5.190524829669599,
+          "profit_factor": 0.0,
           "max_consecutive_losses": 1,
-          "stop_loss_rate": 0.5,
+          "stop_loss_rate": 1.0,
           "error_reasons": {
             "ATR_TRAILING_STOP": 1
           },
@@ -928,7 +892,7 @@
           "minimum_profit_factor": false,
           "maximum_drawdown": true,
           "single_trade_independence": false,
-          "single_asset_independence": true,
+          "single_asset_independence": false,
           "beats_buy_hold": true
         },
         "promotion_thresholds": {
@@ -944,7 +908,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -1017,9 +981,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.4044140296152103,
-      "cycles": 305,
-      "new_candles": 0,
-      "unique_market_candles": 1255,
+      "cycles": 306,
+      "new_candles": 1,
+      "unique_market_candles": 1256,
       "passes": 1,
       "positions": [],
       "trades": [
@@ -1103,39 +1067,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 91,
-        "actionable_setups": 89,
+        "technical_setups": 96,
+        "actionable_setups": 94,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 15,
+        "closed_trades": 17,
         "open_positions": 0,
-        "realized_pnl": -20.982110229059884,
+        "realized_pnl": -33.30177245707412,
         "unrealized_pnl": 0.0,
-        "net_pnl": -20.982110229059884,
-        "fees": 24.02433782073339,
-        "win_rate": 40.0,
-        "profit_factor": 0.6393956943863723,
-        "max_drawdown_pct": 5.684063271854882,
-        "max_single_trade_profit_share": 0.46819397731479195,
-        "max_single_asset_contribution_share": 0.37001405262731224,
+        "net_pnl": -33.30177245707412,
+        "fees": 27.150792157604243,
+        "win_rate": 35.294117647058826,
+        "profit_factor": 0.39151995583618754,
+        "max_drawdown_pct": 5.338410635042021,
+        "max_single_trade_profit_share": 0.27584412564556343,
+        "max_single_asset_contribution_share": 0.49062407808983516,
         "asset_contributions": {
           "BTC": -0.21077611846628486,
           "ETH": -7.506523111718394,
           "XRP": -7.763675638527431,
           "SOL": -1.482146177852556,
-          "TAO": -4.018989182495218
+          "LINK": -16.338651410509456
         },
-        "buy_hold_net_pnl": -134.69954818973304,
+        "buy_hold_net_pnl": -122.36709708035555,
         "buy_hold_by_asset": {
           "BTC": -30.612138526787092,
           "ETH": -24.84590702398758,
           "XRP": -36.93935134987814,
           "SOL": -22.462338448169675,
-          "TAO": -19.839812840910568
+          "LINK": -7.5073617315330665
         },
-        "buy_hold_excess_eur": 113.71743796067315,
+        "buy_hold_excess_eur": 89.06532462328143,
         "events": [
           {
             "ts": "2026-10-07T00:00:00+00:00",
@@ -1146,6 +1110,16 @@
             "pnl": 4.186226560189297,
             "fees": 1.6466631174208817,
             "reason": "MOMENTUM_LOST"
+          },
+          {
+            "ts": "2026-10-07T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "LINK",
+            "entry_ts": "2026-09-21T00:00:00+00:00",
+            "exit_ts": "2026-10-07T00:00:00+00:00",
+            "pnl": 1.6424330802269225,
+            "fees": 1.6261486538727978,
+            "reason": "ATR_TRAILING_STOP"
           },
           {
             "ts": "2026-10-03T00:00:00+00:00",
@@ -1178,14 +1152,11 @@
             "reason": "MOMENTUM_LOST"
           },
           {
-            "ts": "2026-10-03T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "TAO",
-            "entry_ts": "2026-09-19T00:00:00+00:00",
-            "exit_ts": "2026-10-03T00:00:00+00:00",
-            "pnl": 17.418621676369753,
-            "fees": 1.7533759812610463,
-            "reason": "MOMENTUM_LOST"
+            "ts": "2026-09-21T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "LINK",
+            "price": 11.509051649999998,
+            "qty": 8.688813209036212
           },
           {
             "ts": "2026-09-19T00:00:00+00:00",
@@ -1200,13 +1171,6 @@
             "symbol": "XRP",
             "price": 1.2276135,
             "qty": 81.45886307050225
-          },
-          {
-            "ts": "2026-09-19T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "TAO",
-            "price": 229.1787321,
-            "qty": 0.4363406633926482
           },
           {
             "ts": "2026-09-18T00:00:00+00:00",
@@ -1245,19 +1209,19 @@
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:35.971278+00:00",
-          "closed_trades": 15,
+          "updated_at": "2026-12-27T16:26:39.590007+00:00",
+          "closed_trades": 17,
           "wins": 6,
-          "losses": 9,
-          "win_rate": 40.0,
-          "net_pnl": -20.982110229059884,
-          "average_trade_return_pct": -1.3988073486039925,
-          "profit_factor": 0.6393956943863723,
-          "max_consecutive_losses": 3,
-          "stop_loss_rate": 0.6,
+          "losses": 11,
+          "win_rate": 35.294117647058826,
+          "net_pnl": -33.30177245707412,
+          "average_trade_return_pct": -1.9589277915925956,
+          "profit_factor": 0.39151995583618754,
+          "max_consecutive_losses": 4,
+          "stop_loss_rate": 0.6470588235294118,
           "error_reasons": {
-            "MOMENTUM_LOST": 5,
-            "ATR_TRAILING_STOP": 4
+            "MOMENTUM_LOST": 8,
+            "ATR_TRAILING_STOP": 3
           },
           "used_after_next_cycle": true
         },
@@ -1284,7 +1248,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -1338,14 +1302,20 @@
       "name": "Trend Daily",
       "description": "1d · EMA20/50 + SMA200 + ADX",
       "interval_minutes": 1440,
-      "status": "PAPER_EXPERIMENTAL",
+      "status": "VALIDATED_FORWARD",
       "active": true,
-      "forward_enabled": false,
-      "experimental_enabled": true,
-      "execution_lane": "PAPER_EXPERIMENTAL",
-      "max_positions": 1,
-      "forward_validated_assets": [],
-      "newly_forward_enabled": false,
+      "forward_enabled": true,
+      "experimental_enabled": false,
+      "execution_lane": "VALIDATED_FORWARD",
+      "max_positions": 2,
+      "forward_validated_assets": [
+        "BTC",
+        "ETH",
+        "LINK",
+        "SOL",
+        "XRP"
+      ],
+      "newly_forward_enabled": true,
       "newly_experimental_enabled": false,
       "retired_reason": null,
       "initial_capital": 1000.0,
@@ -1357,9 +1327,9 @@
       "closed_trades": 1,
       "win_rate": 0.0,
       "max_drawdown_pct": 2.2656193856117834,
-      "cycles": 305,
-      "new_candles": 0,
-      "unique_market_candles": 1255,
+      "cycles": 306,
+      "new_candles": 1,
+      "unique_market_candles": 1256,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -1392,39 +1362,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 172,
-        "actionable_setups": 161,
+        "technical_setups": 169,
+        "actionable_setups": 158,
         "required_edge_pct": 2.5500000000000003,
-        "closed_trades": 16,
+        "closed_trades": 14,
         "open_positions": 0,
-        "realized_pnl": -19.670622156908294,
+        "realized_pnl": 16.89221269369314,
         "unrealized_pnl": 0.0,
-        "net_pnl": -19.670622156908294,
-        "fees": 25.64781756325074,
-        "win_rate": 31.25,
-        "profit_factor": 0.6576186546846821,
-        "max_drawdown_pct": 4.11216295347549,
-        "max_single_trade_profit_share": 0.3136499170528846,
-        "max_single_asset_contribution_share": 0.4986126369474028,
+        "net_pnl": 16.89221269369314,
+        "fees": 22.716872683013655,
+        "win_rate": 50.0,
+        "profit_factor": 1.480553996998494,
+        "max_drawdown_pct": 1.9581867465063159,
+        "max_single_trade_profit_share": 0.33800389969035566,
+        "max_single_asset_contribution_share": 0.38273482152304295,
         "asset_contributions": {
           "BTC": -2.316522089936228,
           "ETH": 5.193684787196233,
           "XRP": -7.581452462985538,
           "SOL": 7.554665401064483,
-          "TAO": -22.520997792247243
+          "LINK": 14.04183705835419
         },
-        "buy_hold_net_pnl": -134.69954818973304,
+        "buy_hold_net_pnl": -122.36709708035555,
         "buy_hold_by_asset": {
           "BTC": -30.612138526787092,
           "ETH": -24.84590702398758,
           "XRP": -36.93935134987814,
           "SOL": -22.462338448169675,
-          "TAO": -19.839812840910568
+          "LINK": -7.5073617315330665
         },
-        "buy_hold_excess_eur": 115.02892603282474,
+        "buy_hold_excess_eur": 139.2593097740487,
         "events": [
           {
             "ts": "2026-11-05T00:00:00+00:00",
@@ -1444,21 +1414,21 @@
             "qty": 0.0013962562319881071
           },
           {
-            "ts": "2026-10-12T00:00:00+00:00",
+            "ts": "2026-10-14T00:00:00+00:00",
             "side": "SELL",
-            "symbol": "TAO",
+            "symbol": "LINK",
             "entry_ts": "2026-10-11T00:00:00+00:00",
-            "exit_ts": "2026-10-12T00:00:00+00:00",
-            "pnl": -9.271363391483817,
-            "fees": 1.538134166197711,
+            "exit_ts": "2026-10-14T00:00:00+00:00",
+            "pnl": -8.415005190591387,
+            "fees": 1.5450402807210373,
             "reason": "HARD_STOP_6PCT"
           },
           {
             "ts": "2026-10-11T00:00:00+00:00",
             "side": "BUY",
-            "symbol": "TAO",
-            "price": 263.57001915,
-            "qty": 0.3794058228720207
+            "symbol": "LINK",
+            "price": 11.912183115,
+            "qty": 8.394766856301805
           },
           {
             "ts": "2026-10-08T00:00:00+00:00",
@@ -1478,16 +1448,6 @@
             "exit_ts": "2026-10-08T00:00:00+00:00",
             "pnl": 11.850244298376765,
             "fees": 1.7084697120836836,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
-            "ts": "2026-10-08T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "TAO",
-            "entry_ts": "2026-09-18T00:00:00+00:00",
-            "exit_ts": "2026-10-08T00:00:00+00:00",
-            "pnl": 8.194845216939015,
-            "fees": 1.6789906872333793,
             "reason": "ATR_TRAILING_STOP"
           },
           {
@@ -1511,6 +1471,16 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
+            "ts": "2026-10-07T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "LINK",
+            "entry_ts": "2026-09-11T00:00:00+00:00",
+            "exit_ts": "2026-10-07T00:00:00+00:00",
+            "pnl": 17.590991116026856,
+            "fees": 1.7547660573873134,
+            "reason": "ATR_TRAILING_STOP"
+          },
+          {
             "ts": "2026-09-18T00:00:00+00:00",
             "side": "BUY",
             "symbol": "XRP",
@@ -1518,43 +1488,43 @@
             "qty": 82.31149477267064
           },
           {
-            "ts": "2026-09-18T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "TAO",
-            "price": 217.72110615,
-            "qty": 0.45930319649903173
-          },
-          {
             "ts": "2026-09-16T00:00:00+00:00",
             "side": "BUY",
             "symbol": "ETH",
             "price": 2108.2936199999995,
             "qty": 0.047431723480717086
+          },
+          {
+            "ts": "2026-09-16T00:00:00+00:00",
+            "side": "BUY",
+            "symbol": "SOL",
+            "price": 85.98297,
+            "qty": 1.163021002879989
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:37.453947+00:00",
-          "closed_trades": 16,
-          "wins": 5,
-          "losses": 11,
-          "win_rate": 31.25,
-          "net_pnl": -19.670622156908294,
-          "average_trade_return_pct": -1.2294138848067684,
-          "profit_factor": 0.6576186546846821,
-          "max_consecutive_losses": 4,
-          "stop_loss_rate": 0.6875,
+          "updated_at": "2026-12-27T16:26:40.965663+00:00",
+          "closed_trades": 14,
+          "wins": 7,
+          "losses": 7,
+          "win_rate": 50.0,
+          "net_pnl": 16.89221269369314,
+          "average_trade_return_pct": 1.2065866209780813,
+          "profit_factor": 1.480553996998494,
+          "max_consecutive_losses": 2,
+          "stop_loss_rate": 0.5,
           "error_reasons": {
-            "ATR_TRAILING_STOP": 9,
-            "HARD_STOP_6PCT": 2
+            "ATR_TRAILING_STOP": 6,
+            "HARD_STOP_6PCT": 1
           },
           "used_after_next_cycle": true
         },
-        "eligible": false,
+        "eligible": true,
         "promotion_gates": {
           "minimum_closed_trades": true,
-          "positive_net_pnl": false,
-          "minimum_profit_factor": false,
+          "positive_net_pnl": true,
+          "minimum_profit_factor": true,
           "maximum_drawdown": true,
           "single_trade_independence": true,
           "single_asset_independence": true,
@@ -1573,7 +1543,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -2498,9 +2468,9 @@
       "closed_trades": 5,
       "win_rate": 20.0,
       "max_drawdown_pct": 2.8433765081330944,
-      "cycles": 305,
-      "new_candles": 0,
-      "unique_market_candles": 1255,
+      "cycles": 306,
+      "new_candles": 1,
+      "unique_market_candles": 1256,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -2584,39 +2554,39 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
-        "technical_setups": 16,
-        "actionable_setups": 11,
+        "technical_setups": 14,
+        "actionable_setups": 9,
         "required_edge_pct": 2.5500000000000003,
         "closed_trades": 8,
         "open_positions": 0,
-        "realized_pnl": -10.494837946199851,
+        "realized_pnl": 13.752257758603903,
         "unrealized_pnl": 0.0,
-        "net_pnl": -10.494837946199851,
-        "fees": 12.818590016562904,
-        "win_rate": 25.0,
-        "profit_factor": 0.746908165200729,
-        "max_drawdown_pct": 2.429516663842069,
-        "max_single_trade_profit_share": 0.6141446923859638,
-        "max_single_asset_contribution_share": 0.3640602612562831,
+        "net_pnl": 13.752257758603903,
+        "fees": 13.014131110956484,
+        "win_rate": 37.5,
+        "profit_factor": 1.4312573466086578,
+        "max_drawdown_pct": 2.2751651070675227,
+        "max_single_trade_profit_share": 0.41675448910432683,
+        "max_single_asset_contribution_share": 0.31753218923460547,
         "asset_contributions": {
           "BTC": 9.148810287785935,
           "ETH": 0.0,
           "XRP": -11.965903724856489,
           "SOL": 10.31503182378755,
-          "TAO": -17.992776332916847
+          "LINK": 6.254319371886908
         },
-        "buy_hold_net_pnl": -134.69954818973304,
+        "buy_hold_net_pnl": -122.36709708035555,
         "buy_hold_by_asset": {
           "BTC": -30.612138526787092,
           "ETH": -24.84590702398758,
           "XRP": -36.93935134987814,
           "SOL": -22.462338448169675,
-          "TAO": -19.839812840910568
+          "LINK": -7.5073617315330665
         },
-        "buy_hold_excess_eur": 124.20471024353319,
+        "buy_hold_excess_eur": 136.11935483895945,
         "events": [
           {
             "ts": "2026-10-29T00:00:00+00:00",
@@ -2646,16 +2616,6 @@
             "reason": "ATR_TRAILING_STOP"
           },
           {
-            "ts": "2026-10-22T00:00:00+00:00",
-            "side": "SELL",
-            "symbol": "TAO",
-            "entry_ts": "2026-10-15T00:00:00+00:00",
-            "exit_ts": "2026-10-22T00:00:00+00:00",
-            "pnl": -9.452290674952266,
-            "fees": 1.5366750752019978,
-            "reason": "ATR_TRAILING_STOP"
-          },
-          {
             "ts": "2026-10-21T00:00:00+00:00",
             "side": "BUY",
             "symbol": "XRP",
@@ -2663,11 +2623,31 @@
             "qty": 82.29116408624
           },
           {
-            "ts": "2026-10-15T00:00:00+00:00",
+            "ts": "2026-10-14T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "LINK",
+            "entry_ts": "2026-10-11T00:00:00+00:00",
+            "exit_ts": "2026-10-14T00:00:00+00:00",
+            "pnl": -8.415005190591387,
+            "fees": 1.5450402807210373,
+            "reason": "HARD_STOP_6PCT"
+          },
+          {
+            "ts": "2026-10-11T00:00:00+00:00",
             "side": "BUY",
-            "symbol": "TAO",
-            "price": 248.51349464999998,
-            "qty": 0.40239263522022184
+            "symbol": "LINK",
+            "price": 11.912183115,
+            "qty": 8.394766856301805
+          },
+          {
+            "ts": "2026-09-24T00:00:00+00:00",
+            "side": "SELL",
+            "symbol": "LINK",
+            "entry_ts": "2026-09-14T00:00:00+00:00",
+            "exit_ts": "2026-09-24T00:00:00+00:00",
+            "pnl": 14.669324562478295,
+            "fees": 1.731204230342567,
+            "reason": "DAILY_PULLBACK_COMPLETE"
           },
           {
             "ts": "2026-09-22T00:00:00+00:00",
@@ -2715,39 +2695,33 @@
             "pnl": -5.485461024397722,
             "fees": 1.5686656369000185,
             "reason": "ATR_TRAILING_STOP"
-          },
-          {
-            "ts": "2026-09-13T00:00:00+00:00",
-            "side": "BUY",
-            "symbol": "BTC",
-            "price": 66299.43315,
-            "qty": 0.0015083085216392987
           }
         ],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:38.922905+00:00",
+          "updated_at": "2026-12-27T16:26:42.343466+00:00",
           "closed_trades": 8,
-          "wins": 2,
-          "losses": 6,
-          "win_rate": 25.0,
-          "net_pnl": -10.494837946199851,
-          "average_trade_return_pct": -1.3118547432749814,
-          "profit_factor": 0.746908165200729,
-          "max_consecutive_losses": 3,
-          "stop_loss_rate": 0.75,
+          "wins": 3,
+          "losses": 5,
+          "win_rate": 37.5,
+          "net_pnl": 13.752257758603903,
+          "average_trade_return_pct": 1.719032219825488,
+          "profit_factor": 1.4312573466086578,
+          "max_consecutive_losses": 2,
+          "stop_loss_rate": 0.625,
           "error_reasons": {
-            "ATR_TRAILING_STOP": 6
+            "ATR_TRAILING_STOP": 4,
+            "HARD_STOP_6PCT": 1
           },
           "used_after_next_cycle": true
         },
         "eligible": false,
         "promotion_gates": {
           "minimum_closed_trades": false,
-          "positive_net_pnl": false,
-          "minimum_profit_factor": false,
+          "positive_net_pnl": true,
+          "minimum_profit_factor": true,
           "maximum_drawdown": true,
-          "single_trade_independence": false,
+          "single_trade_independence": true,
           "single_asset_independence": true,
           "beats_buy_hold": true
         },
@@ -2764,7 +2738,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -2836,9 +2810,9 @@
       "closed_trades": 5,
       "win_rate": 40.0,
       "max_drawdown_pct": 0.8711795056417776,
-      "cycles": 305,
-      "new_candles": 6,
-      "unique_market_candles": 5569,
+      "cycles": 306,
+      "new_candles": 7,
+      "unique_market_candles": 5576,
       "passes": 0,
       "positions": [],
       "trades": [
@@ -2961,14 +2935,14 @@
         "model_weights": {
           "baseline_breakout": 0.8525,
           "ema_trend": 0.8646,
-          "macd_trend": 0.8271,
+          "macd_trend": 0.8282,
           "momentum_12": 0.781,
           "rsi_pullback": 0.853,
           "mean_reversion": 0.792
         },
         "top_decisions": [
           {
-            "symbol": "BTC",
+            "symbol": "ETH",
             "confidence": 0.0,
             "regime": "TREND",
             "votes": [],
@@ -2976,7 +2950,7 @@
             "threshold": 0.4
           },
           {
-            "symbol": "ETH",
+            "symbol": "BTC",
             "confidence": 0.0,
             "regime": "TREND",
             "votes": [],
@@ -3000,7 +2974,7 @@
             "threshold": 0.4
           },
           {
-            "symbol": "TAO",
+            "symbol": "LINK",
             "confidence": 0.0,
             "regime": "TREND",
             "votes": [],
@@ -3059,10 +3033,10 @@
             {
               "id": "macd_trend",
               "name": "Volatility Breakout 4H",
-              "weight": 0.8271,
+              "weight": 0.8282,
               "status": "VETOED",
               "replay_closed_trades": 2,
-              "replay_net_pnl": -2.6055973751586947,
+              "replay_net_pnl": -1.0667458491536763,
               "max_consecutive_losses": 1,
               "top_error": "ATR_TRAILING_STOP"
             },
@@ -3097,7 +3071,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "evaluated_candles": 1205,
         "technical_setups": 0,
@@ -3119,21 +3093,21 @@
           "ETH": 0.0,
           "XRP": 0.0,
           "SOL": 0.0,
-          "TAO": 0.0
+          "LINK": 0.0
         },
-        "buy_hold_net_pnl": -70.44680954725723,
+        "buy_hold_net_pnl": -74.44693732197716,
         "buy_hold_by_asset": {
-          "BTC": -22.43489365777613,
-          "ETH": -11.484783430901203,
-          "XRP": -15.904349943772942,
-          "SOL": -16.869009637033926,
-          "TAO": -3.753772877773031
+          "BTC": -21.411117523813203,
+          "ETH": -9.578043253176347,
+          "XRP": -15.48785502290849,
+          "SOL": -15.422195491989783,
+          "LINK": -12.547726030089336
         },
-        "buy_hold_excess_eur": 70.44680954725723,
+        "buy_hold_excess_eur": 74.44693732197716,
         "events": [],
         "learning_feedback": {
           "version": "delayed-replay-error-learning-v2",
-          "updated_at": "2026-12-27T12:30:40.443684+00:00",
+          "updated_at": "2026-12-27T16:26:43.730171+00:00",
           "closed_trades": 0,
           "wins": 0,
           "losses": 0,
@@ -3169,7 +3143,7 @@
           "ETH",
           "XRP",
           "SOL",
-          "TAO"
+          "LINK"
         ],
         "minimum_trades_for_forward": 10,
         "note": "Forward consentito solo dopo tutti i gate robusti e solo sugli asset coperti dal replay; €100 per asset, fee e slippage inclusi."
@@ -3221,142 +3195,165 @@
   ],
   "market": [
     {
-      "symbol": "BTC",
-      "price": 46477.95,
-      "volume_eur_24h": 13706261.403758004,
-      "slope_pct": -0.09098360740568134,
-      "adx": 51.05722176111823,
-      "atr_pct": 1.4522352193028025,
+      "symbol": "ETH",
+      "price": 1491.9050000000002,
+      "volume_eur_24h": 10132283.924129428,
+      "slope_pct": -0.02184144169999902,
+      "adx": 42.71203722752497,
+      "atr_pct": 1.5250445687353182,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6445182715674953,
-      "required_edge_pct": 2.466777407351243,
+      "estimated_roundtrip_cost_pct": 1.6433514198290187,
+      "required_edge_pct": 2.465027129743528,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 98.59,
+      "scout_score": 98.74,
       "shortlisted": true,
-      "spread_pct": 0.004518271567482096,
-      "bid_depth_eur": 123218.85877308,
-      "ask_depth_eur": 86266.067969091,
-      "buy_impact_pct": 0.022259587610928833,
-      "sell_impact_pct": 0.022258683956566383
+      "spread_pct": 0.003351419829007512,
+      "bid_depth_eur": 151228.795960062,
+      "ask_depth_eur": 66906.5239682888,
+      "buy_impact_pct": 0.021676045056495674,
+      "sell_impact_pct": 0.021675374772522904
     },
     {
-      "symbol": "ETH",
-      "price": 1487.6999999999998,
-      "volume_eur_24h": 6275319.368470627,
-      "slope_pct": -0.021646553718623895,
-      "adx": 42.38174129980616,
-      "atr_pct": 1.4751297940043544,
+      "symbol": "BTC",
+      "price": 46626.350000000006,
+      "volume_eur_24h": 17535132.370765314,
+      "slope_pct": -0.09292138804011252,
+      "adx": 48.01147152179692,
+      "atr_pct": 1.4325022991306755,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6588209988573008,
-      "required_edge_pct": 2.488231498285951,
+      "estimated_roundtrip_cost_pct": 1.652027735209448,
+      "required_edge_pct": 2.478041602814172,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 96.63,
+      "scout_score": 97.98,
       "shortlisted": true,
-      "spread_pct": 0.018820998857294668,
-      "bid_depth_eur": 143684.6718019929,
-      "ask_depth_eur": 147176.4197749453,
-      "buy_impact_pct": 0.029412381528559628,
-      "sell_impact_pct": 0.029408617328741116
+      "spread_pct": 0.00836436907457147,
+      "bid_depth_eur": 46953.542222995,
+      "ask_depth_eur": 87274.483261115,
+      "buy_impact_pct": 0.024377498987226964,
+      "sell_impact_pct": 0.027650236222220848
     },
     {
       "symbol": "SOL",
-      "price": 56.385000000000005,
-      "volume_eur_24h": 1870827.9654738521,
-      "slope_pct": -0.07582505187005983,
-      "adx": 26.794127486693743,
-      "atr_pct": 1.3616860171630496,
+      "price": 56.675,
+      "volume_eur_24h": 2056655.261917809,
+      "slope_pct": -0.07588258988318053,
+      "adx": 24.431803975231865,
+      "atr_pct": 1.3809859509542288,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6577352132659415,
-      "required_edge_pct": 2.4866028198989123,
+      "estimated_roundtrip_cost_pct": 1.657644464049389,
+      "required_edge_pct": 2.4864666960740838,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 87.3,
+      "scout_score": 88.06,
       "shortlisted": true,
-      "spread_pct": 0.01773521326593599,
-      "bid_depth_eur": 125731.77869749641,
-      "ask_depth_eur": 122500.95890596809,
-      "buy_impact_pct": 0.02886938015427276,
-      "sell_impact_pct": 0.02886583311166868
+      "spread_pct": 0.01764446404940099,
+      "bid_depth_eur": 149482.089115799,
+      "ask_depth_eur": 116871.2070619417,
+      "buy_impact_pct": 0.028823996471105673,
+      "sell_impact_pct": 0.02882046757828327
     },
     {
       "symbol": "XRP",
-      "price": 0.75214,
-      "volume_eur_24h": 890766.2999052919,
-      "slope_pct": -0.07349997389273222,
-      "adx": 39.130991064454044,
-      "atr_pct": 1.3553195868890724,
+      "price": 0.75,
+      "volume_eur_24h": 1207806.1703340933,
+      "slope_pct": -0.07523242393560059,
+      "adx": 36.02965573897314,
+      "atr_pct": 1.3912076210758504,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6612726354136118,
-      "required_edge_pct": 2.4919089531204177,
+      "estimated_roundtrip_cost_pct": 1.6640000000000086,
+      "required_edge_pct": 2.496000000000013,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 81.07,
+      "scout_score": 83.12,
       "shortlisted": true,
-      "spread_pct": 0.02127263541362632,
-      "bid_depth_eur": 14284.34827609218,
-      "ask_depth_eur": 10341.59215444343,
-      "buy_impact_pct": 0.0306384449703323,
-      "sell_impact_pct": 0.03063419044327942
+      "spread_pct": 0.0240000000000092,
+      "bid_depth_eur": 9384.12727084051,
+      "ask_depth_eur": 17121.28701962595,
+      "buy_impact_pct": 0.032002400000008535,
+      "sell_impact_pct": 0.03199759999999996
+    },
+    {
+      "symbol": "LINK",
+      "price": 7.3491800000000005,
+      "volume_eur_24h": 658319.6766102711,
+      "slope_pct": -0.06306319250548587,
+      "adx": 21.906855038446924,
+      "atr_pct": 1.3848653824293595,
+      "gate": "WAIT",
+      "technical_gate": "WAIT",
+      "cost_edge": "WAIT",
+      "estimated_roundtrip_cost_pct": 1.66530894603205,
+      "required_edge_pct": 2.497963419048075,
+      "entry_block_reason": null,
+      "liquidity": "TRADEABLE",
+      "liquidity_reason": "OK",
+      "scout_score": 78.22,
+      "shortlisted": true,
+      "spread_pct": 0.025308946032070935,
+      "bid_depth_eur": 26648.50932859397,
+      "ask_depth_eur": 17325.51915737627,
+      "buy_impact_pct": 0.032657003910618876,
+      "sell_impact_pct": 0.03265194212143108
     },
     {
       "symbol": "TAO",
-      "price": 174.0929,
-      "volume_eur_24h": 1415133.715905126,
-      "slope_pct": -0.0015113665018162692,
-      "adx": 38.131231283090116,
-      "atr_pct": 2.7072298917457185,
+      "price": 174.2142,
+      "volume_eur_24h": 1451570.38086684,
+      "slope_pct": -0.0028551364526174794,
+      "adx": 42.28724885482709,
+      "atr_pct": 2.789416928298851,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "PASS",
-      "estimated_roundtrip_cost_pct": 1.749022251912634,
-      "required_edge_pct": 2.623533377868951,
+      "estimated_roundtrip_cost_pct": 1.7421108688759,
+      "required_edge_pct": 2.61316630331385,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 74.04,
+      "scout_score": 75.08,
       "shortlisted": true,
-      "spread_pct": 0.10902225191263948,
-      "bid_depth_eur": 11881.830391349,
-      "ask_depth_eur": 6842.087491874001,
-      "buy_impact_pct": 0.07452202818152287,
-      "sell_impact_pct": 0.07450022373111098
+      "spread_pct": 0.10205827079537182,
+      "bid_depth_eur": 8414.238996201,
+      "ask_depth_eur": 7542.15850094,
+      "buy_impact_pct": 0.07103934122476563,
+      "sell_impact_pct": 0.07107152765113423
     },
     {
       "symbol": "ZEC",
-      "price": 750.3765,
-      "volume_eur_24h": 886016.8757368464,
-      "slope_pct": 0.044848674442965475,
-      "adx": 46.623667321433565,
-      "atr_pct": 2.2356465168145454,
+      "price": 756.2365,
+      "volume_eur_24h": 1122168.1648813272,
+      "slope_pct": 0.04698450394007292,
+      "adx": 43.452475566479066,
+      "atr_pct": 2.254724498788862,
       "gate": "WAIT",
       "technical_gate": "WAIT",
       "cost_edge": "WAIT",
-      "estimated_roundtrip_cost_pct": 1.6721172104936497,
-      "required_edge_pct": 2.5081758157404748,
+      "estimated_roundtrip_cost_pct": 1.6965837982633944,
+      "required_edge_pct": 2.5448756973950917,
       "entry_block_reason": null,
       "liquidity": "TRADEABLE",
       "liquidity_reason": "OK",
-      "scout_score": 70.67,
+      "scout_score": 68.77,
       "shortlisted": true,
-      "spread_pct": 0.032117210493663575,
-      "bid_depth_eur": 4998.28163718484,
-      "ask_depth_eur": 3989.63319522407,
-      "buy_impact_pct": 0.036061816967869476,
-      "sell_impact_pct": 0.03605539352578013
+      "spread_pct": 0.05646381786650353,
+      "bid_depth_eur": 13684.21832401253,
+      "ask_depth_eur": 3791.71162558656,
+      "buy_impact_pct": 0.048357535711929245,
+      "sell_impact_pct": 0.048226262551465116
     }
   ]
 }

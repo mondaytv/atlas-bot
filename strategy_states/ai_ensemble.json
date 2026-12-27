@@ -109,23 +109,24 @@
       }
     }
   ],
-  "cycles": 305,
+  "cycles": 306,
   "max_equity": 1000.3194691376452,
   "max_drawdown_pct": 0.8711795056417776,
-  "last_cycle": "2026-12-27T12:30:40.443751+00:00",
+  "last_cycle": "2026-12-27T16:26:43.730227+00:00",
   "last_signals": {
-    "BTC": 1798358400,
-    "ETH": 1798358400,
-    "SOL": 1798358400,
-    "XRP": 1798358400,
-    "TAO": 1798358400,
-    "ZEC": 1798358400
+    "ETH": 1798372800,
+    "BTC": 1798372800,
+    "SOL": 1798372800,
+    "XRP": 1798372800,
+    "LINK": 1798372800,
+    "TAO": 1798372800,
+    "ZEC": 1798372800
   },
   "forward_enabled_last_cycle": false,
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T12:30:40.443684+00:00",
+    "updated_at": "2026-12-27T16:26:43.730171+00:00",
     "closed_trades": 0,
     "wins": 0,
     "losses": 0,
@@ -149,7 +150,7 @@
     "reason": "PROFIT_FACTOR_0.30",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 5569,
+  "unique_market_candles": 5576,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/ai_ensemble-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,

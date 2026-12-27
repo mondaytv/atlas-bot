@@ -69,15 +69,16 @@
       "execution_lane": "PAPER_EXPERIMENTAL"
     }
   ],
-  "cycles": 305,
+  "cycles": 306,
   "max_equity": 1004.4993840106602,
   "max_drawdown_pct": 2.8433765081330944,
-  "last_cycle": "2026-12-27T12:30:38.922989+00:00",
+  "last_cycle": "2026-12-27T16:26:42.343524+00:00",
   "last_signals": {
-    "BTC": 1798243200,
     "ETH": 1798243200,
+    "BTC": 1798243200,
     "SOL": 1798243200,
     "XRP": 1798243200,
+    "LINK": 1798243200,
     "TAO": 1798243200,
     "ZEC": 1798243200
   },
@@ -85,18 +86,19 @@
   "execution_lane_last_cycle": "NONE",
   "replay_learning": {
     "version": "delayed-replay-error-learning-v2",
-    "updated_at": "2026-12-27T12:30:38.922905+00:00",
+    "updated_at": "2026-12-27T16:26:42.343466+00:00",
     "closed_trades": 8,
-    "wins": 2,
-    "losses": 6,
-    "win_rate": 25.0,
-    "net_pnl": -10.494837946199851,
-    "average_trade_return_pct": -1.3118547432749814,
-    "profit_factor": 0.746908165200729,
-    "max_consecutive_losses": 3,
-    "stop_loss_rate": 0.75,
+    "wins": 3,
+    "losses": 5,
+    "win_rate": 37.5,
+    "net_pnl": 13.752257758603903,
+    "average_trade_return_pct": 1.719032219825488,
+    "profit_factor": 1.4312573466086578,
+    "max_consecutive_losses": 2,
+    "stop_loss_rate": 0.625,
     "error_reasons": {
-      "ATR_TRAILING_STOP": 6
+      "ATR_TRAILING_STOP": 4,
+      "HARD_STOP_6PCT": 1
     },
     "used_after_next_cycle": true
   },
@@ -111,7 +113,7 @@
     "reason": "PROFIT_FACTOR_0.06",
     "last_evaluated_trade_count": 5
   },
-  "unique_market_candles": 1255,
+  "unique_market_candles": 1256,
   "stopped": false,
   "prior_cohort_archive_file": "pilot_archive/mean_reversion-before-definitive-paper-experimental-v1-2026-11.json",
   "active": true,
