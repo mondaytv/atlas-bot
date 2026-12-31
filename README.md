@@ -2,15 +2,15 @@
 
 Ricerca separata dai sette conti originali. Nessun ordine reale.
 
-Snapshot: 2026-12-30T22:02:34+00:00 · codice: `d72e06ad775fa38eda10286b46098659559d3bb4`
+Snapshot: 2026-12-31T06:10:14+00:00 · codice: `cd1232de818212de646cc6fc7ed6956993add80c`
 
 Tentativi registrati: **128** · idonee storiche: **0** · qualificate nel laboratorio: **0**
 
 | Candidata | Famiglia | Stato | Chiusure / PnL holdout | Chiusure / PnL PAPER | Ultima attività |
 |---|---|---|---:|---:|---|
-| `1:3f487aff9ef01dc2ab94` | breakout | Esplorativa non validata · Osservazione | 2 / €-7.15 | 4 / €-13.77 | `WAIT` |
-| `1:4e6820802727dd913e3f` | breakout | Esplorativa non validata · Osservazione | 5 / €-20.44 | 3 / €-13.88 | `WAIT` |
-| `1:c98b020c8230a5e06f11` | breakout | Esplorativa non validata · Osservazione | 4 / €-20.96 | 5 / €-28.75 | `WAIT` |
+| `1:3f487aff9ef01dc2ab94` | breakout | Esplorativa non validata · Osservazione | 2 / €-7.15 | 4 / €-15.41 | `PAPER_BUY_BTC` |
+| `1:4e6820802727dd913e3f` | breakout | Esplorativa non validata · Osservazione | 5 / €-20.44 | 3 / €-8.91 | `WAIT` |
+| `1:c98b020c8230a5e06f11` | breakout | Esplorativa non validata · Osservazione | 4 / €-20.96 | 5 / €-30.39 | `PAPER_BUY_BTC` |
 
 ## Conto PAPER dello screening massivo
 
