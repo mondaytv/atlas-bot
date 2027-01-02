@@ -2,15 +2,15 @@
 
 Ricerca separata dai sette conti originali. Nessun ordine reale.
 
-Snapshot: 2027-01-01T22:13:57+00:00 · codice: `1149be5e46c8403cab0afdf0a2cf9be79bd804e4`
+Snapshot: 2027-01-02T05:59:53+00:00 · codice: `3eed5c61de8000574b5ac86dbaf2294849e8bccd`
 
 Tentativi registrati: **128** · idonee storiche: **0** · qualificate nel laboratorio: **0**
 
 | Candidata | Famiglia | Stato | Chiusure / PnL holdout | Chiusure / PnL PAPER | Ultima attività |
 |---|---|---|---:|---:|---|
 | `1:3f487aff9ef01dc2ab94` | breakout | Esplorativa non validata · Osservazione | 2 / €-7.15 | 5 / €-18.83 | `WAIT` |
-| `1:4e6820802727dd913e3f` | breakout | Esplorativa non validata · Osservazione | 5 / €-20.44 | 4 / €-15.48 | `PAPER_SELL_MAX_HOLD` |
-| `1:c98b020c8230a5e06f11` | breakout | Esplorativa non validata · Osservazione | 4 / €-20.96 | 6 / €-36.65 | `PAPER_SELL_STOP` |
+| `1:4e6820802727dd913e3f` | breakout | Esplorativa non validata · Osservazione | 5 / €-20.44 | 4 / €-15.48 | `WAIT` |
+| `1:c98b020c8230a5e06f11` | breakout | Esplorativa non validata · Osservazione | 4 / €-20.96 | 6 / €-36.65 | `WAIT` |
 
 ## Conto PAPER dello screening massivo
 
